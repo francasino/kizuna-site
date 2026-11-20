@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
+  ArrowUpRight,
   ExternalLink,
   ChevronLeft,
   ChevronRight,
@@ -19,7 +20,8 @@ import {
   Globe2,
   Compass,
   Instagram,
-  Linkedin
+  Linkedin,
+  X
 } from "lucide-react";
 
 import placeholder1 from "../assets/placeholders/events/placeholder-event-1.png";
@@ -29,6 +31,8 @@ import placeholder4 from "../assets/placeholders/events/placeholder-event-4.png"
 import placeholder5 from "../assets/placeholders/events/placeholder-event-5.png";
 import placeholder6 from "../assets/placeholders/events/placeholder-event-6.png";
 import placeholderLogo from "../assets/placeholders/events/placeholder-logo.png";
+import logoEvents from "../assets/logo_kizuna_events_text.jpg";
+import ServicesShowcase from "../components/ServicesShowcase";
 
 export default function EventsPage({ lang, setLang, onBack }) {
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -68,6 +72,23 @@ export default function EventsPage({ lang, setLang, onBack }) {
           desc: "Accés directe a una xarxa preferent de proveïdors en hostaleria, càtering gourmet, seguretat, acreditacions tecnològiques i disseny d'experiències."
         }
       ],
+
+      servicesBadge: "Catàleg d'experiències",
+      servicesTitle: "Experiències, espais i serveis",
+      servicesLead:
+        "Un catàleg de propostes per a empreses i grups a la Costa Daurada, el Penedès i les Terres de l'Ebre. Activitats, benestar, allotjaments, sales i serveis per dissenyar una jornada a mida.",
+      servicesAll: "Totes",
+      servicesDetails: "Veure detalls",
+      servicesContact: "Sol·licitar proposta",
+      servicesNote:
+        "Serveis i espais subjectes a proposta, disponibilitat i condicions de l'entorn.",
+      servicesCount: "propostes",
+      servicesClose: "Tancar",
+      servicesPrev: "Anterior",
+      servicesNext: "Següent",
+      servicesCatalogueBtn: "Veure experiències",
+      servicesLangNote:
+        "Les descripcions dels serveis es mostren en castellà (catàleg original).",
 
       eventsSectionBadge: "Portfolio d'Esdeveniments",
       eventsSectionTitle: "Esdeveniments",
@@ -136,6 +157,22 @@ export default function EventsPage({ lang, setLang, onBack }) {
         }
       ],
 
+      servicesBadge: "Catálogo de experiencias",
+      servicesTitle: "Experiencias, espacios y servicios",
+      servicesLead:
+        "Un catálogo de propuestas para empresas y grupos en la Costa Daurada, el Penedès y las Terres de l'Ebre. Actividades, bienestar, alojamientos, salas y servicios para diseñar una jornada a medida.",
+      servicesAll: "Todas",
+      servicesDetails: "Ver detalles",
+      servicesContact: "Solicitar propuesta",
+      servicesNote:
+        "Servicios y espacios sujetos a propuesta, disponibilidad y condiciones del entorno.",
+      servicesCount: "propuestas",
+      servicesClose: "Cerrar",
+      servicesPrev: "Anterior",
+      servicesNext: "Siguiente",
+      servicesCatalogueBtn: "Ver experiencias",
+      servicesLangNote: "",
+
       eventsSectionBadge: "Portfolio de Eventos",
       eventsSectionTitle: "Eventos",
       eventsSectionLead:
@@ -202,6 +239,23 @@ export default function EventsPage({ lang, setLang, onBack }) {
           desc: "Preferred partnerships with premier providers in hospitality, gourmet catering, security, digital registration systems, and immersive event branding."
         }
       ],
+
+      servicesBadge: "Experience catalogue",
+      servicesTitle: "Experiences, spaces & services",
+      servicesLead:
+        "A catalogue of proposals for companies and groups across the Costa Daurada, Penedès and Terres de l'Ebre. Activities, wellbeing, accommodation, rooms and services to design a tailored programme.",
+      servicesAll: "All",
+      servicesDetails: "View details",
+      servicesContact: "Request a proposal",
+      servicesNote:
+        "Services and spaces subject to proposal, availability and environmental conditions.",
+      servicesCount: "proposals",
+      servicesClose: "Close",
+      servicesPrev: "Previous",
+      servicesNext: "Next",
+      servicesCatalogueBtn: "Explore experiences",
+      servicesLangNote:
+        "Service descriptions are shown in Spanish (original catalogue).",
 
       eventsSectionBadge: "Events Portfolio",
       eventsSectionTitle: "Events",
@@ -433,41 +487,72 @@ export default function EventsPage({ lang, setLang, onBack }) {
           <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-300 text-xs uppercase tracking-widest font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-              <span>{cur.companyBadge}</span>
+          <div className="relative z-10 grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-14 items-center">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-300 text-xs uppercase tracking-widest font-bold">
+                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                <span>{cur.companyBadge}</span>
+              </div>
+
+              <h1 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight">
+                {cur.heroTitle}
+              </h1>
+              <h2 className="mt-2 text-lg sm:text-2xl font-medium text-blue-300/90 tracking-wide">
+                {cur.heroSubtitle}
+              </h2>
+
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-200/90 font-light">
+                {cur.heroLead}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4 items-center">
+                <a
+                  href="#services-catalogue"
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 transition-all hover:-translate-y-0.5 shadow-lg shadow-amber-500/25 cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>{cur.servicesCatalogueBtn}</span>
+                </a>
+
+                <a
+                  href="#organized-events"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-500 hover:bg-blue-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-500/30 cursor-pointer"
+                >
+                  <span>{cur.eventsSectionTitle}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+
+                <a
+                  href="#contact-events"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-6 py-3.5 text-sm sm:text-base font-semibold text-white transition-all hover:-translate-y-0.5"
+                >
+                  <span>{cur.contactBtn}</span>
+                </a>
+              </div>
             </div>
 
-            <h1 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight">
-              {cur.heroTitle}
-            </h1>
-            <h2 className="mt-2 text-lg sm:text-2xl font-medium text-blue-300/90 tracking-wide">
-              {cur.heroSubtitle}
-            </h2>
-
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-200/90 font-light">
-              {cur.heroLead}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4 items-center">
+            <div className="flex flex-col items-center gap-4 lg:pl-6">
+              <div className="relative">
+                <div className="absolute -inset-4 rounded-[2.25rem] bg-gradient-to-br from-blue-500/25 via-cyan-400/10 to-amber-400/25 blur-2xl" />
+                <img
+                  src={logoEvents}
+                  alt="Kizuna Global Events"
+                  className="relative w-56 sm:w-64 lg:w-72 h-auto rounded-3xl border border-white/15 shadow-2xl shadow-blue-950/70"
+                />
+              </div>
               <a
-                href="#organized-events"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-500 hover:bg-blue-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-500/30 cursor-pointer"
+                href={`mailto:${cur.contactEmail}?subject=Consulta%20Kizuna%20Global%20Events`}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-blue-200/85 hover:text-white transition-colors"
               >
-                <span>{cur.eventsSectionTitle}</span>
-                <ChevronRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#contact-events"
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-6 py-3.5 text-sm sm:text-base font-semibold text-white transition-all hover:-translate-y-0.5"
-              >
-                <span>{cur.contactBtn}</span>
+                <Mail className="w-4 h-4 text-blue-400" />
+                <span>{cur.contactEmail}</span>
               </a>
             </div>
           </div>
         </motion.section>
+
+        {/* Section: Experiences & Services Catalogue (Featured on Top) */}
+        <ServicesShowcase lang={lang} id="services-catalogue" />
 
         {/* Pillars / Key Value Propositions */}
         <section className="space-y-6">
@@ -749,8 +834,17 @@ export default function EventsPage({ lang, setLang, onBack }) {
       </main>
 
       {/* Footer for Events Subdomain */}
-      <footer className="mt-20 border-t border-white/10 pt-8 text-center text-xs text-blue-200/60">
+      <footer className="mt-20 border-t border-white/10 pt-8 text-center text-xs text-blue-200/60 space-y-2">
         <p>© {new Date().getFullYear()} KIZUNA GLOBAL EVENTS · Associació Kizuna Global</p>
+        <p>
+          <a
+            href={`mailto:${cur.contactEmail}`}
+            className="inline-flex items-center gap-1.5 font-mono text-blue-300/80 hover:text-white transition-colors"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            {cur.contactEmail}
+          </a>
+        </p>
       </footer>
     </div>
   );
