@@ -120,7 +120,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
       contactLead:
         "A KIZUNA GLOBAL EVENTS posem a la teva disposició la nostra experiència de més de 30 anys i tota la nostra xarxa logística i d'agència de viatges per fer del teu projecte un èxit rotund.",
       contactBtn: "Contacta amb KIZUNA GLOBAL EVENTS",
-      contactEmail: "ester.creus@kizunaglobal.org"
+      contactEmail: "esther.creus@kizunaglobal.org"
     },
 
     es: {
@@ -203,7 +203,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
       contactLead:
         "En KIZUNA GLOBAL EVENTS ponemos a tu disposición más de 30 años de experiencia contrastada, una red integral de contactos y servicios plenos de agencia de viajes para que tu evento sea un éxito rotundo.",
       contactBtn: "Contactar con KIZUNA GLOBAL EVENTS",
-      contactEmail: "ester.creus@kizunaglobal.org"
+      contactEmail: "esther.creus@kizunaglobal.org"
     },
 
     en: {
@@ -287,7 +287,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
       contactLead:
         "KIZUNA GLOBAL EVENTS provides over 30 years of experience, a vast network of industry partners, and complete travel agency capabilities to ensure your event's absolute success.",
       contactBtn: "Contact KIZUNA GLOBAL EVENTS",
-      contactEmail: "ester.creus@kizunaglobal.org"
+      contactEmail: "esther.creus@kizunaglobal.org"
     }
   };
 
@@ -552,7 +552,11 @@ export default function EventsPage({ lang, setLang, onBack }) {
         </motion.section>
 
         {/* Section: Experiences & Services Catalogue (Featured on Top) */}
-        <ServicesShowcase lang={lang} id="services-catalogue" />
+        <ServicesShowcase
+          lang={lang}
+          id="services-catalogue"
+          contactEmail={cur.contactEmail}
+        />
 
         {/* Pillars / Key Value Propositions */}
         <section className="space-y-6">

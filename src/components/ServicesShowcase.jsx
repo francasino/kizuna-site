@@ -28,7 +28,11 @@ export const getServiceImage = (id) => {
   return serviceImageModules[key] || "";
 };
 
-export default function ServicesShowcase({ lang = "es", id = "services-catalogue" }) {
+export default function ServicesShowcase({
+  lang = "es",
+  id = "services-catalogue",
+  contactEmail = "esther.creus@kizunaglobal.org"
+}) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState("carousel"); // "carousel" | "grid"
@@ -368,6 +372,7 @@ export default function ServicesShowcase({ lang = "es", id = "services-catalogue
                   key={service.id}
                   service={service}
                   ui={ui}
+                  contactEmail={contactEmail}
                   onSelect={() => setSelectedService(service)}
                   isCarouselItem
                 />
@@ -381,6 +386,7 @@ export default function ServicesShowcase({ lang = "es", id = "services-catalogue
                   key={service.id}
                   service={service}
                   ui={ui}
+                  contactEmail={contactEmail}
                   onSelect={() => setSelectedService(service)}
                 />
               ))}
@@ -502,7 +508,7 @@ export default function ServicesShowcase({ lang = "es", id = "services-catalogue
                     {ui.close}
                   </button>
                   <a
-                    href={`mailto:info@kizunaglobal.org?subject=${encodeURIComponent(
+                    href={`mailto:${contactEmail}?subject=${encodeURIComponent(
                       ui.modalEmailSubject + selectedService.title
                     )}&body=${encodeURIComponent(
                       `Hola Kizuna Global,\n\nEstem interessats a rebre més informació i una proposta personalitzada sobre el servei:\n\n- Servei: #${String(
@@ -527,7 +533,13 @@ export default function ServicesShowcase({ lang = "es", id = "services-catalogue
 }
 
 // ───────── Individual Service Card Component ─────────
-function ServiceCard({ service, ui, onSelect, isCarouselItem = false }) {
+function ServiceCard({
+  service,
+  ui,
+  onSelect,
+  contactEmail = "esther.creus@kizunaglobal.org",
+  isCarouselItem = false
+}) {
   const imageSrc = getServiceImage(service.id);
 
   return (
@@ -594,7 +606,7 @@ function ServiceCard({ service, ui, onSelect, isCarouselItem = false }) {
             </button>
 
             <a
-              href={`mailto:info@kizunaglobal.org?subject=${encodeURIComponent(
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent(
                 ui.modalEmailSubject + service.title
               )}`}
               className="p-2 rounded-xl bg-white/5 hover:bg-amber-400/20 hover:text-amber-300 text-slate-300 transition cursor-pointer"
