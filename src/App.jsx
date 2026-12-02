@@ -15,7 +15,9 @@ import {
   Download,
   CalendarCheck,
   Instagram,
-  Linkedin
+  Linkedin,
+  Sparkles,
+  RotateCw
 } from "lucide-react";
 
 import logo from "./assets/kizuna-logo.png";
@@ -91,53 +93,146 @@ const CatalanFlag = () => (
   />
 );
 
-const ProjectCard = ({ title, description, link, linkText, icon: Icon, lang, isExternal = true, onClick }) => {
+const ProjectCard = ({
+  title,
+  description,
+  link,
+  linkText,
+  icon: Icon,
+  lang,
+  isExternal = true,
+  onClick,
+  index = 0,
+  badge,
+  accent = "emerald"
+}) => {
   const [flipped, setFlipped] = useState(false);
+
+  const accents = {
+    blue: {
+      halo: "from-blue-400/50 via-cyan-400/20 to-emerald-400/50",
+      frontBg: "from-slate-900 via-blue-950 to-emerald-950",
+      ring: "ring-blue-400/40 group-hover:ring-blue-300/80",
+      iconWrap: "bg-blue-500/20 border-blue-400/40 text-blue-300 shadow-[0_0_25px_rgba(59,130,246,0.45)]",
+      badge: "bg-blue-500/20 border-blue-400/40 text-blue-200",
+      cta: "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/30"
+    },
+    emerald: {
+      halo: "from-emerald-400/55 via-teal-300/25 to-lime-400/50",
+      frontBg: "from-emerald-900 via-emerald-950 to-teal-950",
+      ring: "ring-emerald-400/45 group-hover:ring-emerald-300/85",
+      iconWrap: "bg-emerald-500/20 border-emerald-400/45 text-emerald-300 shadow-[0_0_25px_rgba(16,185,129,0.45)]",
+      badge: "bg-emerald-500/20 border-emerald-400/40 text-emerald-200",
+      cta: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/30"
+    },
+    teal: {
+      halo: "from-teal-400/55 via-cyan-300/20 to-emerald-400/50",
+      frontBg: "from-teal-900 via-emerald-950 to-slate-950",
+      ring: "ring-teal-400/40 group-hover:ring-teal-300/80",
+      iconWrap: "bg-teal-500/20 border-teal-400/40 text-teal-300 shadow-[0_0_25px_rgba(20,184,166,0.45)]",
+      badge: "bg-teal-500/20 border-teal-400/40 text-teal-200",
+      cta: "bg-teal-600 hover:bg-teal-700 text-white shadow-teal-500/30"
+    }
+  };
+
+  const theme = accents[accent] || accents.emerald;
 
   return (
     <div
-      className="w-48 h-48 sm:w-56 sm:h-56 cursor-pointer [perspective:1000px]"
+      className="group relative w-64 h-64 sm:w-72 sm:h-72 cursor-pointer [perspective:1200px]"
       onClick={() => setFlipped(!flipped)}
     >
+      {/* Animated Glowing Orbital Ring */}
       <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 16 + index * 3, repeat: Infinity, ease: "linear" }}
+        className={`pointer-events-none absolute -inset-2.5 rounded-full bg-gradient-to-tr ${theme.halo} opacity-55 group-hover:opacity-95 blur-md transition-opacity duration-500`}
+      />
+      <motion.div
+        animate={{ rotate: -360 }}
+        transition={{ duration: 24 + index * 4, repeat: Infinity, ease: "linear" }}
+        className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-emerald-300/35 group-hover:border-emerald-200/70 transition-colors duration-300"
+      />
+
+      {/* Entrance 360-degree 3D Spin Wrapper */}
+      <motion.div
+        initial={{ opacity: 0, y: 60, scale: 0.7, rotateY: -360 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: 1.2,
+          delay: index * 0.22,
+          ease: [0.22, 1, 0.36, 1]
+        }}
         className="relative w-full h-full"
         style={{ transformStyle: "preserve-3d" }}
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.6, ease: "easeInOut" }}
       >
-        {/* Front Side */}
-        <div
-          className="absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-emerald-800 to-emerald-950 text-white shadow-lg ring-4 ring-emerald-500/20 text-center select-none"
-          style={{ backfaceVisibility: "hidden" }}
+        <motion.div
+          className="relative w-full h-full"
+          style={{ transformStyle: "preserve-3d" }}
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          whileHover={{
+            scale: 1.05,
+            y: -6,
+            rotateY: flipped ? 180 : 12
+          }}
+          transition={{ type: "spring", stiffness: 180, damping: 18 }}
         >
-          <Icon className="w-8 h-8 sm:w-10 sm:h-10 mb-2 text-emerald-300" />
-          <h4 className="font-semibold text-sm sm:text-base leading-tight px-1">{title}</h4>
-          <span className="mt-2 text-[10px] sm:text-xs uppercase tracking-widest text-emerald-200/70 font-medium">
-            {lang === "es" ? "Saber más" : lang === "ca" ? "Saber més" : "Learn more"}
-          </span>
-        </div>
-
-        {/* Back Side */}
-        <div
-          className="absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-white to-emerald-50 text-emerald-950 shadow-lg ring-4 ring-emerald-500/20 text-center"
-          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-        >
-          <p className="text-xs sm:text-sm leading-snug text-emerald-900 line-clamp-4 px-2">{description}</p>
-          <a
-            href={link}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noopener noreferrer" : undefined}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (onClick) {
-                onClick(e);
-              }
-            }}
-            className="mt-3 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-100 hover:bg-emerald-200 px-3 py-1.5 rounded-full transition cursor-pointer"
+          {/* Front Side */}
+          <div
+            className={`absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center p-7 bg-gradient-to-br ${theme.frontBg} text-white shadow-[0_25px_60px_rgba(0,0,0,0.6)] ring-2 ${theme.ring} text-center select-none overflow-hidden transition-all duration-300`}
+            style={{ backfaceVisibility: "hidden" }}
           >
-            {linkText} <ChevronRight className="w-3 h-3" />
-          </a>
-        </div>
+            {/* Subtle glass shine */}
+            <div className="pointer-events-none absolute -top-12 -left-12 w-36 h-36 rounded-full bg-white/10 blur-2xl" />
+
+            {badge && (
+              <span className={`mb-3 px-2.5 py-0.5 rounded-full border text-[10px] uppercase tracking-widest font-bold ${theme.badge}`}>
+                {badge}
+              </span>
+            )}
+
+            <div className={`p-3.5 rounded-2xl border mb-3 transition-transform duration-300 group-hover:scale-110 ${theme.iconWrap}`}>
+              <Icon className="w-8 h-8 sm:w-9 sm:h-9" />
+            </div>
+
+            <h4 className="font-serif font-bold text-base sm:text-lg leading-snug px-2 text-white drop-shadow">
+              {title}
+            </h4>
+
+            <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-emerald-200/85 group-hover:text-white font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/15 transition">
+              <RotateCw className="w-3 h-3 group-hover:rotate-180 transition-transform duration-500" />
+              {lang === "es" ? "Girar tarjeta" : lang === "ca" ? "Girar targeta" : "Spin card"}
+            </span>
+          </div>
+
+          {/* Back Side */}
+          <div
+            className="absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center p-7 bg-gradient-to-br from-white via-emerald-50 to-teal-100 text-emerald-950 shadow-[0_25px_60px_rgba(16,185,129,0.35)] ring-4 ring-emerald-400/50 text-center"
+            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+          >
+            <h5 className="font-serif font-bold text-sm sm:text-base text-emerald-950 mb-2 line-clamp-2 px-2">
+              {title}
+            </h5>
+            <p className="text-xs sm:text-sm leading-relaxed text-emerald-900/90 line-clamp-4 px-2">
+              {description}
+            </p>
+            <a
+              href={link}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (onClick) {
+                  onClick(e);
+                }
+              }}
+              className={`mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-lg transition-all hover:scale-105 cursor-pointer ${theme.cta}`}
+            >
+              {linkText} <ChevronRight className="w-4 h-4" />
+            </a>
+          </div>
+        </motion.div>
       </motion.div>
     </div>
   );
@@ -411,13 +506,13 @@ export default function App() {
           cookieBannerText: "Utilizamos cookies propias y de terceros para el correcto funcionamiento de la web y mejorar tu experiencia. Al pulsar 'Aceptar', consientes su uso.",
           cookieAccept: "Aceptar cookies",
           projectsEventsMenu: "Proyectos y Eventos",
-          projectsEventsTitle: "Proyectos y Eventos Actuales",
-          projectsEventsLead: "Explora nuestras iniciativas en marcha y los próximos eventos. Haz clic en las tarjetas para descubrir más detalles.",
+          projectsEventsTitle: "Proyectos y Eventos Recientes",
+          projectsEventsLead: "Explora nuestras iniciativas y eventos recientes más destacados. Haz clic en las tarjetas para girarlas y descubrir más detalles.",
           project1Title: "Hasta Que Él Venga",
           project1Desc: "Organizamos la tercera edición de este congreso interdenominacional a nivel Nacional y Europeo",
           project1LinkText: "Ver Eventos / Web",
-          project2Title: "Proyecto Prevencion Absentisme 2026",
-          project2Desc: "Proyecto financiado por Diputació de Tarragona para prevenir absentismo laboral.",
+          project2Title: "Proyecto Prevención Absentismo 2026",
+          project2Desc: "Radiografía territorial financiada por Diputació de Tarragona para prevenir el absentismo laboral.",
           project2LinkText: "Ver Proyecto",
           project3Title: "Ciberresiliencia 2026",
           project3Desc: "Capacitación en uso ético de la IA y ciberseguridad para ciudadanos y empresas.",
@@ -483,13 +578,13 @@ export default function App() {
           cookieBannerText: "Utilitzem galetes per garantir el funcionament de la web i millorar la teva experiència. En prémer 'Acceptar', consents el seu ús.",
           cookieAccept: "Acceptar galetes",
           projectsEventsMenu: "Projectes i Esdeveniments",
-          projectsEventsTitle: "Projectes i Esdeveniments Actuals",
-          projectsEventsLead: "Explora les nostres iniciatives en marxa i els propers esdeveniments. Fes clic a les targetes per descobrir més detalls.",
+          projectsEventsTitle: "Projectes i Esdeveniments Recents",
+          projectsEventsLead: "Explora les nostres iniciatives i esdeveniments recents més destacats. Fes clic a les targetes per girar-les i descobrir més detalls.",
           project1Title: "Hasta Que Él Venga",
           project1Desc: "Organitzem la tercera edició d'aquest congrés interdenominacional a nivell Nacional i Europeu",
           project1LinkText: "Veure Esdeveniments / Web",
           project2Title: "Projecte Prevenció Absentisme 2026",
-          project2Desc: "Projecte finançat per la Diputació de Tarragona per prevenir l'absentisme laboral.",
+          project2Desc: "Radiografia territorial finançada per la Diputació de Tarragona per prevenir l'absentisme laboral.",
           project2LinkText: "Veure Projecte",
           project3Title: "Ciberresiliència 2026",
           project3Desc: "Capacitació en ús ètic de la IA i ciberseguretat per a ciutadans i empreses.",
@@ -555,13 +650,13 @@ export default function App() {
           cookieBannerText: "We use cookies to ensure the website functions properly and to improve your experience. By clicking 'Accept', you consent to their use.",
           cookieAccept: "Accept cookies",
           projectsEventsMenu: "Projects & Events",
-          projectsEventsTitle: "Current Projects & Events",
-          projectsEventsLead: "Explore our ongoing initiatives and upcoming events. Click on the cards to discover more details.",
+          projectsEventsTitle: "Recent Projects & Events",
+          projectsEventsLead: "Explore our featured recent initiatives and events. Click on the cards to spin them and discover more details.",
           project1Title: "Hasta Que Él Venga",
           project1Desc: "We organize the third edition of this interdenominational congress at National and European level",
           project1LinkText: "View Events / Web",
           project2Title: "Absenteeism Prevention Project 2026",
-          project2Desc: "Project funded by Diputació de Tarragona to prevent workplace absenteeism.",
+          project2Desc: "Territorial radiography funded by Diputació de Tarragona to prevent workplace absenteeism.",
           project2LinkText: "View Project",
           project3Title: "Cyber-resilience 2026",
           project3Desc: "Training in ethical AI use and cybersecurity for citizens and businesses.",
@@ -852,12 +947,12 @@ export default function App() {
       </header>
 
       {/* Hero Section */}
-      <section id="home" className="py-24 sm:py-32 text-center relative select-none">
+      <section id="home" className="py-20 sm:py-28 text-center relative select-none">
         <div className="mx-auto max-w-3xl px-4">
           <img 
             src={logo} 
-            alt="Kizuna Global Logo" 
-            className="mx-auto h-40 sm:h-48 w-auto mb-8 filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.5)] select-none pointer-events-none"
+            alt="Kizuna Global Iniciatives Socials Logo" 
+            className="mx-auto h-44 sm:h-52 w-auto mb-8 filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.5)] select-none pointer-events-none"
           />
           <motion.h1 
             className="font-serif text-4xl sm:text-6xl font-bold leading-tight text-white tracking-tight"
@@ -889,6 +984,82 @@ export default function App() {
               <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </button>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Recent Projects & Events Section (Positioned Before Gallery) */}
+      <section
+        id="projects-events"
+        aria-labelledby="projects-events-title"
+        className="relative scroll-mt-24 py-20 sm:py-28 overflow-hidden bg-gradient-to-b from-emerald-950/60 via-zinc-950/90 to-emerald-950/70 border-y border-emerald-400/20 backdrop-blur-md"
+      >
+        {/* Spotlight Ambient Glows */}
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-emerald-500/15 blur-[130px]" />
+        <div className="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[260px] rounded-full bg-teal-400/10 blur-[110px]" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs uppercase tracking-widest font-bold shadow-lg shadow-emerald-950/40">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+              <span>
+                {{ es: "Iniciativas Destacadas", ca: "Iniciatives Destacades", en: "Featured Initiatives" }[lang]}
+              </span>
+            </div>
+            <h2
+              id="projects-events-title"
+              className="mt-4 text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight"
+            >
+              {t.projectsEventsTitle}
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-emerald-100/85 max-w-2xl mx-auto leading-relaxed">
+              {t.projectsEventsLead}
+            </p>
+          </motion.div>
+
+          <div className="mt-14 flex flex-wrap justify-center items-center gap-12 lg:gap-16">
+            <ProjectCard
+              index={0}
+              accent="blue"
+              badge={{ es: "Congreso Europeo", ca: "Congrés Europeu", en: "European Congress" }[lang]}
+              title={t.project1Title}
+              description={t.project1Desc}
+              link="/events"
+              linkText={t.project1LinkText}
+              icon={Globe2}
+              lang={lang}
+              isExternal={false}
+              onClick={(e) => navigateTo("events", e)}
+            />
+            <ProjectCard
+              index={1}
+              accent="emerald"
+              badge={{ es: "Radiografía 2026", ca: "Radiografia 2026", en: "Radiography 2026" }[lang]}
+              title={t.project2Title}
+              description={t.project2Desc}
+              link="/projecte_absentisme_diputacio_2026"
+              linkText={t.project2LinkText}
+              icon={HeartHandshake}
+              lang={lang}
+              isExternal={false}
+              onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
+            />
+            <ProjectCard
+              index={2}
+              accent="teal"
+              badge={{ es: "IA Ética y Seguridad", ca: "IA Ètica i Seguretat", en: "Ethical AI & Safety" }[lang]}
+              title={t.project3Title}
+              description={t.project3Desc}
+              link="#"
+              linkText={t.project3LinkText}
+              icon={CalendarCheck}
+              lang={lang}
+            />
+          </div>
         </div>
       </section>
 
@@ -981,47 +1152,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
-      {/* Projects & Events Section */}
-      <Section
-        id="projects-events"
-        eyebrow={{ es: "Iniciativas", ca: "Iniciatives", en: "Initiatives" }[lang]}
-        title={t.projectsEventsTitle}
-      >
-        <p className="text-center text-emerald-200/90 max-w-2xl mx-auto -mt-2 mb-12">
-          {t.projectsEventsLead}
-        </p>
-        <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
-          <ProjectCard
-            title={t.project1Title}
-            description={t.project1Desc}
-            link="/events"
-            linkText={t.project1LinkText}
-            icon={Globe2}
-            lang={lang}
-            isExternal={false}
-            onClick={(e) => navigateTo("events", e)}
-          />
-          <ProjectCard
-            title={t.project2Title}
-            description={t.project2Desc}
-            link="/projecte_absentisme_diputacio_2026"
-            linkText={t.project2LinkText}
-            icon={HeartHandshake}
-            lang={lang}
-            isExternal={false}
-            onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
-          />
-          <ProjectCard
-            title={t.project3Title}
-            description={t.project3Desc}
-            link="#"
-            linkText={t.project3LinkText}
-            icon={CalendarCheck}
-            lang={lang}
-          />
-        </div>
-      </Section>
 
       {/* About */}
       <Section id="about" eyebrow={{ es: "Introducción", ca: "Introducció", en: "Introduction" }[lang]} title={t.about}>
@@ -1306,7 +1436,7 @@ export default function App() {
             </div>
             <div className="mt-4 pt-2 border-t border-white/10">
               <a 
-                href="https://drive.google.com/file/d/1-6Hiij5fECy21HnnU0P6fXu93lXu3KK_/view?usp=drive_link" 
+                href="https://drive.google.com/file/d/12zfrG3aZbS0YkhLLIRKLwiHcfCpm7__p/view?usp=sharing" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 font-semibold hover:underline"

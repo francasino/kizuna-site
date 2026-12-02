@@ -17,26 +17,26 @@ import diputacioLogo from "../assets/diputacio_tarragona.svg";
 export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
   const content = {
     ca: {
-      badge: "Projecte de Recerca Social 2026",
+      badge: "Radiografia Territorial 2026",
       supportedBy: "Amb el suport de:",
       backBtn: "Tornar a l'inici",
       breadcrumbHome: "Inici",
       breadcrumbProjects: "Projectes i Esdeveniments",
       breadcrumbCurrent: "Projecte Prevenció Absentisme 2026",
       
-      title: "Estudi de la Salut Psicosocial, el Presentisme i les Baixes Laborals al Camp de Tarragona i Catalunya",
+      title: "Radiografia de la Salut Psicosocial, el Presentisme i les Baixes Laborals al Camp de Tarragona i Catalunya",
       lead: (
         <>
-          Una investigació independent impulsada per <strong>Kizuna Global Iniciatives Socials</strong>, amb el suport de la <strong>Diputació de Tarragona</strong>, orientada a comprendre les causes reals de l'esgotament laboral i dissenyar solucions preventives aplicables al teixit productiu local. L'enquesta és totalment anònima.
+          Una iniciativa independent impulsada per <strong>Kizuna Global Iniciatives Socials</strong>, amb el suport de la <strong>Diputació de Tarragona</strong>. Més que un estudi acadèmic convencional, volem elaborar una radiografia real i propera del territori per comprendre les causes del desgast laboral i dissenyar solucions preventives aplicables al teixit productiu local. L'enquesta és totalment anònima.
         </>
       ),
       ctaBtn: "Respondre el Qüestionari Anònim (2-3 min)",
       
-      objectivesTitle: "Objectius de la Recerca",
+      objectivesTitle: "Objectius de la Radiografia",
       objectives: [
         {
           num: "1",
-          title: "Diagnòstic Territorial i Sectorial",
+          title: "Radiografia Territorial i Sectorial",
           desc: "Identificar els patrons de malestar i baixa laboral al Camp de Tarragona segons sectors clau: indústria petroquímica, comerç, logística, turisme, sanitat i administració."
         },
         {
@@ -51,8 +51,8 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
         }
       ],
       
-      diffTitle: "Per què aquest estudi aporta més valor que les estadístiques convencionals?",
-      diffIntro: "Les dades oficials sobre absentisme (Mútues col·laboradores, Seguretat Social i patronals) es limiten a comptabilitzar el diagnòstic mèdic un cop la persona ja ha causat baixa. Aquest enfocament deixa sense resposta preguntes essencials que el nostre estudi sí que aborda:",
+      diffTitle: "Per què aquesta radiografia aporta més valor que un estudi convencional?",
+      diffIntro: "A diferència d'un estudi teòric o de les dades oficials sobre absentisme (Mútues col·laboradores, Seguretat Social i patronals) —que es limiten a comptabilitzar el diagnòstic mèdic un cop la persona ja ha causat baixa—, aquesta radiografia del territori aborda preguntes essencials que solen quedar sense resposta:",
       diffPoints: [
         {
           bold: "Mesura del presentisme real:",
@@ -73,36 +73,36 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       ],
       
       guidelinesTitle: "Pautes i Guies per a la Prevenció",
-      guidelinesDesc: "L'estudi no es quedarà en un diagnòstic acadèmic. Amb els patrons identificats, Kizuna Global redactarà un paquet de recomanacions operatives: protocols de desconnexió digital realista, guies de readaptació postbaixa per a comandaments intermedis i eines de detecció primerenca per a la vigilància de la salut laboral.",
+      guidelinesDesc: "Aquesta radiografia no és un estudi acadèmic per quedar-se en un calaix. Amb la fotografia real del territori i els patrons identificats, Kizuna Global redactarà un paquet de recomanacions operatives: protocols de desconnexió digital realista, guies de readaptació postbaixa per a comandaments intermedis i eines de detecció primerenca per a la vigilància de la salut laboral.",
       
       anonymityTitle: "Garantia Estricta d'Anonimat (RGPD)",
-      anonymityDesc: "El qüestionari té caràcter estrictament anònim i estadístic. No es recullen noms, adreces IP ni dades de contacte vinculades a les respostes. La identificació de l'empresa és totalment opcional. El correu electrònic només es demana si la persona desitja rebre l'informe final i s'arxiva de forma dissociada.",
+      anonymityDesc: "El qüestionari té caràcter estrictament anònim i serveix únicament per construir aquesta radiografia agregada del territori. No es recullen noms, adreces IP ni dades de contacte vinculades a les respostes. La identificació de l'empresa és totalment opcional. El correu electrònic només es demana si la persona desitja rebre la radiografia final i s'arxiva de forma dissociada.",
       
       footerSubsidized: "Projecte subvencionat per la Diputació de Tarragona · Convocatòria de Projectes d'Interès Social 2026",
       footerCopyright: "© Kizuna Global Iniciatives Socials · www.kizunaglobal.org"
     },
     
     es: {
-      badge: "Proyecto de Investigación Social 2026",
+      badge: "Radiografía Territorial 2026",
       supportedBy: "Con el apoyo de:",
       backBtn: "Volver al inicio",
       breadcrumbHome: "Inicio",
       breadcrumbProjects: "Proyectos y Eventos",
       breadcrumbCurrent: "Proyecto Prevención Absentismo 2026",
       
-      title: "Estudio sobre Salud Psicosocial, Presentismo y Bajas Laborales en el Camp de Tarragona y Cataluña",
+      title: "Radiografía de la Salud Psicosocial, el Presentismo y las Bajas Laborales en el Camp de Tarragona y Cataluña",
       lead: (
         <>
-          Una investigación independiente impulsada por <strong>Kizuna Global Iniciatives Socials</strong>, con la subvención de la <strong>Diputació de Tarragona</strong>, diseñada para identificar los factores determinantes del agotamiento laboral y construir protocolos preventivos aplicables a las organizaciones. La encuesta es totalmente anónima.
+          Una iniciativa independiente impulsada por <strong>Kizuna Global Iniciatives Socials</strong>, con la subvención de la <strong>Diputació de Tarragona</strong>. No buscamos hacer un estudio académico más, sino realizar una radiografía real y cercana del territorio para identificar los factores determinantes del agotamiento laboral y construir protocolos preventivos aplicables a las organizaciones. La encuesta es totalmente anónima.
         </>
       ),
       ctaBtn: "Participar en la Encuesta Anónima (2-3 min)",
       
-      objectivesTitle: "Objetivos del Estudio",
+      objectivesTitle: "Objetivos de la Radiografía",
       objectives: [
         {
           num: "1",
-          title: "Diagnóstico Sectorial y Territorial",
+          title: "Radiografía Sectorial y Territorial",
           desc: "Analizar patrones de baja y malestar en el Camp de Tarragona: desde las peculiaridades de la industria química/energética hasta el sector servicios, hostelería, logística y sanidad."
         },
         {
@@ -117,8 +117,8 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
         }
       ],
       
-      diffTitle: "¿Por qué este estudio aporta más valor que las estadísticas habituales?",
-      diffIntro: "Las cifras oficiales emitidas periódicamente por mutuas y administraciones ofrecen una visión agregada y tardía: miden la baja médica cuando el profesional ya ha colapsado. Nuestro estudio profundiza donde las estadísticas macro no llegan:",
+      diffTitle: "¿Por qué esta radiografía aporta más valor que un estudio convencional?",
+      diffIntro: "A diferencia de un estudio teórico o de las cifras oficiales emitidas periódicamente por mutuas y administraciones —que ofrecen una visión tardía y solo miden la baja médica cuando el profesional ya ha colapsado—, nuestra radiografía del territorio profundiza donde las estadísticas habituales no llegan:",
       diffPoints: [
         {
           bold: "Foco en el presentismo laboral:",
@@ -134,41 +134,41 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
         },
         {
           bold: "Calidad de la reincorporación:",
-          text: "Estudiamos si las empresas adaptan progresivamente las cargas de trabajo tras la vuelta de una baja o si se precipitan recaídas inmediatas."
+          text: "Analizamos si las empresas adaptan progresivamente las cargas de trabajo tras la vuelta de una baja o si se precipitan recaídas inmediatas."
         }
       ],
       
       guidelinesTitle: "Pautas Prácticas de Prevención",
-      guidelinesDesc: "Los resultados servirán para redactar protocolos de actuación realistas: desconexión digital efectiva, planes de acogida y reincorporación tras incapacidad temporal prolongada y pautas organizativas para mandos intermedios.",
+      guidelinesDesc: "Esta radiografía no pretende ser un estudio teórico, sino una herramienta práctica. Los resultados servirán para redactar protocolos de actuación realistas: desconexión digital efectiva, planes de acogida y reincorporación tras incapacidad temporal prolongada y pautas organizativas para mandos intermedios.",
       
       anonymityTitle: "Garantía Total de Anonimato",
-      anonymityDesc: "El estudio es puramente estadístico. No se rastrean direcciones IP ni se requiere identificación obligatoria de la empresa ni del empleado. Cualquier correo facilitado para recibir el informe se procesa de manera completamente independiente y cifrada.",
+      anonymityDesc: "Esta radiografía es puramente agregada y estadística. No se rastrean direcciones IP ni se requiere identificación obligatoria de la empresa ni del empleado. Cualquier correo facilitado para recibir la radiografía final se procesa de manera completamente independiente y cifrada.",
       
       footerSubsidized: "Proyecto subvencionado por la Diputació de Tarragona · Convocatoria de Proyectos de Interés Social 2026",
       footerCopyright: "© Kizuna Global Iniciatives Socials · www.kizunaglobal.org"
     },
     
     en: {
-      badge: "Social Research Project 2026",
+      badge: "Territorial Radiography 2026",
       supportedBy: "Supported by:",
       backBtn: "Back to Home",
       breadcrumbHome: "Home",
       breadcrumbProjects: "Projects & Events",
       breadcrumbCurrent: "Absenteeism Prevention Project 2026",
       
-      title: "Occupational Psychosocial Health, Presenteeism, and Sick Leave in Camp de Tarragona & Catalonia",
+      title: "Radiography of Occupational Psychosocial Health, Presenteeism, and Sick Leave in Camp de Tarragona & Catalonia",
       lead: (
         <>
-          An independent research initiative led by <strong>Kizuna Global Iniciatives Socials</strong> and supported by the <strong>Diputació de Tarragona</strong>, designed to identify the operational root causes of workplace burnout and establish actionable preventive guidelines. The survey is completely anonymous.
+          An independent initiative led by <strong>Kizuna Global Iniciatives Socials</strong> and supported by the <strong>Diputació de Tarragona</strong>. Rather than a conventional academic study, we aim to build a real, practical radiography of the territory to identify the operational root causes of workplace burnout and establish actionable preventive guidelines. The survey is completely anonymous.
         </>
       ),
       ctaBtn: "Take the Anonymous Survey (2-3 min)",
       
-      objectivesTitle: "Research Objectives",
+      objectivesTitle: "Objectives of the Radiography",
       objectives: [
         {
           num: "1",
-          title: "Sectoral & Regional Diagnosis",
+          title: "Sectoral & Territorial Radiography",
           desc: "Map out sick leave and distress patterns across key industries in Camp de Tarragona, including petrochemical plants, logistics, tourism/hospitality, healthcare, and education."
         },
         {
@@ -183,8 +183,8 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
         }
       ],
       
-      diffTitle: "Why does this study provide deeper insights than standard statistics?",
-      diffIntro: "Mainstream reports compiled by mutual insurers and public agencies only record sick leave after an employee has already reached physical or mental exhaustion. Our research investigates the blind spots of aggregated macrodata:",
+      diffTitle: "Why does this radiography provide deeper insights than a conventional study?",
+      diffIntro: "Unlike a theoretical study or mainstream reports compiled by mutual insurers and public agencies —which only record sick leave after an employee has already reached physical or mental exhaustion— our radiography of the territory investigates the real blind spots of aggregated macrodata:",
       diffPoints: [
         {
           bold: "Measurable presenteeism:",
@@ -205,10 +205,10 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       ],
       
       guidelinesTitle: "Action-Oriented Preventive Guidelines",
-      guidelinesDesc: "The findings will serve as the foundation for practical frameworks: healthy digital disconnection, structured return-to-work protocols, and early psychosocial risk management for team leaders.",
+      guidelinesDesc: "This radiography is not meant to be a theoretical study left on a shelf. The findings will serve as the foundation for practical frameworks: healthy digital disconnection, structured return-to-work protocols, and early psychosocial risk management for team leaders.",
       
       anonymityTitle: "Strict Anonymity Guarantee (GDPR)",
-      anonymityDesc: "This study is strictly statistical. No IP addresses or identifying details are stored. Company names are optional, and any email address provided to receive the research report is stored separately and securely.",
+      anonymityDesc: "This radiography is strictly aggregated and statistical. No IP addresses or identifying details are stored. Company names are optional, and any email address provided to receive the final radiography report is stored separately and securely.",
       
       footerSubsidized: "Project subsidized by Diputació de Tarragona · Call for Projects of Social Interest 2026",
       footerCopyright: "© Kizuna Global Iniciatives Socials · www.kizunaglobal.org"
@@ -311,10 +311,10 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
             </h1>
             <p className="text-xs sm:text-sm text-emerald-200/80 mt-1">
               {lang === "ca" 
-                ? "Recerca aplicada i transferència de coneixement a les organitzacions" 
+                ? "Radiografia territorial i transferència de coneixement a les organitzacions" 
                 : lang === "es" 
-                ? "Investigación aplicada y transferencia de conocimiento a las organizaciones" 
-                : "Applied research and knowledge transfer for organizations"}
+                ? "Radiografía territorial y transferencia de conocimiento a las organizaciones" 
+                : "Territorial radiography and knowledge transfer for organizations"}
             </p>
           </div>
 
