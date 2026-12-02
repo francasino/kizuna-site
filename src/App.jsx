@@ -16,8 +16,7 @@ import {
   CalendarCheck,
   Instagram,
   Linkedin,
-  Sparkles,
-  RotateCw
+  Sparkles
 } from "lucide-react";
 
 import logo from "./assets/kizuna-logo.png";
@@ -99,15 +98,12 @@ const ProjectCard = ({
   link,
   linkText,
   icon: Icon,
-  lang,
   isExternal = true,
   onClick,
   index = 0,
   badge,
   accent = "emerald"
 }) => {
-  const [flipped, setFlipped] = useState(false);
-
   const accents = {
     blue: {
       halo: "from-blue-400/50 via-cyan-400/20 to-emerald-400/50",
@@ -115,7 +111,7 @@ const ProjectCard = ({
       ring: "ring-blue-400/40 group-hover:ring-blue-300/80",
       iconWrap: "bg-blue-500/20 border-blue-400/40 text-blue-300 shadow-[0_0_25px_rgba(59,130,246,0.45)]",
       badge: "bg-blue-500/20 border-blue-400/40 text-blue-200",
-      cta: "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/30"
+      cta: "bg-blue-500 hover:bg-blue-600 text-white shadow-blue-500/30 ring-blue-400/40"
     },
     emerald: {
       halo: "from-emerald-400/55 via-teal-300/25 to-lime-400/50",
@@ -123,7 +119,7 @@ const ProjectCard = ({
       ring: "ring-emerald-400/45 group-hover:ring-emerald-300/85",
       iconWrap: "bg-emerald-500/20 border-emerald-400/45 text-emerald-300 shadow-[0_0_25px_rgba(16,185,129,0.45)]",
       badge: "bg-emerald-500/20 border-emerald-400/40 text-emerald-200",
-      cta: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/30"
+      cta: "bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-500/30 ring-emerald-400/40"
     },
     teal: {
       halo: "from-teal-400/55 via-cyan-300/20 to-emerald-400/50",
@@ -131,109 +127,102 @@ const ProjectCard = ({
       ring: "ring-teal-400/40 group-hover:ring-teal-300/80",
       iconWrap: "bg-teal-500/20 border-teal-400/40 text-teal-300 shadow-[0_0_25px_rgba(20,184,166,0.45)]",
       badge: "bg-teal-500/20 border-teal-400/40 text-teal-200",
-      cta: "bg-teal-600 hover:bg-teal-700 text-white shadow-teal-500/30"
+      cta: "bg-teal-500 hover:bg-teal-600 text-white shadow-teal-500/30 ring-teal-400/40"
     }
   };
 
   const theme = accents[accent] || accents.emerald;
 
   return (
-    <div
-      className="group relative w-64 h-64 sm:w-72 sm:h-72 cursor-pointer [perspective:1200px]"
-      onClick={() => setFlipped(!flipped)}
-    >
-      {/* Animated Glowing Orbital Ring */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 16 + index * 3, repeat: Infinity, ease: "linear" }}
-        className={`pointer-events-none absolute -inset-2.5 rounded-full bg-gradient-to-tr ${theme.halo} opacity-55 group-hover:opacity-95 blur-md transition-opacity duration-500`}
-      />
-      <motion.div
-        animate={{ rotate: -360 }}
-        transition={{ duration: 24 + index * 4, repeat: Infinity, ease: "linear" }}
-        className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-emerald-300/35 group-hover:border-emerald-200/70 transition-colors duration-300"
-      />
-
-      {/* Entrance 360-degree 3D Spin Wrapper */}
-      <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.7, rotateY: -360 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{
-          duration: 1.2,
-          delay: index * 0.22,
-          ease: [0.22, 1, 0.36, 1]
+    <div className="flex flex-col items-center gap-6 w-64 sm:w-72">
+      {/* Spinning Entrance Medallion Card (Non-turnable on click) */}
+      <a
+        href={link}
+        target={isExternal && link !== "#" ? "_blank" : undefined}
+        rel={isExternal && link !== "#" ? "noopener noreferrer" : undefined}
+        onClick={(e) => {
+          if (onClick) {
+            onClick(e);
+          } else if (link === "#") {
+            e.preventDefault();
+          }
         }}
-        className="relative w-full h-full"
-        style={{ transformStyle: "preserve-3d" }}
+        className="group relative w-64 h-64 sm:w-72 sm:h-72 [perspective:1200px] block"
       >
+        {/* Animated Glowing Orbital Ring */}
         <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 16 + index * 3, repeat: Infinity, ease: "linear" }}
+          className={`pointer-events-none absolute -inset-2.5 rounded-full bg-gradient-to-tr ${theme.halo} opacity-55 group-hover:opacity-95 blur-md transition-opacity duration-500`}
+        />
+        <motion.div
+          animate={{ rotate: -360 }}
+          transition={{ duration: 24 + index * 4, repeat: Infinity, ease: "linear" }}
+          className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-emerald-300/35 group-hover:border-emerald-200/70 transition-colors duration-300"
+        />
+
+        {/* Entrance 360-degree 3D Spin Wrapper */}
+        <motion.div
+          initial={{ opacity: 0, y: 60, scale: 0.7, rotateY: -360 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 1.2,
+            delay: index * 0.22,
+            ease: [0.22, 1, 0.36, 1]
+          }}
+          whileHover={{ scale: 1.05, y: -6 }}
           className="relative w-full h-full"
           style={{ transformStyle: "preserve-3d" }}
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          whileHover={{
-            scale: 1.05,
-            y: -6,
-            rotateY: flipped ? 180 : 12
-          }}
-          transition={{ type: "spring", stiffness: 180, damping: 18 }}
         >
-          {/* Front Side */}
           <div
             className={`absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center p-7 bg-gradient-to-br ${theme.frontBg} text-white shadow-[0_25px_60px_rgba(0,0,0,0.6)] ring-2 ${theme.ring} text-center select-none overflow-hidden transition-all duration-300`}
-            style={{ backfaceVisibility: "hidden" }}
           >
             {/* Subtle glass shine */}
             <div className="pointer-events-none absolute -top-12 -left-12 w-36 h-36 rounded-full bg-white/10 blur-2xl" />
 
             {badge && (
-              <span className={`mb-3 px-2.5 py-0.5 rounded-full border text-[10px] uppercase tracking-widest font-bold ${theme.badge}`}>
+              <span className={`mb-2.5 px-2.5 py-0.5 rounded-full border text-[10px] uppercase tracking-widest font-bold ${theme.badge}`}>
                 {badge}
               </span>
             )}
 
-            <div className={`p-3.5 rounded-2xl border mb-3 transition-transform duration-300 group-hover:scale-110 ${theme.iconWrap}`}>
-              <Icon className="w-8 h-8 sm:w-9 sm:h-9" />
+            <div className={`p-3 rounded-2xl border mb-2.5 transition-transform duration-300 group-hover:scale-110 ${theme.iconWrap}`}>
+              <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
             </div>
 
             <h4 className="font-serif font-bold text-base sm:text-lg leading-snug px-2 text-white drop-shadow">
               {title}
             </h4>
 
-            <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-emerald-200/85 group-hover:text-white font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/15 transition">
-              <RotateCw className="w-3 h-3 group-hover:rotate-180 transition-transform duration-500" />
-              {lang === "es" ? "Girar tarjeta" : lang === "ca" ? "Girar targeta" : "Spin card"}
-            </span>
-          </div>
-
-          {/* Back Side */}
-          <div
-            className="absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center p-7 bg-gradient-to-br from-white via-emerald-50 to-teal-100 text-emerald-950 shadow-[0_25px_60px_rgba(16,185,129,0.35)] ring-4 ring-emerald-400/50 text-center"
-            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-          >
-            <h5 className="font-serif font-bold text-sm sm:text-base text-emerald-950 mb-2 line-clamp-2 px-2">
-              {title}
-            </h5>
-            <p className="text-xs sm:text-sm leading-relaxed text-emerald-900/90 line-clamp-4 px-2">
+            <p className="mt-2 text-xs leading-relaxed text-emerald-100/85 line-clamp-3 px-2">
               {description}
             </p>
-            <a
-              href={link}
-              target={isExternal ? "_blank" : undefined}
-              rel={isExternal ? "noopener noreferrer" : undefined}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onClick) {
-                  onClick(e);
-                }
-              }}
-              className={`mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-lg transition-all hover:scale-105 cursor-pointer ${theme.cta}`}
-            >
-              {linkText} <ChevronRight className="w-4 h-4" />
-            </a>
           </div>
         </motion.div>
-      </motion.div>
+      </a>
+
+      {/* Direct Link Button Below Card */}
+      <motion.a
+        href={link}
+        target={isExternal && link !== "#" ? "_blank" : undefined}
+        rel={isExternal && link !== "#" ? "noopener noreferrer" : undefined}
+        onClick={(e) => {
+          if (onClick) {
+            onClick(e);
+          } else if (link === "#") {
+            e.preventDefault();
+          }
+        }}
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, delay: index * 0.22 + 0.35 }}
+        className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold tracking-wide shadow-lg ring-1 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 cursor-pointer group ${theme.cta}`}
+      >
+        <span>{linkText}</span>
+        <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+      </motion.a>
     </div>
   );
 };
@@ -507,7 +496,7 @@ export default function App() {
           cookieAccept: "Aceptar cookies",
           projectsEventsMenu: "Proyectos y Eventos",
           projectsEventsTitle: "Proyectos y Eventos Recientes",
-          projectsEventsLead: "Explora nuestras iniciativas y eventos recientes más destacados. Haz clic en las tarjetas para girarlas y descubrir más detalles.",
+          projectsEventsLead: "Explora nuestras iniciativas y eventos recientes más destacados.",
           project1Title: "Hasta Que Él Venga",
           project1Desc: "Organizamos la tercera edición de este congreso interdenominacional a nivel Nacional y Europeo",
           project1LinkText: "Ver Eventos / Web",
@@ -579,7 +568,7 @@ export default function App() {
           cookieAccept: "Acceptar galetes",
           projectsEventsMenu: "Projectes i Esdeveniments",
           projectsEventsTitle: "Projectes i Esdeveniments Recents",
-          projectsEventsLead: "Explora les nostres iniciatives i esdeveniments recents més destacats. Fes clic a les targetes per girar-les i descobrir més detalls.",
+          projectsEventsLead: "Explora les nostres iniciatives i esdeveniments recents més destacats.",
           project1Title: "Hasta Que Él Venga",
           project1Desc: "Organitzem la tercera edició d'aquest congrés interdenominacional a nivell Nacional i Europeu",
           project1LinkText: "Veure Esdeveniments / Web",
@@ -651,7 +640,7 @@ export default function App() {
           cookieAccept: "Accept cookies",
           projectsEventsMenu: "Projects & Events",
           projectsEventsTitle: "Recent Projects & Events",
-          projectsEventsLead: "Explore our featured recent initiatives and events. Click on the cards to spin them and discover more details.",
+          projectsEventsLead: "Explore our featured recent initiatives and events.",
           project1Title: "Hasta Que Él Venga",
           project1Desc: "We organize the third edition of this interdenominational congress at National and European level",
           project1LinkText: "View Events / Web",
