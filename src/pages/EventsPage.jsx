@@ -540,13 +540,6 @@ export default function EventsPage({ lang, setLang, onBack }) {
                   className="relative w-56 sm:w-64 lg:w-72 h-auto rounded-3xl border border-white/15 shadow-2xl shadow-blue-950/70"
                 />
               </div>
-              <a
-                href={`mailto:${cur.contactEmail}?subject=Consulta%20Kizuna%20Global%20Events`}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-blue-200/85 hover:text-white transition-colors"
-              >
-                <Mail className="w-4 h-4 text-blue-400" />
-                <span>{cur.contactEmail}</span>
-              </a>
             </div>
           </div>
         </motion.section>
@@ -838,17 +831,8 @@ export default function EventsPage({ lang, setLang, onBack }) {
       </main>
 
       {/* Footer for Events Subdomain */}
-      <footer className="mt-20 border-t border-white/10 pt-8 text-center text-xs text-blue-200/60 space-y-2">
+      <footer className="mt-20 border-t border-white/10 pt-8 text-center text-xs text-blue-200/60">
         <p>© {new Date().getFullYear()} KIZUNA GLOBAL EVENTS · Associació Kizuna Global</p>
-        <p>
-          <a
-            href={`mailto:${cur.contactEmail}`}
-            className="inline-flex items-center gap-1.5 font-mono text-blue-300/80 hover:text-white transition-colors"
-          >
-            <Mail className="w-3.5 h-3.5" />
-            {cur.contactEmail}
-          </a>
-        </p>
       </footer>
     </div>
   );

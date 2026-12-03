@@ -297,7 +297,7 @@ export default function App() {
     const message = formData.get("message") || "";
     
     const body = `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`;
-    window.location.href = `mailto:fran.casino@kizunaglobal.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:info@kizunaglobal.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   useEffect(() => {
@@ -1393,7 +1393,7 @@ export default function App() {
               <li><span className="text-white/60 font-normal">{t.legalNIF}:</span> G24875486</li>
               <li><span className="text-white/60 font-normal">{t.legalRegistry}:</span> Registre d'Entitats de la Generalitat de Catalunya (№ 79454)</li>
               <li><span className="text-white/60 font-normal">{t.legalAddress}:</span> AVGDA LLUIS COMPANYS 14, LOCAL B1, 43005, TARRAGONA</li>
-              <li><span className="text-white/60 font-normal">{t.legalContact}:</span> fran.casino@kizunaglobal.org</li>
+              <li><span className="text-white/60 font-normal">{t.legalContact}:</span> info@kizunaglobal.org</li>
             </ul>
           </motion.div>
 
