@@ -278,15 +278,75 @@ export default function App() {
       setCurrentRoute("home");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (route === "projecte_absentisme_diputacio_2026") {
-      window.history.pushState({}, "", "/projecte_absentisme_diputacio_2026");
+      window.history.pushState({}, "", "/projecte_absentisme_diputacio_2026/");
       setCurrentRoute("projecte_absentisme_diputacio_2026");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (route === "events") {
-      window.history.pushState({}, "", "/events");
+      window.history.pushState({}, "", "/events/");
       setCurrentRoute("events");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+
+    const seoByRoute = {
+      home: {
+        canonical: "https://kizunaglobal.org/",
+        title: {
+          es: "Kizuna Global | Educación, Salud Mental, Igualdad e IA Ética",
+          ca: "Kizuna Global | Educació, Salut Mental, Igualtat i IA Ètica",
+          en: "Kizuna Global | Education, Mental Health, Equality & Ethical AI"
+        }[lang],
+        description: {
+          es: "Kizuna Global Iniciatives Socials es una asociación sin ánimo de lucro con sede en Tarragona que impulsa la educación inclusiva, la salud mental, la igualdad, la resiliencia digital y la IA ética, alineada con la Agenda 2030.",
+          ca: "Kizuna Global Iniciatives Socials és una associació sense ànim de lucre amb seu a Tarragona que impulsa l'educació inclusiva, la salut mental, la igualtat, la resiliència digital i la IA ètica, alineada amb l'Agenda 2030.",
+          en: "Kizuna Global Iniciatives Socials is a non-profit association based in Tarragona driving inclusive education, mental health, equality, digital resilience, and ethical AI aligned with the UN 2030 Agenda."
+        }[lang]
+      },
+      events: {
+        canonical: "https://kizunaglobal.org/events/",
+        title: {
+          es: "Kizuna Global Events | Experiencias, Espacios, Congresos y Agencia de Viajes",
+          ca: "Kizuna Global Events | Experiències, Espais, Congressos i Agència de Viatges",
+          en: "Kizuna Global Events | Experiences, Venues, Congresses & Travel Agency"
+        }[lang],
+        description: {
+          es: "Organización integral de eventos, logística de congresos, agencia de viajes y catálogo de 59 experiencias, alojamientos y espacios para empresas y grupos en Costa Daurada, Penedès y Terres de l'Ebre.",
+          ca: "Organització integral d'esdeveniments, logística de congressos, agència de viatges i catàleg de 59 experiències, allotjaments i espais per a empreses i grups a la Costa Daurada, el Penedès i les Terres de l'Ebre.",
+          en: "End-to-end event management, congress logistics, travel agency services, and a catalog of 59 corporate experiences, accommodations, and venues across Costa Daurada, Penedès, and Terres de l'Ebre."
+        }[lang]
+      },
+      projecte_absentisme_diputacio_2026: {
+        canonical: "https://kizunaglobal.org/projecte_absentisme_diputacio_2026/",
+        title: {
+          es: "Radiografía Prevención Absentismo 2026 | Kizuna Global & Diputació de Tarragona",
+          ca: "Radiografia Prevenció Absentisme 2026 | Kizuna Global i Diputació de Tarragona",
+          en: "Absenteeism Prevention Radiography 2026 | Kizuna Global & Diputació de Tarragona"
+        }[lang],
+        description: {
+          es: "Radiografía territorial sobre salud psicosocial, presentismo y bajas laborales en el Camp de Tarragona y Cataluña, impulsada por Kizuna Global Iniciatives Socials con el apoyo de la Diputació de Tarragona.",
+          ca: "Radiografia territorial sobre salut psicosocial, presentisme i baixes laborals al Camp de Tarragona i Catalunya, impulsada per Kizuna Global Iniciatives Socials amb el suport de la Diputació de Tarragona.",
+          en: "Territorial radiography on psychosocial health, presenteeism, and sick leave in Camp de Tarragona and Catalonia, led by Kizuna Global Iniciatives Socials with the support of Diputació de Tarragona."
+        }[lang]
+      }
+    };
+
+    const meta = seoByRoute[currentRoute] || seoByRoute.home;
+    document.title = meta.title;
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement("link");
+      canonicalEl.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute("href", meta.canonical);
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute("content", meta.description);
+  }, [currentRoute, lang]);
 
   const handleContactSubmit = (e) => {
     e.preventDefault();
@@ -1017,7 +1077,7 @@ export default function App() {
               badge={{ es: "Congreso Europeo", ca: "Congrés Europeu", en: "European Congress" }[lang]}
               title={t.project1Title}
               description={t.project1Desc}
-              link="/events"
+              link="/events/"
               linkText={t.project1LinkText}
               icon={Globe2}
               lang={lang}
@@ -1030,7 +1090,7 @@ export default function App() {
               badge={{ es: "Radiografía 2026", ca: "Radiografia 2026", en: "Radiography 2026" }[lang]}
               title={t.project2Title}
               description={t.project2Desc}
-              link="/projecte_absentisme_diputacio_2026"
+              link="/projecte_absentisme_diputacio_2026/"
               linkText={t.project2LinkText}
               icon={HeartHandshake}
               lang={lang}

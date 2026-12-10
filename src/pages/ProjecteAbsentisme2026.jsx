@@ -79,7 +79,7 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       anonymityDesc: "El qüestionari té caràcter estrictament anònim i serveix únicament per construir aquesta radiografia agregada del territori. No es recullen noms, adreces IP ni dades de contacte vinculades a les respostes. La identificació de l'empresa és totalment opcional. El correu electrònic només es demana si la persona desitja rebre la radiografia final i s'arxiva de forma dissociada.",
       
       footerSubsidized: "Projecte subvencionat per la Diputació de Tarragona · Convocatòria de Projectes d'Interès Social 2026",
-      footerCopyright: "© Kizuna Global Iniciatives Socials · www.kizunaglobal.org"
+      footerCopyright: "© Kizuna Global Iniciatives Socials · kizunaglobal.org"
     },
     
     es: {
@@ -145,7 +145,7 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       anonymityDesc: "Esta radiografía es puramente agregada y estadística. No se rastrean direcciones IP ni se requiere identificación obligatoria de la empresa ni del empleado. Cualquier correo facilitado para recibir la radiografía final se procesa de manera completamente independiente y cifrada.",
       
       footerSubsidized: "Proyecto subvencionado por la Diputació de Tarragona · Convocatoria de Proyectos de Interés Social 2026",
-      footerCopyright: "© Kizuna Global Iniciatives Socials · www.kizunaglobal.org"
+      footerCopyright: "© Kizuna Global Iniciatives Socials · kizunaglobal.org"
     },
     
     en: {
@@ -211,7 +211,7 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       anonymityDesc: "This radiography is strictly aggregated and statistical. No IP addresses or identifying details are stored. Company names are optional, and any email address provided to receive the final radiography report is stored separately and securely.",
       
       footerSubsidized: "Project subsidized by Diputació de Tarragona · Call for Projects of Social Interest 2026",
-      footerCopyright: "© Kizuna Global Iniciatives Socials · www.kizunaglobal.org"
+      footerCopyright: "© Kizuna Global Iniciatives Socials · kizunaglobal.org"
     }
   };
 
@@ -493,11 +493,11 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
           <p>
             © Kizuna Global Iniciatives Socials ·{" "}
             <a 
-              href="https://www.kizunaglobal.org" 
+              href="https://kizunaglobal.org/" 
               onClick={onBack}
               className="underline hover:text-white transition-colors"
             >
-              www.kizunaglobal.org
+              kizunaglobal.org
             </a>
           </p>
         </footer>

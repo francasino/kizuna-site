@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://kizunaglobal.org/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/kizuna-logo.png</image:loc>
+      <image:title>Kizuna Global Iniciatives Socials Logo</image:title>
+      <image:caption>Official logo of Kizuna Global Iniciatives Socials, non-profit association based in Tarragona, Spain.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/premi-impacte-social-urv.jpg</image:loc>
+      <image:title>Premi Joan Pedrerol Gallego a l'impacte social de la recerca</image:title>
+      <image:caption>Recognition of social research impact in Tarragona with members of Kizuna Global.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/swim-for-ela.jpg</image:loc>
+      <image:title>Kizuna Global solidarity participation in Swim for ELA</image:title>
+      <image:caption>Community solidarity and awareness activity supporting Swim for ELA.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/montserrat-catalonia.jpg</image:loc>
+      <image:title>Kizuna Global initiatives in Catalonia</image:title>
+      <image:caption>Montserrat, Catalonia — regional context of Kizuna Global Iniciatives Socials.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://kizunaglobal.org/events/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/kizuna-events-logo.jpg</image:loc>
+      <image:title>Kizuna Global Events Logo</image:title>
+      <image:caption>Kizuna Global Events — end-to-end event management, corporate experiences, and travel agency services in Costa Daurada, Penedès, and Terres de l'Ebre.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://kizunaglobal.org/projecte_absentisme_diputacio_2026/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/kizuna-logo.png</image:loc>
+      <image:title>Kizuna Global Iniciatives Socials — Absenteeism Prevention Radiography 2026</image:title>
+      <image:caption>Territorial radiography on psychosocial health, presenteeism, and workplace absenteeism in Camp de Tarragona and Catalonia.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/diputacio_tarragona.svg</image:loc>
+      <image:title>Diputació de Tarragona</image:title>
+      <image:caption>Institutional support by Diputació de Tarragona for the 2026 Absenteeism Prevention Radiography.</image:caption>
+    </image:image>
+  </url>
+</urlset>
