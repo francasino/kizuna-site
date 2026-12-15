@@ -43,11 +43,11 @@ export default function EventsPage({ lang, setLang, onBack }) {
       backBtn: "Tornar a l'inici",
       breadcrumbHome: "Inici",
       breadcrumbEvents: "Esdeveniments",
-      companyBadge: "Empresa Associada a KIZUNA GLOBAL",
-      heroTitle: "KIZUNA GLOBAL EVENTS",
+      companyBadge: "Societat Mercantil Independent · KIZUNA GLOBAL EVENTS S.L.",
+      heroTitle: "KIZUNA GLOBAL EVENTS S.L.",
       heroSubtitle: "Organització Integral d'Esdeveniments, Logística i Serveis d'Agència de Viatges",
       heroLead:
-        "KIZUNA GLOBAL EVENTS és la companyia associada a KIZUNA GLOBAL que s'encarrega d'organitzar tota la logística i acompanyar la gestió i coordinació integral de tots els elements necessaris per a l'organització d'esdeveniments d'alta complexitat, assumint totes les funcions pròpies d'una agència de viatges. Comptem amb una immensa xarxa de contactes institucionals, operatius i de serveis, i el nostre equip humà acumula més de 30 anys d'experiència consolidada oferint aquests serveis especialitzats.",
+        "KIZUNA GLOBAL EVENTS S.L. (NIF: B05598248) és una societat mercantil independent encarregada d'organitzar tota la logística i acompanyar la gestió i coordinació integral d'esdeveniments d'alta complexitat, assumint totes les funcions pròpies d'una agència de viatges. Comptem amb una àmplia xarxa de contactes institucionals, operatius i de serveis, i el nostre equip humà acumula més de 30 anys d'experiència consolidada.",
       
       pillarsTitle: "Capacitats i Serveis Globals",
       pillars: [
@@ -119,19 +119,25 @@ export default function EventsPage({ lang, setLang, onBack }) {
       contactTitle: "Necessites organitzar el teu esdeveniment o congrés?",
       contactLead:
         "A KIZUNA GLOBAL EVENTS posem a la teva disposició la nostra experiència de més de 30 anys i tota la nostra xarxa logística i d'agència de viatges per fer del teu projecte un èxit rotund.",
-      contactBtn: "Contacta amb KIZUNA GLOBAL EVENTS",
-      contactEmail: "esther.creus@kizunaglobal.org"
+      contactBtn: "Contacta amb KIZUNA GLOBAL EVENTS S.L.",
+      contactEmail: "esther.creus@kizunaglobal.org",
+      legalTitle: "Identificació legal i dades fiscals (Societat Mercantil)",
+      legalCompanyLabel: "Raó social",
+      legalNifLabel: "NIF",
+      legalAddressLabel: "Domicili social",
+      legalNote:
+        "Nota de separació jurídica: Els serveis comercials d'organització d'esdeveniments, congressos, viatges i logística descrits en aquesta pàgina són prestats per la societat mercantil KIZUNA GLOBAL EVENTS S.L. (NIF: B05598248) de manera totalment independent a l'associació sense ànim de lucre KIZUNA GLOBAL INICIATIVES SOCIALS (NIF: G24875486)."
     },
 
     es: {
       backBtn: "Volver al inicio",
       breadcrumbHome: "Inicio",
       breadcrumbEvents: "Eventos",
-      companyBadge: "Empresa Asociada a KIZUNA GLOBAL",
-      heroTitle: "KIZUNA GLOBAL EVENTS",
+      companyBadge: "Sociedad Mercantil Independiente · KIZUNA GLOBAL EVENTS S.L.",
+      heroTitle: "KIZUNA GLOBAL EVENTS S.L.",
       heroSubtitle: "Organización Integral de Eventos, Logística y Servicios de Agencia de Viajes",
       heroLead:
-        "KIZUNA GLOBAL EVENTS es la compañía asociada a KIZUNA GLOBAL que se encarga de organizar toda la logística y acompañar la gestión y coordinación integral de todos los elementos necesarios para la organización de eventos de máxima envergadura, asumiendo todas las labores típicas de una agencia de viajes especializada. Contamos con una enorme red de contactos institucionales, operativos y de servicios, y nuestro equipo acumula más de 30 años de experiencia contrastada ofreciendo estos servicios.",
+        "KIZUNA GLOBAL EVENTS S.L. (NIF: B05598248) es una sociedad mercantil independiente encargada de organizar toda la logística y acompañar la gestión y coordinación integral de eventos de máxima envergadura, asumiendo todas las labores propias de una agencia de viajes especializada. Contamos con una extensa red de contactos institucionales, operativos y de servicios, y nuestro equipo acumula más de 30 años de experiencia contrastada.",
 
       pillarsTitle: "Capacidades y Servicios Globales",
       pillars: [
@@ -202,19 +208,25 @@ export default function EventsPage({ lang, setLang, onBack }) {
       contactTitle: "¿Deseas organizar tu congreso o evento corporativo?",
       contactLead:
         "En KIZUNA GLOBAL EVENTS ponemos a tu disposición más de 30 años de experiencia contrastada, una red integral de contactos y servicios plenos de agencia de viajes para que tu evento sea un éxito rotundo.",
-      contactBtn: "Contactar con KIZUNA GLOBAL EVENTS",
-      contactEmail: "esther.creus@kizunaglobal.org"
+      contactBtn: "Contactar con KIZUNA GLOBAL EVENTS S.L.",
+      contactEmail: "esther.creus@kizunaglobal.org",
+      legalTitle: "Identificación legal y datos fiscales (Sociedad Mercantil)",
+      legalCompanyLabel: "Razón social",
+      legalNifLabel: "NIF",
+      legalAddressLabel: "Domicilio social",
+      legalNote:
+        "Nota de separación jurídica: Los servicios comerciales de organización de eventos, congresos, agencia de viajes y logística son prestados por la sociedad mercantil KIZUNA GLOBAL EVENTS S.L. (NIF: B05598248) de forma totalmente independiente a la asociación sin ánimo de lucro KIZUNA GLOBAL INICIATIVES SOCIALS (NIF: G24875486)."
     },
 
     en: {
       backBtn: "Back to Home",
       breadcrumbHome: "Home",
       breadcrumbEvents: "Events",
-      companyBadge: "Associated Company of KIZUNA GLOBAL",
-      heroTitle: "KIZUNA GLOBAL EVENTS",
+      companyBadge: "Independent Commercial Company · KIZUNA GLOBAL EVENTS S.L.",
+      heroTitle: "KIZUNA GLOBAL EVENTS S.L.",
       heroSubtitle: "End-to-End Event Management, Logistics & Travel Agency Operations",
       heroLead:
-        "KIZUNA GLOBAL EVENTS is the associated company of KIZUNA GLOBAL that organises all logistics and accompanies the management and arrangement of all necessary elements for event organization, including all typical services of a full-service travel agency. We possess a vast network of contacts and service providers, and our team brings more than 30 years of proven experience delivering high-impact, large-scale events.",
+        "KIZUNA GLOBAL EVENTS S.L. (Tax ID: B05598248) is an independent mercantile company responsible for full-scope logistics and comprehensive coordination of large-scale events and congresses, including full-service travel agency operations. We rely on an extensive network of service providers and a team with over 30 years of proven experience.",
 
       pillarsTitle: "Core Capabilities & Global Services",
       pillars: [
@@ -286,8 +298,14 @@ export default function EventsPage({ lang, setLang, onBack }) {
       contactTitle: "Planning a major event or conference?",
       contactLead:
         "KIZUNA GLOBAL EVENTS provides over 30 years of experience, a vast network of industry partners, and complete travel agency capabilities to ensure your event's absolute success.",
-      contactBtn: "Contact KIZUNA GLOBAL EVENTS",
-      contactEmail: "esther.creus@kizunaglobal.org"
+      contactBtn: "Contact KIZUNA GLOBAL EVENTS S.L.",
+      contactEmail: "esther.creus@kizunaglobal.org",
+      legalTitle: "Legal Identification & Tax Details (Mercantile Company)",
+      legalCompanyLabel: "Legal Name",
+      legalNifLabel: "Tax ID (NIF)",
+      legalAddressLabel: "Registered Office",
+      legalNote:
+        "Legal separation notice: All commercial event management, congress, travel agency, and logistics services offered on this page are provided by the independent mercantile company KIZUNA GLOBAL EVENTS S.L. (Tax ID: B05598248), completely separate from the non-profit association KIZUNA GLOBAL INICIATIVES SOCIALS (Tax ID: G24875486)."
     }
   };
 
@@ -828,11 +846,58 @@ export default function EventsPage({ lang, setLang, onBack }) {
             </div>
           </div>
         </motion.section>
+
+        {/* Legal Identification & Tax Details Block (KIZUNA GLOBAL EVENTS S.L.) */}
+        <section
+          aria-labelledby="events-legal-title"
+          className="rounded-3xl bg-slate-950/75 backdrop-blur-md border border-blue-500/25 p-6 sm:p-8 shadow-xl space-y-5"
+        >
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-300">
+              <Building2 className="w-5 h-5" />
+            </div>
+            <h3 id="events-legal-title" className="text-lg sm:text-xl font-serif font-bold text-white">
+              {cur.legalTitle}
+            </h3>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-4 text-sm">
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <span className="block text-[11px] uppercase tracking-wider text-blue-300/75 font-semibold">
+                {cur.legalCompanyLabel}
+              </span>
+              <span className="mt-1 block font-bold text-white">KIZUNA GLOBAL EVENTS S.L.</span>
+            </div>
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <span className="block text-[11px] uppercase tracking-wider text-blue-300/75 font-semibold">
+                {cur.legalNifLabel}
+              </span>
+              <span className="mt-1 block font-mono font-bold text-white">B05598248</span>
+            </div>
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <span className="block text-[11px] uppercase tracking-wider text-blue-300/75 font-semibold">
+                {cur.legalAddressLabel}
+              </span>
+              <span className="mt-1 block font-medium text-slate-200">
+                Rambla Lluís Companys 14 - local B1, 43005 Tarragona (Tarragona)
+              </span>
+            </div>
+          </div>
+
+          <p className="text-xs sm:text-sm text-blue-100/85 leading-relaxed bg-blue-950/40 border border-blue-500/20 rounded-2xl p-4">
+            {cur.legalNote}
+          </p>
+        </section>
       </main>
 
       {/* Footer for Events Subdomain */}
-      <footer className="mt-20 border-t border-white/10 pt-8 text-center text-xs text-blue-200/60">
-        <p>© {new Date().getFullYear()} KIZUNA GLOBAL EVENTS · Associació Kizuna Global</p>
+      <footer className="mt-16 border-t border-white/10 pt-8 px-4 text-center text-xs text-blue-200/70 space-y-2 max-w-5xl mx-auto">
+        <p className="font-semibold text-white/90">
+          © {new Date().getFullYear()} KIZUNA GLOBAL EVENTS S.L. · NIF: B05598248 · Rambla Lluís Companys 14 - local B1, 43005 Tarragona (Tarragona)
+        </p>
+        <p className="text-blue-200/60">
+          {cur.legalNote}
+        </p>
       </footer>
     </div>
   );

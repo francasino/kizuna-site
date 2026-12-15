@@ -10,11 +10,14 @@ import {
   BarChart3, 
   Sparkles, 
   Lock, 
-  HeartPulse 
+  HeartPulse,
+  Download,
+  Building2,
+  ClipboardCheck
 } from "lucide-react";
 import diputacioLogo from "../assets/diputacio_tarragona.svg";
 
-export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
+export default function ProjecteAbsentisme2026({ lang, setLang, onBack, onOpenTransparency }) {
   const content = {
     ca: {
       badge: "Radiografia Territorial 2026",
@@ -77,7 +80,17 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       
       anonymityTitle: "Garantia Estricta d'Anonimat (RGPD)",
       anonymityDesc: "El qüestionari té caràcter estrictament anònim i serveix únicament per construir aquesta radiografia agregada del territori. No es recullen noms, adreces IP ni dades de contacte vinculades a les respostes. La identificació de l'empresa és totalment opcional. El correu electrònic només es demana si la persona desitja rebre la radiografia final i s'arxiva de forma dissociada.",
-      
+
+      impactTitle: "Indicadors d'Impacte i Resultats (En execució 2026)",
+      impactLead: "Seguiment transparent de l'abast territorial del projecte subvencionat per la Diputació de Tarragona.",
+      impactMetrics: [
+        { label: "Empreses i entitats participants", value: "En recollida", sub: "Teixit empresarial i institucional del Camp de Tarragona" },
+        { label: "Enquestes anònimes recollides", value: "Fase activa", sub: "Participació oberta a persones treballadores i direcció" },
+        { label: "Informes i guies descarregables", value: "2 entregables", sub: "Radiografia Territorial 2026 + Guia de Pautes Preventives" }
+      ],
+      reportBtn: "Sol·licitar notificació de l'informe final (PDF)",
+      transparencyBtn: "Consultar fitxa al Portal de Transparència",
+
       footerSubsidized: "Projecte subvencionat per la Diputació de Tarragona · Convocatòria de Projectes d'Interès Social 2026",
       footerCopyright: "© Kizuna Global Iniciatives Socials · kizunaglobal.org"
     },
@@ -143,7 +156,17 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       
       anonymityTitle: "Garantía Total de Anonimato",
       anonymityDesc: "Esta radiografía es puramente agregada y estadística. No se rastrean direcciones IP ni se requiere identificación obligatoria de la empresa ni del empleado. Cualquier correo facilitado para recibir la radiografía final se procesa de manera completamente independiente y cifrada.",
-      
+
+      impactTitle: "Indicadores de Impacto y Resultados (En ejecución 2026)",
+      impactLead: "Seguimiento transparente del alcance territorial del proyecto subvencionado por la Diputació de Tarragona.",
+      impactMetrics: [
+        { label: "Empresas y entidades participantes", value: "En recogida", sub: "Tejido empresarial e institucional del Camp de Tarragona" },
+        { label: "Encuestas anónimas recogidas", value: "Fase activa", sub: "Participación abierta a personas trabajadoras y dirección" },
+        { label: "Informes y guías descargables", value: "2 entregables", sub: "Radiografía Territorial 2026 + Guía de Pautas Preventivas" }
+      ],
+      reportBtn: "Solicitar aviso de descarga del informe final (PDF)",
+      transparencyBtn: "Consultar ficha en el Portal de Transparencia",
+
       footerSubsidized: "Proyecto subvencionado por la Diputació de Tarragona · Convocatoria de Proyectos de Interés Social 2026",
       footerCopyright: "© Kizuna Global Iniciatives Socials · kizunaglobal.org"
     },
@@ -209,7 +232,17 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
       
       anonymityTitle: "Strict Anonymity Guarantee (GDPR)",
       anonymityDesc: "This radiography is strictly aggregated and statistical. No IP addresses or identifying details are stored. Company names are optional, and any email address provided to receive the final radiography report is stored separately and securely.",
-      
+
+      impactTitle: "Impact Indicators & Deliverables (2026 In Progress)",
+      impactLead: "Transparent tracking of the territorial scope of this project supported by Diputació de Tarragona.",
+      impactMetrics: [
+        { label: "Participating companies & entities", value: "Collecting", sub: "SMEs and institutions across Camp de Tarragona" },
+        { label: "Anonymous surveys collected", value: "Active phase", sub: "Open participation for workers and leadership teams" },
+        { label: "Downloadable reports & guides", value: "2 deliverables", sub: "2026 Territorial Radiography + Preventive Guidelines" }
+      ],
+      reportBtn: "Request notification for final report download (PDF)",
+      transparencyBtn: "View record in Transparency Portal",
+
       footerSubsidized: "Project subsidized by Diputació de Tarragona · Call for Projects of Social Interest 2026",
       footerCopyright: "© Kizuna Global Iniciatives Socials · kizunaglobal.org"
     }
@@ -484,6 +517,66 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack }) {
                 {cur.anonymityDesc}
               </p>
             </div>
+          </div>
+        </motion.section>
+
+        {/* Impact & Results Indicators */}
+        <motion.section
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="rounded-3xl bg-gradient-to-br from-emerald-950/70 via-white/[0.04] to-teal-950/60 backdrop-blur-md p-7 sm:p-9 border border-emerald-400/30 shadow-2xl space-y-6"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
+                {cur.impactTitle}
+              </h3>
+              <p className="mt-1 text-sm text-emerald-200/80">{cur.impactLead}</p>
+            </div>
+            {onOpenTransparency && (
+              <button
+                onClick={onOpenTransparency}
+                className="inline-flex items-center gap-2 text-xs font-bold text-emerald-300 hover:text-white bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 px-4 py-2 rounded-xl transition cursor-pointer w-fit"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>{cur.transparencyBtn}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {cur.impactMetrics.map((m, idx) => {
+              const IconComp = idx === 0 ? Building2 : idx === 1 ? ClipboardCheck : Download;
+              return (
+                <div
+                  key={idx}
+                  className="p-5 rounded-2xl bg-black/30 border border-white/10 space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs uppercase tracking-wider font-semibold text-emerald-300/80">
+                      {m.label}
+                    </span>
+                    <IconComp className="w-4 h-4 text-emerald-400 shrink-0" />
+                  </div>
+                  <div className="text-2xl font-serif font-bold text-white">{m.value}</div>
+                  <p className="text-xs text-emerald-200/75 leading-relaxed">{m.sub}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-2 flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:info@kizunaglobal.org?subject=${encodeURIComponent(
+                "Solicitud informe final · Radiografía Prevención Absentismo 2026"
+              )}`}
+              className="inline-flex items-center gap-2 text-sm font-bold text-emerald-950 bg-emerald-300 hover:bg-emerald-200 px-5 py-2.5 rounded-xl transition shadow-md"
+            >
+              <Download className="w-4 h-4" />
+              <span>{cur.reportBtn}</span>
+            </a>
           </div>
         </motion.section>
 

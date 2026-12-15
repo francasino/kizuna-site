@@ -162,7 +162,7 @@ function spaFallbackPlugin() {
                   "@type": "GovernmentOrganization",
                   name: "Diputació de Tarragona"
                 },
-                dateModified: "2026-12-10"
+                dateModified: "2026-12-15"
               },
               {
                 "@type": "BreadcrumbList",
@@ -188,12 +188,12 @@ function spaFallbackPlugin() {
         "utf8"
       );
 
-      // Subpage 2: /events/
+      // Subpage 2: /events/ (Independent mercantile company: KIZUNA GLOBAL EVENTS S.L.)
       const eventsUrl = `${SITE_URL}/events/`;
       const eventsTitle =
-        "Kizuna Global Events | Experiencias, Espacios, Congresos y Agencia de Viajes";
+        "Kizuna Global Events S.L. | Experiencias, Espacios, Congresos y Agencia de Viajes";
       const eventsDesc =
-        "Organización integral de eventos, logística de congresos, agencia de viajes y catálogo de 59 experiencias, alojamientos y espacios para empresas y grupos en Costa Daurada, Penedès y Terres de l'Ebre.";
+        "KIZUNA GLOBAL EVENTS S.L. (NIF B05598248): sociedad mercantil independiente dedicada a la organización integral de eventos, congresos, agencia de viajes y 59 experiencias en Costa Daurada, Penedès y Terres de l'Ebre.";
       const eventsDir = path.join(distDir, "events");
       fs.mkdirSync(eventsDir, { recursive: true });
       fs.writeFileSync(
@@ -207,11 +207,28 @@ function spaFallbackPlugin() {
             type: "image/jpeg",
             width: 900,
             height: 900,
-            alt: "Logotipo de Kizuna Global Events"
+            alt: "Logotipo de Kizuna Global Events S.L."
           },
           jsonLd: {
             "@context": "https://schema.org",
             "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${eventsUrl}#company`,
+                name: "KIZUNA GLOBAL EVENTS S.L.",
+                legalName: "KIZUNA GLOBAL EVENTS S.L.",
+                taxID: "B05598248",
+                url: eventsUrl,
+                email: "mailto:esther.creus@kizunaglobal.org",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "Rambla Lluís Companys 14 - local B1",
+                  addressLocality: "Tarragona",
+                  addressRegion: "Catalonia",
+                  postalCode: "43005",
+                  addressCountry: "ES"
+                }
+              },
               {
                 "@type": "WebPage",
                 "@id": `${eventsUrl}#webpage`,
@@ -219,16 +236,15 @@ function spaFallbackPlugin() {
                 name: eventsTitle,
                 description: eventsDesc,
                 inLanguage: ["es", "ca", "en"],
-                isPartOf: { "@id": `${SITE_URL}/#website` },
-                about: { "@id": `${SITE_URL}/#organization` },
-                publisher: { "@id": `${SITE_URL}/#organization` },
+                about: { "@id": `${eventsUrl}#company` },
+                publisher: { "@id": `${eventsUrl}#company` },
                 primaryImageOfPage: {
                   "@type": "ImageObject",
                   url: `${SITE_URL}/images/kizuna-events-logo.jpg`,
                   width: 900,
                   height: 900
                 },
-                dateModified: "2026-12-10"
+                dateModified: "2026-12-15"
               },
               {
                 "@type": "BreadcrumbList",
@@ -243,8 +259,61 @@ function spaFallbackPlugin() {
                   {
                     "@type": "ListItem",
                     position: 2,
-                    name: "Kizuna Global Events",
+                    name: "Kizuna Global Events S.L.",
                     item: eventsUrl
+                  }
+                ]
+              }
+            ]
+          }
+        }),
+        "utf8"
+      );
+
+      // Subpage 3: /transparencia/ (Portal de Transparencia - Llei 19/2014 de Catalunya)
+      const transparencyUrl = `${SITE_URL}/transparencia/`;
+      const transparencyTitle =
+        "Portal de Transparencia (Llei 19/2014) | Kizuna Global Iniciatives Socials";
+      const transparencyDesc =
+        "Portal de Transparencia de KIZUNA GLOBAL INICIATIVES SOCIALS (NIF G24875486, Registre 79454, REEF 9900034988): gobernanza no retribuida, estatutos, subvenciones y políticas de igualdad y ética.";
+      const transparencyDir = path.join(distDir, "transparencia");
+      fs.mkdirSync(transparencyDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(transparencyDir, "index.html"),
+        buildRouteHtml(baseHtml, {
+          title: transparencyTitle,
+          description: transparencyDesc,
+          canonical: transparencyUrl,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": `${transparencyUrl}#webpage`,
+                url: transparencyUrl,
+                name: transparencyTitle,
+                description: transparencyDesc,
+                inLanguage: ["ca", "es", "en"],
+                isPartOf: { "@id": `${SITE_URL}/#website` },
+                about: { "@id": `${SITE_URL}/#organization` },
+                publisher: { "@id": `${SITE_URL}/#organization` },
+                dateModified: "2026-12-15"
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": `${transparencyUrl}#breadcrumb`,
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Kizuna Global",
+                    item: `${SITE_URL}/`
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Portal de Transparencia",
+                    item: transparencyUrl
                   }
                 ]
               }

@@ -16,7 +16,12 @@ import {
   CalendarCheck,
   Instagram,
   Linkedin,
-  Sparkles
+  Sparkles,
+  ShieldCheck,
+  Award,
+  ExternalLink,
+  Scale,
+  BookOpen
 } from "lucide-react";
 
 import logo from "./assets/kizuna-logo.png";
@@ -27,8 +32,11 @@ import img3 from "./assets/ela3.jpeg";
 import img4 from "./assets/mont1.jpeg";
 import img5 from "./assets/consell1.jpg";
 import img6 from "./assets/consell2.jpg";
+import diputacioLogo from "./assets/diputacio_tarragona.svg";
 import ProjecteAbsentisme2026 from "./pages/ProjecteAbsentisme2026";
 import EventsPage from "./pages/EventsPage";
+import TransparencyPage from "./pages/TransparencyPage";
+import FundaeTrainingSection from "./components/FundaeTrainingSection";
 
 const DRIVE_API_KEY = import.meta.env.VITE_GDRIVE_API_KEY;
 const DRIVE_FOLDER_ID = import.meta.env.VITE_GDRIVE_FOLDER_ID;
@@ -243,6 +251,12 @@ const getRouteFromUrl = () => {
   ) {
     return "events";
   }
+  if (
+    pathname.endsWith("transparencia") ||
+    hash.startsWith("transparencia")
+  ) {
+    return "transparencia";
+  }
   return "home";
 };
 
@@ -285,6 +299,10 @@ export default function App() {
       window.history.pushState({}, "", "/events/");
       setCurrentRoute("events");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (route === "transparencia") {
+      window.history.pushState({}, "", "/transparencia/");
+      setCurrentRoute("transparencia");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -308,14 +326,27 @@ export default function App() {
       events: {
         canonical: "https://kizunaglobal.org/events/",
         title: {
-          es: "Kizuna Global Events | Experiencias, Espacios, Congresos y Agencia de Viajes",
-          ca: "Kizuna Global Events | Experiències, Espais, Congressos i Agència de Viatges",
-          en: "Kizuna Global Events | Experiences, Venues, Congresses & Travel Agency"
+          es: "Kizuna Global Events S.L. | Experiencias, Espacios, Congresos y Agencia de Viajes",
+          ca: "Kizuna Global Events S.L. | Experiències, Espais, Congressos i Agència de Viatges",
+          en: "Kizuna Global Events S.L. | Experiences, Venues, Congresses & Travel Agency"
         }[lang],
         description: {
-          es: "Organización integral de eventos, logística de congresos, agencia de viajes y catálogo de 59 experiencias, alojamientos y espacios para empresas y grupos en Costa Daurada, Penedès y Terres de l'Ebre.",
-          ca: "Organització integral d'esdeveniments, logística de congressos, agència de viatges i catàleg de 59 experiències, allotjaments i espais per a empreses i grups a la Costa Daurada, el Penedès i les Terres de l'Ebre.",
-          en: "End-to-end event management, congress logistics, travel agency services, and a catalog of 59 corporate experiences, accommodations, and venues across Costa Daurada, Penedès, and Terres de l'Ebre."
+          es: "KIZUNA GLOBAL EVENTS S.L. (NIF B05598248): sociedad mercantil independiente dedicada a la organización integral de eventos, congresos, agencia de viajes y 59 experiencias en Costa Daurada, Penedès y Terres de l'Ebre.",
+          ca: "KIZUNA GLOBAL EVENTS S.L. (NIF B05598248): societat mercantil independent dedicada a l'organització integral d'esdeveniments, congressos, agència de viatges i 59 experiències a la Costa Daurada, el Penedès i les Terres de l'Ebre.",
+          en: "KIZUNA GLOBAL EVENTS S.L. (Tax ID B05598248): independent mercantile company offering end-to-end event management, congress logistics, travel agency services, and 59 curated experiences across Costa Daurada, Penedès, and Terres de l'Ebre."
+        }[lang]
+      },
+      transparencia: {
+        canonical: "https://kizunaglobal.org/transparencia/",
+        title: {
+          es: "Portal de Transparencia (Llei 19/2014) | Kizuna Global Iniciatives Socials",
+          ca: "Portal de Transparència (Llei 19/2014) | Kizuna Global Iniciatives Socials",
+          en: "Transparency Portal (Law 19/2014) | Kizuna Global Iniciatives Socials"
+        }[lang],
+        description: {
+          es: "Portal de Transparencia de KIZUNA GLOBAL INICIATIVES SOCIALS (NIF G24875486): identificación jurídica, registro REEF 9900034988, gobernanza no retribuida, estatutos, subvenciones y código ético.",
+          ca: "Portal de Transparència de KIZUNA GLOBAL INICIATIVES SOCIALS (NIF G24875486): identificació jurídica, registre REEF 9900034988, governança no retribuïda, estatuts, subvencions i codi ètic.",
+          en: "Transparency Portal of KIZUNA GLOBAL INICIATIVES SOCIALS (Tax ID G24875486): legal registration, REEF code 9900034988, unpaid governance, statutes, public grants, and code of ethics."
         }[lang]
       },
       projecte_absentisme_diputacio_2026: {
@@ -521,11 +552,11 @@ export default function App() {
           aboutP2:
             "En un contexto de ciberamenazas crecientes, impulsamos la resiliencia, la preparación digital y el equilibrio emocional de la ciudadanía, integrando salud mental, igualdad y tecnología ética.",
           aboutP3:
-            "Estamos firmemente comprometidos con la diseminación de proyectos sociales que ayuden a concienciar sobre los problemas actuales y la aportación de diversos colectivos al bienestar de la sociedad. Por ello, contamos con una marcada voluntad formadora de personas y organizadora de eventos, con el propósito de alcanzar al máximo número posible de ciudadanos.",
+            "Estamos firmemente comprometidos con la diseminación de proyectos sociales que ayuden a concienciar sobre los problemas actuales y la aportación de diversos colectivos al bienestar de la sociedad. Por ello, contamos con una marcada vocación formadora (entidad inscrita en el REEF - SEPE/FUNDAE con código 9900034988) y de divulgación de jornadas abiertas a la ciudadanía.",
           areas1: "Social, Educativa y Tecnológica",
           areas2: "Empresarial y Estratégica",
           areas3: "Salud y Bienestar Integral",
-          areas4: "Formación Corporativa, Eventos y Logística",
+          areas4: "Formación Bonificable (FUNDAE) y Capacitación",
           partnersTitle: "Colaboraciones y Red Internacional",
           newsTitle: "Síguenos en redes",
           partnersLogosTitle: "Instituciones colaboradoras y alianzas",
@@ -533,41 +564,41 @@ export default function App() {
             "Las personas e instituciones que forman Kizuna Global colaboran o han colaborado con múltiples entidades del ámbito social, educativo, tecnológico y estratégico.",
           
           // Textos legales estructurados
-          legalEyebrow: "Marco normativo",
-          legalTitle: "Políticas y Transparencia",
-          legalNotice: "Aviso Legal",
-          legalNoticeIntro: "En cumplimiento de la normativa vigente, se exponen los datos identificativos de la entidad titular de este sitio web:",
+          legalEyebrow: "Marco normativo · LSSI-CE y RGPD",
+          legalTitle: "Políticas, Aviso Legal y Transparencia",
+          legalNotice: "Aviso Legal (LSSI-CE)",
+          legalNoticeIntro: "En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se exponen los datos identificativos de la entidad titular:",
           legalOwner: "Titular de la entidad",
           legalNIF: "NIF",
           legalRegistry: "Inscripción registral",
           legalAddress: "Domicilio social",
           legalContact: "Correo de contacto",
-          privacyPolicy: "Política de Privacidad (RGPD)",
-          privacyText: "KIZUNA GLOBAL INICIATIVES SOCIALS es la entidad responsable de custodiar y tratar los datos personales recogidos a través de nuestros formularios o medios de contacto. Estos datos se utilizan exclusivamente para gestionar la relación con empresas, alumnado y colaboradores. Puede solicitar en cualquier momento la modificación o el borrado de sus datos escribiendo a nuestro correo de contacto.",
+          privacyPolicy: "Política de Privacidad (RGPD y LOPDGDD)",
+          privacyText: "Responsable del tratamiento: KIZUNA GLOBAL INICIATIVES SOCIALS (NIF: G24875486, Rambla Lluís Companys 14 - local B1, 43005 Tarragona). Los datos recogidos a través de nuestros formularios se tratan conforme al RGPD (UE 2016/679) y la LOPDGDD (LO 3/2018) exclusivamente para gestionar consultas, acciones formativas y proyectos sociales, sin cesión a terceros salvo obligación legal. Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@kizunaglobal.org.",
           equality: "Compromiso con la Igualdad y GEP",
-          equalityText: "KIZUNA GLOBAL aplica de forma rigurosa criterios de no discriminación, equidad y fomento de la igualdad de oportunidades en todas sus actividades, selecciones de personal e iniciativas formativas. En alineación con las directrices de la Comisión Europea, la entidad dispone de un Plan de Igualdad de Género (Gender Equality Plan - GEP) aprobado institucionalmente.",
+          equalityText: "KIZUNA GLOBAL INICIATIVES SOCIALS aplica criterios de no discriminación, equidad, lenguaje inclusivo e igualdad de oportunidades en todas sus actividades e iniciativas formativas. Dispone de un Plan de Igualdad de Género (Gender Equality Plan - GEP) aprobado institucionalmente.",
           equalityLink: "Descargar Gender Equality Plan (GEP) (PDF)",
-          transparency: "Transparencia",
-          transparencyText: "Estamos fuertemente comprometidos con la transparencia corporativa e institucional, poniendo a disposición de la administración pública y de la ciudadanía la información relativa a nuestra gestión y gobernanza.",
-          transparencyLink: "Descargar Memoria de Transparencia 2026 (PDF)",
+          transparency: "Portal de Transparencia (Llei 19/2014)",
+          transparencyText: "Accede a nuestro Portal de Transparencia completo conforme a la Llei 19/2014 de Catalunya: identificación jurídica, registro REEF 9900034988, gobernanza no retribuida, estatutos, cuentas anuales y registro de subvenciones.",
+          transparencyLink: "Abrir Portal de Transparencia",
           cookiePolicy: "Política de Cookies",
-          cookiePolicyText: "Esta página web utiliza cookies técnicas para permitir su correcto funcionamiento, y cookies analíticas para mejorar la experiencia de navegación. El usuario puede revocar su consentimiento o configurar su navegador para bloquearlas.",
-          cookieBannerText: "Utilizamos cookies propias y de terceros para el correcto funcionamiento de la web y mejorar tu experiencia. Al pulsar 'Aceptar', consientes su uso.",
+          cookiePolicyText: "Este sitio web utiliza únicamente cookies técnicas estrictamente necesarias para recordar preferencias de idioma y consentimiento, garantizando su correcto funcionamiento sin seguimiento publicitario. Puede bloquearlas o eliminarlas en cualquier momento desde la configuración de su navegador.",
+          cookieBannerText: "Utilizamos cookies técnicas propias para garantizar el funcionamiento del sitio web y recordar tus preferencias. Al pulsar 'Aceptar', consientes su uso.",
           cookieAccept: "Aceptar cookies",
-          projectsEventsMenu: "Proyectos y Eventos",
-          projectsEventsTitle: "Proyectos y Eventos Recientes",
-          projectsEventsLead: "Explora nuestras iniciativas y eventos recientes más destacados.",
-          project1Title: "Hasta Que Él Venga",
-          project1Desc: "Organizamos la tercera edición de este congreso interdenominacional a nivel Nacional y Europeo",
-          project1LinkText: "Ver Eventos / Web",
-          project2Title: "Proyecto Prevención Absentismo 2026",
-          project2Desc: "Radiografía territorial financiada por Diputació de Tarragona para prevenir el absentismo laboral.",
-          project2LinkText: "Ver Proyecto",
-          project3Title: "Ciberresiliencia 2026",
-          project3Desc: "Capacitación en uso ético de la IA y ciberseguridad para ciudadanos y empresas.",
-          project3LinkText: "Ver Detalles",
+          projectsEventsMenu: "Proyectos",
+          projectsEventsTitle: "Proyectos e Iniciativas Recientes",
+          projectsEventsLead: "Explora los proyectos de impacto social, investigación territorial y capacitación impulsados por nuestra asociación sin ánimo de lucro.",
+          project1Title: "Radiografía Prevención Absentismo 2026",
+          project1Desc: "Radiografía territorial subvencionada por la Diputació de Tarragona sobre salud psicosocial, presentismo y bajas laborales.",
+          project1LinkText: "Ver Proyecto",
+          project2Title: "Formación Bonificable (FUNDAE)",
+          project2Desc: "Entidad inscrita en el REEF (9900034988): cursos de ciberseguridad, IA ética, cumplimiento normativo y bienestar laboral.",
+          project2LinkText: "Ver Cursos",
+          project3Title: "Ciberresiliencia e IA Ética 2026",
+          project3Desc: "Capacitación en uso responsable de la IA, protección de datos y ciberseguridad para ciudadanía, pymes y entidades.",
+          project3LinkText: "Ver Formación",
           statutesTitle: "Estatutos y Misión",
-          statutesText: "Consulte los estatutos de fundación de Kizuna Global y las bases reguladoras de nuestra misión institucional.",
+          statutesText: "Consulte los estatutos de fundación de KIZUNA GLOBAL INICIATIVES SOCIALS y las bases reguladoras de nuestra misión sin ánimo de lucro.",
           statutesLink: "Descargar Estatutos y Misión (PDF)"
         },
         ca: {
@@ -594,52 +625,52 @@ export default function App() {
           aboutP2:
             "Davant l'augment d'amenaces digitals, impulsem la resiliència, la preparació digital i l'equilibri emocional de la ciutadania, integrant salut mental, igualtat i tecnologia ètica.",
           aboutP3:
-            "Estem fermament compromesos amb la disseminació de projectes socials que ajudin a conscienciar sobre els problemes actuals i l'aportació de diversos col·lectius al benestar de la societat. Per això, comptem amb una marcada voluntat formadora de persones i organitzadora d'esdeveniments, amb el propòsit d'arribar al màxim nombre possible de ciutadans.",
+            "Estem fermament compromesos amb la disseminació de projectes socials que ajudin a conscienciar sobre els reptes actuals i l'aportació de diversos col·lectius al benestar de la societat. Per això, comptem amb una marcada vocació formadora (entitat inscrita al REEF - SEPE/FUNDAE amb codi 9900034988) i de divulgació de jornades obertes a la ciutadania.",
           areas1: "Social, Educativa i Tecnològica",
           areas2: "Empresarial i Estratègica",
           areas3: "Salut i Benestar Integral",
-          areas4: "Formación Corporativa, Eventos y Logística",
+          areas4: "Formació Bonificable (FUNDAE) i Capacitació",
           partnersTitle: "Col·laboracions i Xarxa Internacional",
           newsTitle: "Segueix-nos a les xarxes",
           partnersLogosTitle: "Institucions col·laboradores i aliances",
           partnersLogosLead:
             "Les persones i institucions que formen Kizuna Global col·laboren o han col·laborat amb múltiples entitats de l’àmbit social, educatiu, tecnològic i estratègic.",
           
-          legalEyebrow: "Marc normatiu",
-          legalTitle: "Polítiques i Transparència",
-          legalNotice: "Avís Legal",
-          legalNoticeIntro: "En compliment de la normativa vigent, s'exposen les dades identificatives de l'entitat titular d'aquest lloc web:",
+          legalEyebrow: "Marc normatiu · LSSI-CE i RGPD",
+          legalTitle: "Polítiques, Avís Legal i Transparència",
+          legalNotice: "Avís Legal (LSSI-CE)",
+          legalNoticeIntro: "En compliment de l'article 10 de la Llei 34/2002 (LSSI-CE), s'exposen les dades identificatives de l'entitat titular d'aquest lloc web:",
           legalOwner: "Titular de l'entitat",
           legalNIF: "NIF",
           legalRegistry: "Inscripció registral",
           legalAddress: "Domicili social",
           legalContact: "Correu de contacte",
-          privacyPolicy: "Política de Privacitat (RGPD)",
-          privacyText: "KIZUNA GLOBAL INICIATIVES SOCIALS és l'entitat responsable de custodiar i tractar les dades personals recollides a través dels nostres formularis. Aquestes dades s'utilitzen exclusivament per gestionar la relació amb empreses, alumnat i col·laboradors. Pot sol·licitar la modificació o esborrament de les seves dades escrivint al nostre correu de contacte.",
+          privacyPolicy: "Política de Privacitat (RGPD i LOPDGDD)",
+          privacyText: "Responsable del tractament: KIZUNA GLOBAL INICIATIVES SOCIALS (NIF: G24875486, Rambla Lluís Companys 14 - local B1, 43005 Tarragona). Les dades recollides es tracten conforme al RGPD (UE 2016/679) i la LOPDGDD (LO 3/2018) exclusivament per gestionar consultes, accions formatives i projectes socials, sense cessió a tercers tret d'obligació legal. Pot exercir els seus drets d'accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a info@kizunaglobal.org.",
           equality: "Compromís amb la Igualtat i GEP",
-          equalityText: "KIZUNA GLOBAL aplica de forma rigorosa criteris de no-discriminació, equitat i foment de la igualtat d'oportunitats en totes les seves activitats, seleccions de personal i iniciatives formatives. En alineació amb les directrius de la Comissió Europea, l'entitat disposa d'un Pla d'Igualtat de Gènere (Gender Equality Plan - GEP) aprovat institucionalment.",
+          equalityText: "KIZUNA GLOBAL INICIATIVES SOCIALS aplica criteris de no-discriminació, equitat, llenguatge inclusiu i igualtat d'oportunitats en totes les seves activitats i iniciatives formatives. Disposa d'un Pla d'Igualtat de Gènere (Gender Equality Plan - GEP) aprovat institucionalment.",
           equalityLink: "Descarregar Gender Equality Plan (GEP) (PDF)",
-          transparency: "Transparència",
-          transparencyText: "Estem fortament compromesos amb la transparència corporativa i institucional, posant a disposició de l'administració i la ciutadania la informació relativa a la nostra gestió.",
-          transparencyLink: "Descarregar Memòria de Transparència 2026 (PDF)",
+          transparency: "Portal de Transparència (Llei 19/2014)",
+          transparencyText: "Accedeix al nostre Portal de Transparència complet conforme a la Llei 19/2014 de Catalunya: identificació jurídica, registre REEF 9900034988, governança no retribuïda, estatuts, comptes anuals i registre de subvencions.",
+          transparencyLink: "Obrir Portal de Transparència",
           cookiePolicy: "Política de Galetes",
-          cookiePolicyText: "Aquesta pàgina web utilitza galetes tècniques per permetre el seu correcte funcionament. L'usuari pot configurar el seu navegador per bloquejar-les.",
-          cookieBannerText: "Utilitzem galetes per garantir el funcionament de la web i millorar la teva experiència. En prémer 'Acceptar', consents el seu ús.",
+          cookiePolicyText: "Aquesta pàgina web utilitza únicament galetes tècniques estrictament necessàries per recordar l'idioma i el consentiment, sense seguiment publicitari. L'usuari pot configurar el seu navegador per bloquejar-les en qualsevol moment.",
+          cookieBannerText: "Utilitzem galetes tècniques pròpies per garantir el funcionament del web i recordar les teves preferències. En prémer 'Acceptar', consents el seu ús.",
           cookieAccept: "Acceptar galetes",
-          projectsEventsMenu: "Projectes i Esdeveniments",
-          projectsEventsTitle: "Projectes i Esdeveniments Recents",
-          projectsEventsLead: "Explora les nostres iniciatives i esdeveniments recents més destacats.",
-          project1Title: "Hasta Que Él Venga",
-          project1Desc: "Organitzem la tercera edició d'aquest congrés interdenominacional a nivell Nacional i Europeu",
-          project1LinkText: "Veure Esdeveniments / Web",
-          project2Title: "Projecte Prevenció Absentisme 2026",
-          project2Desc: "Radiografia territorial finançada per la Diputació de Tarragona per prevenir l'absentisme laboral.",
-          project2LinkText: "Veure Projecte",
-          project3Title: "Ciberresiliència 2026",
-          project3Desc: "Capacitació en ús ètic de la IA i ciberseguretat per a ciutadans i empreses.",
-          project3LinkText: "Veure Detalls",
+          projectsEventsMenu: "Projectes",
+          projectsEventsTitle: "Projectes i Iniciatives Recents",
+          projectsEventsLead: "Explora els projectes d'impacte social, radiografia territorial i capacitació impulsats per la nostra associació sense ànim de lucre.",
+          project1Title: "Radiografia Prevenció Absentisme 2026",
+          project1Desc: "Radiografia territorial subvencionada per la Diputació de Tarragona sobre salut psicosocial, presentisme i baixes laborals.",
+          project1LinkText: "Veure Projecte",
+          project2Title: "Formació Bonificable (FUNDAE)",
+          project2Desc: "Entitat inscrita al REEF (9900034988): cursos de ciberseguretat, IA ètica, compliment normatiu i benestar laboral.",
+          project2LinkText: "Veure Cursos",
+          project3Title: "Ciberresiliència i IA Ètica 2026",
+          project3Desc: "Capacitació en ús responsable de la IA, protecció de dades i ciberseguretat per a ciutadania, pimes i entitats.",
+          project3LinkText: "Veure Formació",
           statutesTitle: "Estatuts i Missió",
-          statutesText: "Consulteu els estatuts de fundació de Kizuna Global i les bases reguladores de la nostra missió institucional.",
+          statutesText: "Consulteu els estatuts de fundació de KIZUNA GLOBAL INICIATIVES SOCIALS i les bases reguladores de la nostra missió sense ànim de lucre.",
           statutesLink: "Descarregar Estatuts i Missió (PDF)"
         },
         en: {
@@ -666,52 +697,52 @@ export default function App() {
           aboutP2:
             "Amid growing cyber-threats, we strengthen resilience, digital readiness and emotional balance, integrating mental health, equality and ethical technology.",
           aboutP3:
-            "We are firmly committed to the dissemination of social projects that help raise awareness of current challenges and the contribution of diverse groups to the well-being of society. Consequently, we possess a strong drive toward training people and organizing events, aiming to reach as many individuals as possible.",
+            "We are firmly committed to the dissemination of social impact projects that raise awareness of current challenges and empower diverse communities. Accordingly, we maintain a strong educational focus (registered in Spain's REEF - SEPE/FUNDAE registry under code 9900034988) and host open public dissemination sessions.",
           areas1: "Social, Educational & Technological",
           areas2: "Business & Strategy",
           areas3: "Health & Integral Wellbeing",
-          areas4: "Corporate Training, Events & Logistics",
+          areas4: "FUNDAE Subsidized Training & Capacity Building",
           partnersTitle: "Collaborations & International Network",
           newsTitle: "Follow us on social",
           partnersLogosTitle: "Collaborating institutions & partners",
           partnersLogosLead:
             "Members of Kizuna Global, both personally and institutionally, collaborate or have collaborated with multiple organisations across social, educational, technological and strategic fields.",
           
-          legalEyebrow: "Legal Framework",
-          legalTitle: "Policies & Transparency",
-          legalNotice: "Legal Notice",
-          legalNoticeIntro: "In compliance with current regulations, the identifying data of the entity that owns this website are set out below:",
+          legalEyebrow: "Legal Framework · LSSI-CE & GDPR",
+          legalTitle: "Policies, Legal Notice & Transparency",
+          legalNotice: "Legal Notice (LSSI-CE)",
+          legalNoticeIntro: "Pursuant to Article 10 of Spanish Law 34/2002 (LSSI-CE), the identifying details of the non-profit entity owning this website are listed below:",
           legalOwner: "Entity Owner",
           legalNIF: "Tax ID (NIF)",
           legalRegistry: "Official Registration",
           legalAddress: "Registered Office",
           legalContact: "Contact Email",
-          privacyPolicy: "Privacy Policy (GDPR)",
-          privacyText: "KIZUNA GLOBAL INICIATIVES SOCIALS is responsible for guarding and processing the personal data collected through our forms. This data is used exclusively to manage the relationship with companies, students, and collaborators. You may request the modification or deletion of your data at any time by writing to our contact email.",
+          privacyPolicy: "Privacy Policy (GDPR & LOPDGDD)",
+          privacyText: "Data Controller: KIZUNA GLOBAL INICIATIVES SOCIALS (NIF: G24875486, Rambla Lluís Companys 14 - local B1, 43005 Tarragona, Spain). Personal data submitted via our forms are processed under EU GDPR (2016/679) and Spanish LOPDGDD (LO 3/2018) solely to manage inquiries, training programs, and social projects, without transfer to third parties unless required by law. Exercise your rights (access, rectification, erasure, objection, restriction, portability) by writing to info@kizunaglobal.org.",
           equality: "Commitment to Equality & GEP",
-          equalityText: "KIZUNA GLOBAL strictly applies non-discrimination criteria, fairness, and promotes equality of opportunities in all its activities, staff selection, and training initiatives. In alignment with the European Commission guidelines, the entity has an institutionally approved Gender Equality Plan (GEP).",
+          equalityText: "KIZUNA GLOBAL INICIATIVES SOCIALS enforces non-discrimination, fairness, inclusive language, and equal opportunities across all activities and training initiatives, backed by an institutionally approved Gender Equality Plan (GEP).",
           equalityLink: "Download Gender Equality Plan (GEP) (PDF)",
-          transparency: "Transparency",
-          transparencyText: "We are strongly committed to corporate and institutional transparency, making information regarding our management and governance available to the public and administration.",
-          transparencyLink: "Download 2026 Transparency Report (PDF)",
+          transparency: "Transparency Portal (Law 19/2014)",
+          transparencyText: "Explore our full Transparency Portal compliant with Catalan Law 19/2014: legal registration, REEF 9900034988 accreditation, unpaid board governance, statutes, annual accounts, and public grant records.",
+          transparencyLink: "Open Transparency Portal",
           cookiePolicy: "Cookie Policy",
-          cookiePolicyText: "This website uses technical cookies to ensure its its proper functioning. Users can configure their browser to block them.",
-          cookieBannerText: "We use cookies to ensure the website functions properly and to improve your experience. By clicking 'Accept', you consent to their use.",
+          cookiePolicyText: "This website uses strictly necessary technical cookies to remember language preferences and consent without advertising trackers. Users may block or delete cookies via their browser settings at any time.",
+          cookieBannerText: "We use technical cookies to ensure the website functions properly and remember your preferences. By clicking 'Accept', you consent to their use.",
           cookieAccept: "Accept cookies",
-          projectsEventsMenu: "Projects & Events",
-          projectsEventsTitle: "Recent Projects & Events",
-          projectsEventsLead: "Explore our featured recent initiatives and events.",
-          project1Title: "Hasta Que Él Venga",
-          project1Desc: "We organize the third edition of this interdenominational congress at National and European level",
-          project1LinkText: "View Events / Web",
-          project2Title: "Absenteeism Prevention Project 2026",
-          project2Desc: "Territorial radiography funded by Diputació de Tarragona to prevent workplace absenteeism.",
-          project2LinkText: "View Project",
-          project3Title: "Cyber-resilience 2026",
-          project3Desc: "Training in ethical AI use and cybersecurity for citizens and businesses.",
-          project3LinkText: "View Details",
+          projectsEventsMenu: "Projects",
+          projectsEventsTitle: "Recent Projects & Initiatives",
+          projectsEventsLead: "Explore the social impact, territorial radiography, and capacity-building projects led by our non-profit association.",
+          project1Title: "Absenteeism Prevention Radiography 2026",
+          project1Desc: "Territorial radiography supported by Diputació de Tarragona on psychosocial health, presenteeism, and sick leave.",
+          project1LinkText: "View Project",
+          project2Title: "FUNDAE Subsidized Training",
+          project2Desc: "REEF registered entity (9900034988): corporate training in cybersecurity, ethical AI, compliance, and workplace well-being.",
+          project2LinkText: "View Courses",
+          project3Title: "Cyber-Resilience & Ethical AI 2026",
+          project3Desc: "Capacity building in responsible AI use, data protection, and cybersecurity for citizens, SMEs, and institutions.",
+          project3LinkText: "View Training",
           statutesTitle: "Statutes & Mission",
-          statutesText: "View Kizuna Global's foundational statutes and the regulatory framework of our institutional mission.",
+          statutesText: "View KIZUNA GLOBAL INICIATIVES SOCIALS' founding statutes and the regulatory framework of our non-profit mission.",
           statutesLink: "Download Statutes & Mission (PDF)"
         },
       })[lang],
@@ -720,11 +751,15 @@ export default function App() {
 
   const menu = [
     { href: "#projects-events", label: t.projectsEventsMenu },
-    { href: "#about", label: t.about },
+    { href: "#formacion", label: { es: "Formación", ca: "Formació", en: "Training" }[lang] },
     { href: "#areas", label: t.areas },
     { href: "#partners", label: t.partners },
-    { href: "#ods", label: t.ods },
     { href: "#team", label: t.team },
+    {
+      href: "/transparencia/",
+      label: { es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang],
+      onClick: (e) => navigateTo("transparencia", e)
+    },
     { href: "#join", label: t.join }
   ];
 
@@ -751,29 +786,28 @@ export default function App() {
       icon: <HeartHandshake className="w-6 h-6" />,
       title: t.areas3,
       points: [
-        { es: "Agencia inclusiva de viajes y eventos homologada", ca: "Agència inclusiva de viatges i esdeveniments homologada", en: "Inclusive, certified travel and events agency" }[lang],
+        { es: "Promoción de la salud psicosocial y bienestar laboral en el territorio", ca: "Promoció de la salut psicosocial i benestar laboral al territori", en: "Promotion of psychosocial health and workplace well-being across the region" }[lang],
         { es: "Resiliencia, autocuidado y prevención del estrés digital", ca: "Resiliència, autocura i prevenció de l'estrès digital", en: "Resilience, self-care & digital-stress prevention" }[lang],
         { es: "IA para apoyo emocional y detección temprana", ca: "IA per a suport emocional i detecció precoç", en: "AI for emotional support & early detection" }[lang],
       ],
     },
     {
-      icon: <CalendarCheck className="w-6 h-6" />,
+      icon: <Award className="w-6 h-6" />,
       title: t.areas4,
       points: [
-        { es: "Organización integral de eventos, congresos y su logística asociada", ca: "Organització integral d'esdeveniments, congressos i la seva logística associada", en: "End-to-end management of events, congresses, and related logistics" }[lang],
-        { es: "Formación a empresas en múltiples ámbitos, preparación de eventos y diseminación", ca: "Formació a empreses en múltiples àmbits, preparació d'esdeveniments i disseminació", en: "Corporate training in multiple fields, event preparation, and dissemination" }[lang],
+        { es: "Formación bonificable para empresas a través de FUNDAE (código REEF 9900034988)", ca: "Formació bonificable per a empreses a través de FUNDAE (codi REEF 9900034988)", en: "Subsidized corporate training through FUNDAE (REEF code 9900034988)" }[lang],
+        { es: "Programas de cumplimiento normativo (RGPD, LOPDGDD y EU AI Act)", ca: "Programes de compliment normatiu (RGPD, LOPDGDD i EU AI Act)", en: "Regulatory compliance training (GDPR, LOPDGDD & EU AI Act)" }[lang],
         { es: "Capacitaciones en nuevas tecnologías, ciberseguridad y salud mental adaptadas a todo tipo de colectivos", ca: "Capacitacions en noves tecnologies, ciberseguretat i salut mental adaptades a tot tipus de col·lectius", en: "Training on new technologies, cybersecurity, and mental health considering all target groups" }[lang],
       ],
     },
   ];
 
-  const partners = [
-    { name: "Erasmus+", icon: <Star className="w-6 h-6" /> },
-    { name: "Horizon Europe", icon: <Globe2 className="w-6 h-6" /> },
-    { name: "Next Generation EU", icon: <Handshake className="w-6 h-6" /> },
-    { name: { es: "Ministerio de Derechos Sociales", ca: "Ministeri de Drets Socials", en: "Ministry of Social Rights" }[lang], icon: <Users className="w-6 h-6" /> },
-    { name: "Fundación La Caixa", icon: <HeartHandshake className="w-6 h-6" /> },
-    { name: "CERV Programme", icon: <Building2 className="w-6 h-6" /> },
+  const strategicFrameworks = [
+    { name: "Horizon Europe", desc: { es: "Investigación, IA ética y resiliencia digital", ca: "Recerca, IA ètica i resiliència digital", en: "Research, ethical AI & digital resilience" }[lang], icon: <Globe2 className="w-6 h-6" /> },
+    { name: "Next Generation EU", desc: { es: "Transformación digital inclusiva y cohesión", ca: "Transformació digital inclusiva i cohesió", en: "Inclusive digital transition & cohesion" }[lang], icon: <Handshake className="w-6 h-6" /> },
+    { name: "CERV Programme", desc: { es: "Igualdad, derechos y valores europeos", ca: "Igualtat, drets i valors europeus", en: "Equality, rights & European values" }[lang], icon: <Building2 className="w-6 h-6" /> },
+    { name: "Erasmus+", desc: { es: "Educación inclusiva y capacitación intergeneracional", ca: "Educació inclusiva i capacitació intergeneracional", en: "Inclusive education & intergenerational skills" }[lang], icon: <Star className="w-6 h-6" /> },
+    { name: { es: "Agenda 2030 (ONU)", ca: "Agenda 2030 (ONU)", en: "UN 2030 Agenda" }[lang], desc: { es: "Alineación con los ODS 3, 4, 5, 8, 9, 10 y 17", ca: "Alineació amb els ODS 3, 4, 5, 8, 9, 10 i 17", en: "Aligned with SDGs 3, 4, 5, 8, 9, 10 & 17" }[lang], icon: <Users className="w-6 h-6" /> },
   ];
 
   const ods = [
@@ -782,15 +816,41 @@ export default function App() {
     { n: 5, t: { es: "Igualdad de género", ca: "Igualtat de gènere", en: "Gender equality" }[lang] },
     { n: 8, t: { es: "Trabajo decente y crecimiento", ca: "Feina digna i creixement", en: "Decent work & growth" }[lang] },
     { n: 9, t: { es: "Innovación e infraestructura", ca: "Innovació i infraestructura", en: "Industry, innovation & infrastructure" }[lang] },
-    { n: 10, t: { es: "Reducción de desigualdades", ca: "Reducció de desafiaments", en: "Reduced inequalities" }[lang] },
+    { n: 10, t: { es: "Reducción de desigualdades", ca: "Reducció de desigualtats", en: "Reduced inequalities" }[lang] },
     { n: 17, t: { es: "Alianzas para los objetivos", ca: "Aliances per als objectius", en: "Partnerships for the goals" }[lang] },
   ];
 
   const team = [
-    { role: { es: "Presidenta", ca: "Presidenta", en: "President" }[lang], name: "Lidia Adelantado Virgili" },
-    { role: { es: "Vicepresidente", ca: "Vicepresident", en: "Vice President" }[lang], name: "Francisco José Casino Cembellín" },
-    { role: { es: "Tesorero", ca: "Tresorer", en: "Treasurer" }[lang], name: "David Domènech Vallvé" },
-    { role: { es: "Directora de Logística y Eventos", ca: "Directora de Logística i Esdeveniments", en: "Director of Logistics and Events" }[lang], name: "Esther Creus" },
+    {
+      role: { es: "Presidenta · Dirección y Gestión Social", ca: "Presidenta · Direcció i Gestió Social", en: "President · Direction & Social Management" }[lang],
+      name: "Lidia Adelantado Virgili",
+      bio: {
+        es: "Dirección institucional de la asociación en Tarragona, coordinación de proyectos de cohesión social, igualdad de oportunidades, bienestar comunitario y relaciones con entidades locales.",
+        ca: "Direcció institucional de l'associació a Tarragona, coordinació de projectes de cohesió social, igualtat d'oportunitats, benestar comunitari i relacions amb entitats locals.",
+        en: "Institutional leadership of the association in Tarragona, coordinating social cohesion projects, equal opportunities, community well-being, and local stakeholder partnerships."
+      }[lang],
+      tags: { es: ["Gestión social", "Igualdad", "Tarragona"], ca: ["Gestió social", "Igualtat", "Tarragona"], en: ["Social Management", "Equality", "Tarragona"] }[lang]
+    },
+    {
+      role: { es: "Vicepresidente / Secretario · Dirección Técnica", ca: "Vicepresident / Secretari · Direcció Tècnica", en: "Vice President / Secretary · Technical Direction" }[lang],
+      name: "Francisco José Casino Cembellín (Fran Casino)",
+      bio: {
+        es: "Investigador y profesor universitario en ciberseguridad, privacidad e inteligencia artificial ética (Tarragona). Experiencia consolidada en proyectos europeos de I+D, transferencia tecnológica y formación especializada.",
+        ca: "Investigador i professor universitari en ciberseguretat, privacitat i intel·ligència artificial ètica (Tarragona). Experiència consolidada en projectes europeus d'R+D, transferència tecnològica i formació especialitzada.",
+        en: "University researcher and professor specializing in cybersecurity, privacy, and ethical artificial intelligence (Tarragona). Proven track record in European R&D projects, technology transfer, and specialized training."
+      }[lang],
+      tags: { es: ["Ciberseguridad", "IA Ética", "I+D Europeo"], ca: ["Ciberseguretat", "IA Ètica", "R+D Europeu"], en: ["Cybersecurity", "Ethical AI", "EU R&D"] }[lang]
+    },
+    {
+      role: { es: "Tesorero · Gestión Económica y Transparencia", ca: "Tresorer · Gestió Econòmica i Transparència", en: "Treasurer · Financial Control & Transparency" }[lang],
+      name: "David Domènech Vallvé",
+      bio: {
+        es: "Responsable del control presupuestario, justificación de subvenciones públicas y rendición de cuentas conforme a la normativa de transparencia de Cataluña.",
+        ca: "Responsable del control pressupostari, justificació de subvencions públiques i rendició de comptes conforme a la normativa de transparència de Catalunya.",
+        en: "Responsible for budgetary oversight, public grant justification, and financial accountability under Catalonia's transparency framework."
+      }[lang],
+      tags: { es: ["Control económico", "Subvenciones", "Transparencia"], ca: ["Control econòmic", "Subvencions", "Transparència"], en: ["Financial Control", "Grants", "Transparency"] }[lang]
+    }
   ];
 
   if (currentRoute === "events") {
@@ -837,6 +897,39 @@ export default function App() {
           lang={lang}
           setLang={setLang}
           onBack={(e) => navigateTo("home", e)}
+          onOpenTransparency={(e) => navigateTo("transparencia", e)}
+        />
+        {showCookieBanner && (
+          <div className="fixed bottom-0 left-0 right-0 z-[100] bg-emerald-950 text-white p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm opacity-90 max-w-3xl">
+              {t.cookieBannerText}
+            </p>
+            <button 
+              onClick={handleAcceptCookies}
+              className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-emerald-950 font-medium hover:bg-emerald-50 transition"
+            >
+              {t.cookieAccept}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (currentRoute === "transparencia") {
+    return (
+      <div className="relative min-h-screen text-white/95 selection:bg-emerald-500 selection:text-white">
+        <div className="fixed inset-0 -z-10 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950 via-neutral-900 to-zinc-950" />
+          <div className="absolute inset-0 bg-cover bg-center opacity-[0.04] mix-blend-overlay" style={{ backgroundImage: `url(${bg})` }} />
+          <div className="absolute top-[20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-emerald-600/10 blur-[150px] pointer-events-none" />
+          <div className="absolute bottom-[20%] left-[-10%] w-[700px] h-[700px] rounded-full bg-teal-600/10 blur-[150px] pointer-events-none" />
+        </div>
+        <TransparencyPage
+          lang={lang}
+          setLang={setLang}
+          onBack={(e) => navigateTo("home", e)}
+          onNavigate={navigateTo}
         />
         {showCookieBanner && (
           <div className="fixed bottom-0 left-0 right-0 z-[100] bg-emerald-950 text-white p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -923,9 +1016,14 @@ export default function App() {
           </a>
           <div className="hidden lg:flex items-center gap-1">
             {menu.map((m) => (
-              <NavLink key={m.href} href={m.href}>
+              <a
+                key={m.href}
+                href={m.href}
+                onClick={m.onClick}
+                className="px-3 py-2 rounded-xl text-emerald-100/80 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
+              >
                 {m.label}
-              </NavLink>
+              </a>
             ))}
           </div>
           <div className="flex items-center gap-2 sm:gap-3.5">
@@ -998,6 +1096,16 @@ export default function App() {
       {/* Hero Section */}
       <section id="home" className="py-20 sm:py-28 text-center relative select-none">
         <div className="mx-auto max-w-3xl px-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-semibold tracking-wide mb-6">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span>
+              {{
+                es: "Asociación sin ánimo de lucro · NIF G24875486 · Tarragona",
+                ca: "Associació sense ànim de lucre · NIF G24875486 · Tarragona",
+                en: "Non-profit association · Tax ID G24875486 · Tarragona, Spain"
+              }[lang]}
+            </span>
+          </div>
           <img 
             src={logo} 
             alt="Kizuna Global Iniciatives Socials Logo" 
@@ -1020,23 +1128,56 @@ export default function App() {
             {t.heroLead}
           </motion.p>
           <motion.div
-            className="mt-8 flex justify-center"
+            className="mt-8 flex flex-wrap justify-center gap-4"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
           >
-            <button
-              onClick={(e) => navigateTo("events", e)}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 px-8 py-3.5 text-base sm:text-lg font-bold tracking-wider text-white transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-500/30 ring-2 ring-blue-400/40 cursor-pointer group"
+            <a
+              href="/transparencia/"
+              onClick={(e) => navigateTo("transparencia", e)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-7 py-3.5 text-sm sm:text-base font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg shadow-emerald-500/25 cursor-pointer"
             >
-              <span>{t.eventsBtn}</span>
-              <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            </button>
+              <Scale className="w-4 h-4" />
+              <span>{{ es: "Portal de Transparencia", ca: "Portal de Transparència", en: "Transparency Portal" }[lang]}</span>
+            </a>
+            <a
+              href="#formacion"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 px-7 py-3.5 text-sm sm:text-base font-semibold text-white transition-all hover:-translate-y-0.5"
+            >
+              <Award className="w-4 h-4 text-emerald-300" />
+              <span>{{ es: "Formación Bonificable (FUNDAE)", ca: "Formació Bonificable (FUNDAE)", en: "FUNDAE Subsidized Training" }[lang]}</span>
+            </a>
           </motion.div>
+
+          {/* Secondary separated link to the independent mercantile company */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 0.7 }}
+            className="mt-6 text-xs sm:text-sm text-slate-400"
+          >
+            {{
+              es: "¿Buscas servicios mercantiles de eventos o congresos? ",
+              ca: "Busques serveis mercantils d'esdeveniments o congressos? ",
+              en: "Looking for commercial event or congress services? "
+            }[lang]}
+            <a
+              href="/events/"
+              onClick={(e) => navigateTo("events", e)}
+              className="text-blue-300 hover:text-blue-200 underline underline-offset-4 font-medium transition-colors"
+            >
+              {{
+                es: "Visitar Kizuna Global Events S.L. (sociedad mercantil independiente)",
+                ca: "Visitar Kizuna Global Events S.L. (societat mercantil independent)",
+                en: "Visit Kizuna Global Events S.L. (independent commercial company)"
+              }[lang]}
+            </a>
+          </motion.p>
         </div>
       </section>
 
-      {/* Featured Recent Projects & Events Section (Positioned Before Gallery) */}
+      {/* Featured Recent Social Projects Section (Positioned Before Gallery) */}
       <section
         id="projects-events"
         aria-labelledby="projects-events-title"
@@ -1056,7 +1197,7 @@ export default function App() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs uppercase tracking-widest font-bold shadow-lg shadow-emerald-950/40">
               <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
               <span>
-                {{ es: "Iniciativas Destacadas", ca: "Iniciatives Destacades", en: "Featured Initiatives" }[lang]}
+                {{ es: "Iniciativas de la Asociación", ca: "Iniciatives de l'Associació", en: "Association Initiatives" }[lang]}
               </span>
             </div>
             <h2
@@ -1073,41 +1214,118 @@ export default function App() {
           <div className="mt-14 flex flex-wrap justify-center items-center gap-12 lg:gap-16">
             <ProjectCard
               index={0}
-              accent="blue"
-              badge={{ es: "Congreso Europeo", ca: "Congrés Europeu", en: "European Congress" }[lang]}
+              accent="emerald"
+              badge={{ es: "Diputació de Tarragona · 2026", ca: "Diputació de Tarragona · 2026", en: "Diputació de Tarragona · 2026" }[lang]}
               title={t.project1Title}
               description={t.project1Desc}
-              link="/events/"
-              linkText={t.project1LinkText}
-              icon={Globe2}
-              lang={lang}
-              isExternal={false}
-              onClick={(e) => navigateTo("events", e)}
-            />
-            <ProjectCard
-              index={1}
-              accent="emerald"
-              badge={{ es: "Radiografía 2026", ca: "Radiografia 2026", en: "Radiography 2026" }[lang]}
-              title={t.project2Title}
-              description={t.project2Desc}
               link="/projecte_absentisme_diputacio_2026/"
-              linkText={t.project2LinkText}
+              linkText={t.project1LinkText}
               icon={HeartHandshake}
               lang={lang}
               isExternal={false}
               onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
             />
             <ProjectCard
-              index={2}
+              index={1}
               accent="teal"
-              badge={{ es: "IA Ética y Seguridad", ca: "IA Ètica i Seguretat", en: "Ethical AI & Safety" }[lang]}
+              badge={{ es: "REEF · Código 9900034988", ca: "REEF · Codi 9900034988", en: "REEF · Code 9900034988" }[lang]}
+              title={t.project2Title}
+              description={t.project2Desc}
+              link="#formacion"
+              linkText={t.project2LinkText}
+              icon={Award}
+              lang={lang}
+              isExternal={false}
+            />
+            <ProjectCard
+              index={2}
+              accent="blue"
+              badge={{ es: "IA Ética y Ciberseguridad", ca: "IA Ètica i Ciberseguretat", en: "Ethical AI & Cybersecurity" }[lang]}
               title={t.project3Title}
               description={t.project3Desc}
-              link="#"
+              link="#formacion"
               linkText={t.project3LinkText}
-              icon={CalendarCheck}
+              icon={ShieldCheck}
               lang={lang}
+              isExternal={false}
             />
+          </div>
+
+          {/* Visual Project Impact Indicators */}
+          <div className="mt-16 max-w-5xl mx-auto rounded-3xl bg-white/[0.04] backdrop-blur-md border border-emerald-400/25 p-6 sm:p-8 text-left shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-emerald-400 font-bold">
+                  {{ es: "Impacto y Seguimiento 2026", ca: "Impacte i Seguiment 2026", en: "2026 Impact & Tracking" }[lang]}
+                </p>
+                <h3 className="text-lg sm:text-xl font-serif font-bold text-white mt-0.5">
+                  {{ es: "Indicadores del Proyecto de Salud Psicosocial y Absentismo", ca: "Indicadors del Projecte de Salut Psicosocial i Absentisme", en: "Psychosocial Health & Absenteeism Project Indicators" }[lang]}
+                </h3>
+              </div>
+              <a
+                href="/projecte_absentisme_diputacio_2026/"
+                onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-white underline underline-offset-4"
+              >
+                <span>{{ es: "Ver indicadores y participar", ca: "Veure indicadors i participar", en: "View indicators & participate" }[lang]}</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-4">
+              <div className="rounded-2xl bg-black/30 border border-white/10 p-4">
+                <div className="text-xs text-emerald-300/80 uppercase tracking-wider font-semibold">
+                  {{ es: "Empresas participantes", ca: "Empreses participants", en: "Participating companies" }[lang]}
+                </div>
+                <div className="mt-1.5 text-xl font-serif font-bold text-white">
+                  {{ es: "En recogida activa", ca: "En recollida activa", en: "Actively collecting" }[lang]}
+                </div>
+                <p className="mt-1 text-xs text-slate-300/80">
+                  {{ es: "Pymes y entidades de la demarcación de Tarragona", ca: "Pimes i entitats de la demarcació de Tarragona", en: "SMEs and organizations across Tarragona province" }[lang]}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-black/30 border border-white/10 p-4">
+                <div className="text-xs text-emerald-300/80 uppercase tracking-wider font-semibold">
+                  {{ es: "Encuestas recogidas", ca: "Enquestes recollides", en: "Surveys collected" }[lang]}
+                </div>
+                <div className="mt-1.5 text-xl font-serif font-bold text-white">
+                  {{ es: "Cuestionario abierto", ca: "Qüestionari obert", en: "Open anonymous survey" }[lang]}
+                </div>
+                <p className="mt-1 text-xs text-slate-300/80">
+                  {{ es: "Datos anónimos agregados bajo garantía RGPD", ca: "Dades anònimes agregades amb garantia RGPD", en: "Aggregated anonymous data under GDPR" }[lang]}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-black/30 border border-white/10 p-4">
+                <div className="text-xs text-emerald-300/80 uppercase tracking-wider font-semibold">
+                  {{ es: "Informes descargables", ca: "Informes descarregables", en: "Downloadable reports" }[lang]}
+                </div>
+                <div className="mt-1.5 text-xl font-serif font-bold text-white">
+                  {{ es: "2 entregables públicos", ca: "2 entregables públics", en: "2 open deliverables" }[lang]}
+                </div>
+                <p className="mt-1 text-xs text-slate-300/80">
+                  {{ es: "Radiografía Territorial 2026 y Guía de Pautas Preventivas", ca: "Radiografia Territorial 2026 i Guia de Pautes Preventives", en: "2026 Territorial Radiography & Preventive Guidelines" }[lang]}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Separated notice for Kizuna Global Events S.L. */}
+          <div className="mt-8 max-w-4xl mx-auto rounded-2xl bg-slate-900/60 border border-white/10 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <strong className="text-white">KIZUNA GLOBAL EVENTS S.L.</strong>{" "}
+              {{
+                es: "(NIF B05598248) opera de forma independiente a la asociación los servicios mercantiles de eventos, congresos y agencia de viajes.",
+                ca: "(NIF B05598248) opera de manera independent a l'associació els serveis mercantils d'esdeveniments, congressos i agència de viatges.",
+                en: "(Tax ID B05598248) independently operates commercial event management, congress, and travel agency services separately from this non-profit association."
+              }[lang]}
+            </p>
+            <a
+              href="/events/"
+              onClick={(e) => navigateTo("events", e)}
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 px-4 py-2 text-xs font-bold text-blue-200 hover:text-white transition"
+            >
+              <span>{{ es: "Ir a /events", ca: "Anar a /events", en: "Go to /events" }[lang]}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </section>
@@ -1244,29 +1462,122 @@ export default function App() {
         </div>
       </Section>
 
-      {/* Partners & Projects */}
+      {/* FUNDAE Subsidized Corporate Training Section */}
+      <FundaeTrainingSection lang={lang} contactEmail="info@kizunaglobal.org" />
+
+      {/* Partners & Institutional Support (Restructured in 2 clear subsections) */}
       <Section id="partners" eyebrow={t.partners} title={{ es: "Colaboraciones y Red Internacional", ca: "Col·laboracions i Xarxa Internacional", en: "Collaborations & International Network" }[lang]}>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {partners.map((p, i) => (
-            <motion.div 
-              key={i} 
-              initial={{ opacity: 0, y: 30 }}
+        <div className="space-y-12">
+          {/* Subsection 1: Institutional Funding & Verified Supported Projects */}
+          <div className="space-y-4">
+            <div className="border-l-4 border-emerald-400 pl-4">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
+                {{
+                  es: "Entidades financiadoras y proyectos con apoyo institucional",
+                  ca: "Entitats finançadores i projectes amb suport institucional",
+                  en: "Funding Institutions & Projects with Institutional Support"
+                }[lang]}
+              </h3>
+              <p className="mt-1 text-sm text-emerald-200/80">
+                {{
+                  es: "Administraciones públicas que respaldan proyectos vigentes de KIZUNA GLOBAL INICIATIVES SOCIALS.",
+                  ca: "Administracions públiques que donen suport a projectes vigents de KIZUNA GLOBAL INICIATIVES SOCIALS.",
+                  en: "Public institutions supporting active social interest projects of KIZUNA GLOBAL INICIATIVES SOCIALS."
+                }[lang]}
+              </p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ type: "spring", stiffness: 100, damping: 15, delay: i * 0.08 }}
-              whileHover={{ y: -6, scale: 1.03, border: "1px solid rgba(16,185,129,0.5)" }}
-              className="rounded-2xl bg-white/5 backdrop-blur-md p-6 border border-white/20 shadow-[0_15px_30px_rgba(0,0,0,0.25)] flex items-center gap-4 transition-all duration-300"
+              transition={{ duration: 0.6 }}
+              className="rounded-3xl bg-white/[0.05] backdrop-blur-md border border-emerald-400/35 p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
             >
-              <div className="p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400 shrink-0">
-                {p.icon}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <div className="bg-white p-4 rounded-2xl shadow-md shrink-0">
+                  <img
+                    src={diputacioLogo}
+                    alt="Diputació de Tarragona"
+                    className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                    {{ es: "Subvención 2026 · En ejecución", ca: "Subvenció 2026 · En execució", en: "2026 Grant · In progress" }[lang]}
+                  </span>
+                  <h4 className="mt-2 font-bold text-lg text-white">Diputació de Tarragona</h4>
+                  <p className="mt-1 text-sm text-emerald-100/85 max-w-2xl leading-relaxed">
+                    Avaluació i Mitigació dels Riscos Psicosocials en el Teixit Laboral de la Demarcació de Tarragona.
+                  </p>
+                </div>
               </div>
-              <div className="font-bold text-white text-sm sm:text-base tracking-wide">{p.name}</div>
+
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <a
+                  href="/projecte_absentisme_diputacio_2026/"
+                  onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
+                >
+                  <span>{{ es: "Ver proyecto", ca: "Veure projecte", en: "View project" }[lang]}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="/transparencia/"
+                  onClick={(e) => navigateTo("transparencia", e)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-emerald-100 transition"
+                >
+                  <span>{{ es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang]}</span>
+                </a>
+              </div>
             </motion.div>
-          ))}
+          </div>
+
+          {/* Subsection 2: Strategic Alignment Frameworks */}
+          <div className="space-y-4">
+            <div className="border-l-4 border-teal-400 pl-4">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
+                {{
+                  es: "Marcos y programas de alineación estratégica",
+                  ca: "Marcs i programes d'alineació estratègica",
+                  en: "Strategic Alignment Frameworks & Programmes"
+                }[lang]}
+              </h3>
+              <p className="mt-1 text-sm text-emerald-200/80 max-w-3xl">
+                {{
+                  es: "Los proyectos e iniciativas de la asociación se diseñan en alineación con los objetivos estratégicos, prioridades y valores de estos marcos europeos e internacionales.",
+                  ca: "Els projectes i iniciatives de l'associació es dissenyen en alineació amb els objectius estratègics, prioritats i valors d'aquests marcs europeus i internacionals.",
+                  en: "The association's projects and initiatives are designed in alignment with the strategic objectives, priorities, and values of these European and international frameworks."
+                }[lang]}
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {strategicFrameworks.map((p, i) => (
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 100, damping: 15, delay: i * 0.07 }}
+                  whileHover={{ y: -5, borderColor: "rgba(45,212,191,0.5)" }}
+                  className="rounded-2xl bg-white/5 backdrop-blur-md p-5 border border-white/15 shadow-lg flex items-start gap-4 transition-all duration-300"
+                >
+                  <div className="p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400 shrink-0">
+                    {p.icon}
+                  </div>
+                  <div>
+                    <div className="font-bold text-white text-sm sm:text-base tracking-wide">{p.name}</div>
+                    <p className="mt-1 text-xs text-emerald-200/75 leading-relaxed">{p.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </Section>
 
-      {/* Collaborating institutions & partners (logos) */}
+      {/* Collaborating institutions & partners (logos ALWAYS in full original color) */}
       <Section
         id="collaborators"
         eyebrow={{ es: "Colaboraciones", ca: "Col·laboracions", en: "Collaborations" }[lang]}
@@ -1297,18 +1608,16 @@ export default function App() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 120, damping: 15, delay: (i % 6) * 0.05 }}
-                whileHover={{ scale: 1.05, border: "1px solid rgba(16,185,129,0.5)" }}
-                className="group rounded-2xl bg-white/5 backdrop-blur-sm border border-white/25 shadow-md
-                           flex items-center justify-center p-5 h-24 sm:h-28 transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                className="group rounded-2xl bg-white/95 border border-white/40 shadow-md
+                           flex items-center justify-center p-4 h-24 sm:h-28 transition-transform duration-300"
                 title={l.name}
               >
                 <img
                   src={l.url}
                   alt={l.name}
                   loading="lazy"
-                  className="max-h-full max-w-full object-contain
-                             opacity-90 group-hover:opacity-100 transition
-                             grayscale group-hover:grayscale-0 brightness-110 filter"
+                  className="max-h-full max-w-full object-contain opacity-100 transition-transform duration-300 group-hover:scale-105"
                 />
               </motion.div>
             ))}
@@ -1338,9 +1647,20 @@ export default function App() {
         </div>
       </Section>
 
-      {/* Team */}
-      <Section id="team" eyebrow={{ es: "Gobernanza", ca: "Governança", en: "Governance" }[lang]} title={t.team}>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Team & Technical Solvency */}
+      <Section
+        id="team"
+        eyebrow={{ es: "Gobernanza y Solvencia Técnica", ca: "Governança i Solvència Tècnica", en: "Governance & Technical Solvency" }[lang]}
+        title={{ es: "Junta Directiva y Dirección Técnica", ca: "Junta Directiva i Direcció Tècnica", en: "Board of Directors & Technical Leadership" }[lang]}
+      >
+        <p className="text-emerald-200/85 max-w-3xl mb-8 text-sm sm:text-base leading-relaxed">
+          {{
+            es: "Equipo arraigado en Tarragona que combina investigación universitaria en ciberseguridad e IA ética con dirección de proyectos sociales y gestión transparente. Los cargos de la Junta Directiva son gratuitos y no retribuidos.",
+            ca: "Equip arrelat a Tarragona que combina recerca universitària en ciberseguretat i IA ètica amb direcció de projectes socials i gestió transparent. Els càrrecs de la Junta Directiva són gratuïts i no retribuïts.",
+            en: "A Tarragona-based team combining university research in cybersecurity and ethical AI with social project leadership and transparent governance. Board of Directors roles are strictly unpaid."
+          }[lang]}
+        </p>
+        <div className="grid md:grid-cols-3 gap-6">
           {team.map((m, i) => (
             <motion.div 
               key={i} 
@@ -1348,18 +1668,54 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 100, damping: 15, delay: i * 0.1 }}
-              whileHover={{ y: -6, scale: 1.03, border: "1px solid rgba(16,185,129,0.5)" }}
-              className="rounded-2xl bg-white/5 backdrop-blur-md p-6 border border-white/20 shadow-[0_15px_35px_rgba(0,0,0,0.25)] flex items-center gap-4 transition-all duration-300"
+              whileHover={{ y: -6, borderColor: "rgba(16,185,129,0.5)" }}
+              className="rounded-2xl bg-white/5 backdrop-blur-md p-6 border border-white/20 shadow-[0_15px_35px_rgba(0,0,0,0.25)] flex flex-col justify-between gap-4 transition-all duration-300"
             >
-              <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 shrink-0">
-                <Users className="w-6 h-6" />
-              </div>
               <div>
-                <div className="font-bold text-white text-base tracking-wide">{m.name}</div>
-                <div className="text-emerald-300/80 text-xs sm:text-sm font-medium mt-0.5">{m.role}</div>
+                <div className="flex items-start gap-3.5">
+                  <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 shrink-0">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-white text-base tracking-wide">{m.name}</div>
+                    <div className="text-emerald-300/90 text-xs font-semibold mt-0.5">{m.role}</div>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+                  {m.bio}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                {m.tags.map((tag, tIdx) => (
+                  <span
+                    key={tIdx}
+                    className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-medium text-emerald-200"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Separated note for KIZUNA GLOBAL EVENTS S.L. direction */}
+        <div className="mt-6 rounded-2xl bg-black/25 border border-white/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-300">
+          <div>
+            <span className="font-bold text-white">Esther Creus</span>{" "}
+            — {{
+              es: "Directora de Logística y Eventos en la sociedad mercantil independiente KIZUNA GLOBAL EVENTS S.L. (NIF B05598248).",
+              ca: "Directora de Logística i Esdeveniments a la societat mercantil independent KIZUNA GLOBAL EVENTS S.L. (NIF B05598248).",
+              en: "Director of Logistics and Events at the independent mercantile company KIZUNA GLOBAL EVENTS S.L. (Tax ID B05598248)."
+            }[lang]}
+          </div>
+          <a
+            href="/events/"
+            onClick={(e) => navigateTo("events", e)}
+            className="shrink-0 text-blue-300 hover:text-white underline underline-offset-4 font-semibold"
+          >
+            Kizuna Global Events S.L.
+          </a>
         </div>
       </Section>
 
@@ -1431,8 +1787,12 @@ export default function App() {
               <p className="text-sm leading-relaxed">{t.transparencyText}</p>
             </div>
             <div className="mt-4 pt-2 border-t border-white/10">
-              <a href="#" className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 font-semibold hover:underline">
-                <Download className="w-4 h-4" /> {t.transparencyLink}
+              <a
+                href="/transparencia/"
+                onClick={(e) => navigateTo("transparencia", e)}
+                className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 font-semibold hover:underline cursor-pointer"
+              >
+                <Scale className="w-4 h-4" /> {t.transparencyLink}
               </a>
             </div>
           </motion.div>
@@ -1451,8 +1811,8 @@ export default function App() {
             <ul className="text-sm space-y-1.5 font-medium">
               <li><span className="text-white/60 font-normal">{t.legalOwner}:</span> KIZUNA GLOBAL INICIATIVES SOCIALS</li>
               <li><span className="text-white/60 font-normal">{t.legalNIF}:</span> G24875486</li>
-              <li><span className="text-white/60 font-normal">{t.legalRegistry}:</span> Registre d'Entitats de la Generalitat de Catalunya (№ 79454)</li>
-              <li><span className="text-white/60 font-normal">{t.legalAddress}:</span> AVGDA LLUIS COMPANYS 14, LOCAL B1, 43005, TARRAGONA</li>
+              <li><span className="text-white/60 font-normal">{t.legalRegistry}:</span> Registre d'Entitats Jurídiques de la Generalitat de Catalunya (Núm. 79454) · REEF - SEPE/FUNDAE (9900034988)</li>
+              <li><span className="text-white/60 font-normal">{t.legalAddress}:</span> Rambla Lluís Companys 14 - local B1, 43005 Tarragona (Tarragona)</li>
               <li><span className="text-white/60 font-normal">{t.legalContact}:</span> info@kizunaglobal.org</li>
             </ul>
           </motion.div>
@@ -1563,14 +1923,20 @@ export default function App() {
           </div>
           
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
-            <a href="#transparencia" className="hover:text-white hover:underline">{t.transparency}</a>
+            <a
+              href="/transparencia/"
+              onClick={(e) => navigateTo("transparencia", e)}
+              className="hover:text-white hover:underline cursor-pointer"
+            >
+              {{ es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang]}
+            </a>
             <a href="#aviso-legal" className="hover:text-white hover:underline">{t.legalNotice}</a>
             <a href="#privacidad" className="hover:text-white hover:underline">{t.privacyPolicy}</a>
             <a href="#cookies" className="hover:text-white hover:underline">{t.cookiePolicy}</a>
           </div>
 
           <div className="text-sm text-center md:text-right">
-            © {new Date().getFullYear()} Kizuna Global — Asociación sin ánimo de lucro.
+            © {new Date().getFullYear()} KIZUNA GLOBAL INICIATIVES SOCIALS · NIF G24875486
           </div>
         </div>
       </footer>
