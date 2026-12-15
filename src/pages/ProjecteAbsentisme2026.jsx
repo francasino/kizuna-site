@@ -16,6 +16,7 @@ import {
   ClipboardCheck
 } from "lucide-react";
 import diputacioLogo from "../assets/diputacio_tarragona.svg";
+import logo from "../assets/kizuna-logo.png";
 
 export default function ProjecteAbsentisme2026({ lang, setLang, onBack, onOpenTransparency }) {
   const content = {
@@ -256,13 +257,23 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack, onOpenTr
       {/* Top Floating Navigation Bar */}
       <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none mb-6">
         <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-2 text-emerald-300 hover:text-white transition-colors group text-sm font-semibold"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>{cur.backBtn}</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={onBack}
+              className="flex items-center gap-2 text-emerald-300 hover:text-white transition-colors group text-sm font-semibold"
+            >
+              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              <span>{cur.backBtn}</span>
+            </button>
+            <div className="hidden sm:block h-5 w-px bg-white/15" />
+            <a
+              href="/"
+              onClick={onBack}
+              className="hidden sm:flex items-center bg-white/95 hover:bg-white px-2.5 py-1 rounded-xl shadow-sm transition"
+            >
+              <img src={logo} alt="Kizuna Global" className="h-7 w-auto object-contain" />
+            </a>
+          </div>
 
           <div className="flex items-center gap-3">
             {/* Quick Language Switcher Pills */}

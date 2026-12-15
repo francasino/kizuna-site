@@ -36,7 +36,7 @@ import diputacioLogo from "./assets/diputacio_tarragona.svg";
 import ProjecteAbsentisme2026 from "./pages/ProjecteAbsentisme2026";
 import EventsPage from "./pages/EventsPage";
 import TransparencyPage from "./pages/TransparencyPage";
-import FundaeTrainingSection from "./components/FundaeTrainingSection";
+import FormacionPage from "./pages/FormacionPage";
 
 const DRIVE_API_KEY = import.meta.env.VITE_GDRIVE_API_KEY;
 const DRIVE_FOLDER_ID = import.meta.env.VITE_GDRIVE_FOLDER_ID;
@@ -257,6 +257,12 @@ const getRouteFromUrl = () => {
   ) {
     return "transparencia";
   }
+  if (
+    pathname.endsWith("formacion") ||
+    hash.startsWith("formacion")
+  ) {
+    return "formacion";
+  }
   return "home";
 };
 
@@ -303,6 +309,10 @@ export default function App() {
       window.history.pushState({}, "", "/transparencia/");
       setCurrentRoute("transparencia");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (route === "formacion") {
+      window.history.pushState({}, "", "/formacion/");
+      setCurrentRoute("formacion");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -347,6 +357,19 @@ export default function App() {
           es: "Portal de Transparencia de KIZUNA GLOBAL INICIATIVES SOCIALS (NIF G24875486): identificación jurídica, registro REEF 9900034988, gobernanza no retribuida, estatutos, subvenciones y código ético.",
           ca: "Portal de Transparència de KIZUNA GLOBAL INICIATIVES SOCIALS (NIF G24875486): identificació jurídica, registre REEF 9900034988, governança no retribuïda, estatuts, subvencions i codi ètic.",
           en: "Transparency Portal of KIZUNA GLOBAL INICIATIVES SOCIALS (Tax ID G24875486): legal registration, REEF code 9900034988, unpaid governance, statutes, public grants, and code of ethics."
+        }[lang]
+      },
+      formacion: {
+        canonical: "https://kizunaglobal.org/formacion/",
+        title: {
+          es: "Formación Corporativa Bonificable (FUNDAE · REEF 9900034988) | Kizuna Global",
+          ca: "Formació Corporativa Bonificable (FUNDAE · REEF 9900034988) | Kizuna Global",
+          en: "FUNDAE Subsidized Corporate Training (REEF 9900034988) | Kizuna Global"
+        }[lang],
+        description: {
+          es: "Entidad inscrita en el Registro Estatal de Entidades de Formación (REEF - SEPE/FUNDAE) con código 9900034988. Formación bonificable en ciberseguridad, IA ética, RGPD/EU AI Act y bienestar laboral.",
+          ca: "Entitat inscrita al Registre Estatal d'Entitats de Formació (REEF - SEPE/FUNDAE) amb codi 9900034988. Formació bonificable en ciberseguretat, IA ètica, RGPD/EU AI Act i benestar laboral.",
+          en: "Entity registered in Spain's REEF - SEPE/FUNDAE under code 9900034988. Subsidized corporate training in cybersecurity, ethical AI, GDPR/EU AI Act compliance, and workplace well-being."
         }[lang]
       },
       projecte_absentisme_diputacio_2026: {
@@ -585,17 +608,17 @@ export default function App() {
           cookiePolicyText: "Este sitio web utiliza únicamente cookies técnicas estrictamente necesarias para recordar preferencias de idioma y consentimiento, garantizando su correcto funcionamiento sin seguimiento publicitario. Puede bloquearlas o eliminarlas en cualquier momento desde la configuración de su navegador.",
           cookieBannerText: "Utilizamos cookies técnicas propias para garantizar el funcionamiento del sitio web y recordar tus preferencias. Al pulsar 'Aceptar', consientes su uso.",
           cookieAccept: "Aceptar cookies",
-          projectsEventsMenu: "Proyectos",
-          projectsEventsTitle: "Proyectos e Iniciativas Recientes",
-          projectsEventsLead: "Explora los proyectos de impacto social, investigación territorial y capacitación impulsados por nuestra asociación sin ánimo de lucro.",
-          project1Title: "Radiografía Prevención Absentismo 2026",
-          project1Desc: "Radiografía territorial subvencionada por la Diputació de Tarragona sobre salud psicosocial, presentismo y bajas laborales.",
-          project1LinkText: "Ver Proyecto",
-          project2Title: "Formación Bonificable (FUNDAE)",
-          project2Desc: "Entidad inscrita en el REEF (9900034988): cursos de ciberseguridad, IA ética, cumplimiento normativo y bienestar laboral.",
-          project2LinkText: "Ver Cursos",
-          project3Title: "Ciberresiliencia e IA Ética 2026",
-          project3Desc: "Capacitación en uso responsable de la IA, protección de datos y ciberseguridad para ciudadanía, pymes y entidades.",
+          projectsEventsMenu: "Proyectos y Eventos",
+          projectsEventsTitle: "Proyectos y Eventos Recientes",
+          projectsEventsLead: "Explora nuestras iniciativas y eventos recientes más destacados.",
+          project1Title: "Hasta Que Él Venga",
+          project1Desc: "Organizamos la tercera edición de este congreso interdenominacional a nivel Nacional y Europeo.",
+          project1LinkText: "Ver Eventos / Web",
+          project2Title: "Radiografía Prevención Absentismo 2026",
+          project2Desc: "Radiografía territorial subvencionada por la Diputació de Tarragona para prevenir el absentismo laboral.",
+          project2LinkText: "Ver Proyecto",
+          project3Title: "Formación y Ciberresiliencia 2026",
+          project3Desc: "Formación bonificable FUNDAE (REEF 9900034988) en IA ética, ciberseguridad, cumplimiento normativo y bienestar laboral.",
           project3LinkText: "Ver Formación",
           statutesTitle: "Estatutos y Misión",
           statutesText: "Consulte los estatutos de fundación de KIZUNA GLOBAL INICIATIVES SOCIALS y las bases reguladoras de nuestra misión sin ánimo de lucro.",
@@ -657,17 +680,17 @@ export default function App() {
           cookiePolicyText: "Aquesta pàgina web utilitza únicament galetes tècniques estrictament necessàries per recordar l'idioma i el consentiment, sense seguiment publicitari. L'usuari pot configurar el seu navegador per bloquejar-les en qualsevol moment.",
           cookieBannerText: "Utilitzem galetes tècniques pròpies per garantir el funcionament del web i recordar les teves preferències. En prémer 'Acceptar', consents el seu ús.",
           cookieAccept: "Acceptar galetes",
-          projectsEventsMenu: "Projectes",
-          projectsEventsTitle: "Projectes i Iniciatives Recents",
-          projectsEventsLead: "Explora els projectes d'impacte social, radiografia territorial i capacitació impulsats per la nostra associació sense ànim de lucre.",
-          project1Title: "Radiografia Prevenció Absentisme 2026",
-          project1Desc: "Radiografia territorial subvencionada per la Diputació de Tarragona sobre salut psicosocial, presentisme i baixes laborals.",
-          project1LinkText: "Veure Projecte",
-          project2Title: "Formació Bonificable (FUNDAE)",
-          project2Desc: "Entitat inscrita al REEF (9900034988): cursos de ciberseguretat, IA ètica, compliment normatiu i benestar laboral.",
-          project2LinkText: "Veure Cursos",
-          project3Title: "Ciberresiliència i IA Ètica 2026",
-          project3Desc: "Capacitació en ús responsable de la IA, protecció de dades i ciberseguretat per a ciutadania, pimes i entitats.",
+          projectsEventsMenu: "Projectes i Esdeveniments",
+          projectsEventsTitle: "Projectes i Esdeveniments Recents",
+          projectsEventsLead: "Explora les nostres iniciatives i esdeveniments recents més destacats.",
+          project1Title: "Hasta Que Él Venga",
+          project1Desc: "Organitzem la tercera edició d'aquest congrés interdenominacional a nivell Nacional i Europeu.",
+          project1LinkText: "Veure Esdeveniments / Web",
+          project2Title: "Radiografia Prevenció Absentisme 2026",
+          project2Desc: "Radiografia territorial subvencionada per la Diputació de Tarragona per prevenir l'absentisme laboral.",
+          project2LinkText: "Veure Projecte",
+          project3Title: "Formació i Ciberresiliència 2026",
+          project3Desc: "Formació bonificable FUNDAE (REEF 9900034988) en IA ètica, ciberseguretat, compliment normatiu i benestar laboral.",
           project3LinkText: "Veure Formació",
           statutesTitle: "Estatuts i Missió",
           statutesText: "Consulteu els estatuts de fundació de KIZUNA GLOBAL INICIATIVES SOCIALS i les bases reguladores de la nostra missió sense ànim de lucre.",
@@ -729,17 +752,17 @@ export default function App() {
           cookiePolicyText: "This website uses strictly necessary technical cookies to remember language preferences and consent without advertising trackers. Users may block or delete cookies via their browser settings at any time.",
           cookieBannerText: "We use technical cookies to ensure the website functions properly and remember your preferences. By clicking 'Accept', you consent to their use.",
           cookieAccept: "Accept cookies",
-          projectsEventsMenu: "Projects",
-          projectsEventsTitle: "Recent Projects & Initiatives",
-          projectsEventsLead: "Explore the social impact, territorial radiography, and capacity-building projects led by our non-profit association.",
-          project1Title: "Absenteeism Prevention Radiography 2026",
-          project1Desc: "Territorial radiography supported by Diputació de Tarragona on psychosocial health, presenteeism, and sick leave.",
-          project1LinkText: "View Project",
-          project2Title: "FUNDAE Subsidized Training",
-          project2Desc: "REEF registered entity (9900034988): corporate training in cybersecurity, ethical AI, compliance, and workplace well-being.",
-          project2LinkText: "View Courses",
-          project3Title: "Cyber-Resilience & Ethical AI 2026",
-          project3Desc: "Capacity building in responsible AI use, data protection, and cybersecurity for citizens, SMEs, and institutions.",
+          projectsEventsMenu: "Projects & Events",
+          projectsEventsTitle: "Recent Projects & Events",
+          projectsEventsLead: "Explore our featured recent initiatives and events.",
+          project1Title: "Hasta Que Él Venga",
+          project1Desc: "We organize the third edition of this interdenominational congress at National and European level.",
+          project1LinkText: "View Events / Web",
+          project2Title: "Absenteeism Prevention Radiography 2026",
+          project2Desc: "Territorial radiography funded by Diputació de Tarragona to prevent workplace absenteeism.",
+          project2LinkText: "View Project",
+          project3Title: "Training & Cyber-Resilience 2026",
+          project3Desc: "FUNDAE subsidized training (REEF 9900034988) in ethical AI, cybersecurity, compliance, and workplace well-being.",
           project3LinkText: "View Training",
           statutesTitle: "Statutes & Mission",
           statutesText: "View KIZUNA GLOBAL INICIATIVES SOCIALS' founding statutes and the regulatory framework of our non-profit mission.",
@@ -751,7 +774,11 @@ export default function App() {
 
   const menu = [
     { href: "#projects-events", label: t.projectsEventsMenu },
-    { href: "#formacion", label: { es: "Formación", ca: "Formació", en: "Training" }[lang] },
+    {
+      href: "/formacion/",
+      label: { es: "Formación", ca: "Formació", en: "Training" }[lang],
+      onClick: (e) => navigateTo("formacion", e)
+    },
     { href: "#areas", label: t.areas },
     { href: "#partners", label: t.partners },
     { href: "#team", label: t.team },
@@ -802,14 +829,6 @@ export default function App() {
     },
   ];
 
-  const strategicFrameworks = [
-    { name: "Horizon Europe", desc: { es: "Investigación, IA ética y resiliencia digital", ca: "Recerca, IA ètica i resiliència digital", en: "Research, ethical AI & digital resilience" }[lang], icon: <Globe2 className="w-6 h-6" /> },
-    { name: "Next Generation EU", desc: { es: "Transformación digital inclusiva y cohesión", ca: "Transformació digital inclusiva i cohesió", en: "Inclusive digital transition & cohesion" }[lang], icon: <Handshake className="w-6 h-6" /> },
-    { name: "CERV Programme", desc: { es: "Igualdad, derechos y valores europeos", ca: "Igualtat, drets i valors europeus", en: "Equality, rights & European values" }[lang], icon: <Building2 className="w-6 h-6" /> },
-    { name: "Erasmus+", desc: { es: "Educación inclusiva y capacitación intergeneracional", ca: "Educació inclusiva i capacitació intergeneracional", en: "Inclusive education & intergenerational skills" }[lang], icon: <Star className="w-6 h-6" /> },
-    { name: { es: "Agenda 2030 (ONU)", ca: "Agenda 2030 (ONU)", en: "UN 2030 Agenda" }[lang], desc: { es: "Alineación con los ODS 3, 4, 5, 8, 9, 10 y 17", ca: "Alineació amb els ODS 3, 4, 5, 8, 9, 10 i 17", en: "Aligned with SDGs 3, 4, 5, 8, 9, 10 & 17" }[lang], icon: <Users className="w-6 h-6" /> },
-  ];
-
   const ods = [
     { n: 3, t: { es: "Salud y bienestar", ca: "Salut i benestar", en: "Good health & wellbeing" }[lang] },
     { n: 4, t: { es: "Educación de calidad", ca: "Educació de qualitat", en: "Quality education" }[lang] },
@@ -850,6 +869,16 @@ export default function App() {
         en: "Responsible for budgetary oversight, public grant justification, and financial accountability under Catalonia's transparency framework."
       }[lang],
       tags: { es: ["Control económico", "Subvenciones", "Transparencia"], ca: ["Control econòmic", "Subvencions", "Transparència"], en: ["Financial Control", "Grants", "Transparency"] }[lang]
+    },
+    {
+      role: { es: "Directora de Logística y Eventos", ca: "Directora de Logística i Esdeveniments", en: "Director of Logistics and Events" }[lang],
+      name: "Esther Creus",
+      bio: {
+        es: "Dirección operativa, coordinación logística de eventos y congresos, y gestión de experiencias para grupos en la Costa Daurada, Penedès y Terres de l'Ebre.",
+        ca: "Direcció operativa, coordinació logística d'esdeveniments i congressos, i gestió d'experiències per a grups a la Costa Daurada, Penedès i Terres de l'Ebre.",
+        en: "Operational leadership, event and congress logistics coordination, and group experience management across Costa Daurada, Penedès, and Terres de l'Ebre."
+      }[lang],
+      tags: { es: ["Eventos", "Logística", "Congresos"], ca: ["Esdeveniments", "Logística", "Congressos"], en: ["Events", "Logistics", "Congresses"] }[lang]
     }
   ];
 
@@ -948,6 +977,37 @@ export default function App() {
     );
   }
 
+  if (currentRoute === "formacion") {
+    return (
+      <div className="relative min-h-screen text-white/95 selection:bg-emerald-500 selection:text-white">
+        <div className="fixed inset-0 -z-10 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950 via-neutral-900 to-zinc-950" />
+          <div className="absolute inset-0 bg-cover bg-center opacity-[0.04] mix-blend-overlay" style={{ backgroundImage: `url(${bg})` }} />
+          <div className="absolute top-[20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-emerald-600/10 blur-[150px] pointer-events-none" />
+          <div className="absolute bottom-[20%] left-[-10%] w-[700px] h-[700px] rounded-full bg-teal-600/10 blur-[150px] pointer-events-none" />
+        </div>
+        <FormacionPage
+          lang={lang}
+          setLang={setLang}
+          onBack={(e) => navigateTo("home", e)}
+        />
+        {showCookieBanner && (
+          <div className="fixed bottom-0 left-0 right-0 z-[100] bg-emerald-950 text-white p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm opacity-90 max-w-3xl">
+              {t.cookieBannerText}
+            </p>
+            <button 
+              onClick={handleAcceptCookies}
+              className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-emerald-950 font-medium hover:bg-emerald-50 transition"
+            >
+              {t.cookieAccept}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   // ───────── Layout ─────────
   return (
     <div className="relative min-h-screen text-white/95 selection:bg-emerald-500 selection:text-white">
@@ -1011,8 +1071,15 @@ export default function App() {
       {/* Floating Glass Navbar */}
       <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none">
         <nav className="backdrop-blur-md bg-emerald-950/75 border border-white/10 rounded-2xl shadow-xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
-          <a href="#home" className="flex items-center gap-2 text-white">
-            <span className="font-serif tracking-widest font-bold text-sm sm:text-base text-emerald-100 hover:text-white transition">KIZUNA GLOBAL</span>
+          <a
+            href="#home"
+            className="flex items-center bg-white/95 hover:bg-white px-2.5 py-1 rounded-xl shadow-sm transition-transform hover:scale-[1.02]"
+          >
+            <img
+              src={logo}
+              alt="Kizuna Global Iniciatives Socials"
+              className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none"
+            />
           </a>
           <div className="hidden lg:flex items-center gap-1">
             {menu.map((m) => (
@@ -1096,16 +1163,6 @@ export default function App() {
       {/* Hero Section */}
       <section id="home" className="py-20 sm:py-28 text-center relative select-none">
         <div className="mx-auto max-w-3xl px-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-semibold tracking-wide mb-6">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>
-              {{
-                es: "Asociación sin ánimo de lucro · NIF G24875486 · Tarragona",
-                ca: "Associació sense ànim de lucre · NIF G24875486 · Tarragona",
-                en: "Non-profit association · Tax ID G24875486 · Tarragona, Spain"
-              }[lang]}
-            </span>
-          </div>
           <img 
             src={logo} 
             alt="Kizuna Global Iniciatives Socials Logo" 
@@ -1128,56 +1185,23 @@ export default function App() {
             {t.heroLead}
           </motion.p>
           <motion.div
-            className="mt-8 flex flex-wrap justify-center gap-4"
+            className="mt-8 flex justify-center"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
           >
-            <a
-              href="/transparencia/"
-              onClick={(e) => navigateTo("transparencia", e)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-7 py-3.5 text-sm sm:text-base font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg shadow-emerald-500/25 cursor-pointer"
-            >
-              <Scale className="w-4 h-4" />
-              <span>{{ es: "Portal de Transparencia", ca: "Portal de Transparència", en: "Transparency Portal" }[lang]}</span>
-            </a>
-            <a
-              href="#formacion"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 px-7 py-3.5 text-sm sm:text-base font-semibold text-white transition-all hover:-translate-y-0.5"
-            >
-              <Award className="w-4 h-4 text-emerald-300" />
-              <span>{{ es: "Formación Bonificable (FUNDAE)", ca: "Formació Bonificable (FUNDAE)", en: "FUNDAE Subsidized Training" }[lang]}</span>
-            </a>
-          </motion.div>
-
-          {/* Secondary separated link to the independent mercantile company */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.7 }}
-            className="mt-6 text-xs sm:text-sm text-slate-400"
-          >
-            {{
-              es: "¿Buscas servicios mercantiles de eventos o congresos? ",
-              ca: "Busques serveis mercantils d'esdeveniments o congressos? ",
-              en: "Looking for commercial event or congress services? "
-            }[lang]}
-            <a
-              href="/events/"
+            <button
               onClick={(e) => navigateTo("events", e)}
-              className="text-blue-300 hover:text-blue-200 underline underline-offset-4 font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 px-8 py-3.5 text-base sm:text-lg font-bold tracking-wider text-white transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-500/30 ring-2 ring-blue-400/40 cursor-pointer group"
             >
-              {{
-                es: "Visitar Kizuna Global Events S.L. (sociedad mercantil independiente)",
-                ca: "Visitar Kizuna Global Events S.L. (societat mercantil independent)",
-                en: "Visit Kizuna Global Events S.L. (independent commercial company)"
-              }[lang]}
-            </a>
-          </motion.p>
+              <span>{t.eventsBtn}</span>
+              <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </button>
+          </motion.div>
         </div>
       </section>
 
-      {/* Featured Recent Social Projects Section (Positioned Before Gallery) */}
+      {/* Featured Recent Projects & Events Section (Positioned Before Gallery) */}
       <section
         id="projects-events"
         aria-labelledby="projects-events-title"
@@ -1197,7 +1221,7 @@ export default function App() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs uppercase tracking-widest font-bold shadow-lg shadow-emerald-950/40">
               <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
               <span>
-                {{ es: "Iniciativas de la Asociación", ca: "Iniciatives de l'Associació", en: "Association Initiatives" }[lang]}
+                {{ es: "Iniciativas Destacadas", ca: "Iniciatives Destacades", en: "Featured Initiatives" }[lang]}
               </span>
             </div>
             <h2
@@ -1214,40 +1238,42 @@ export default function App() {
           <div className="mt-14 flex flex-wrap justify-center items-center gap-12 lg:gap-16">
             <ProjectCard
               index={0}
-              accent="emerald"
-              badge={{ es: "Diputació de Tarragona · 2026", ca: "Diputació de Tarragona · 2026", en: "Diputació de Tarragona · 2026" }[lang]}
+              accent="blue"
+              badge={{ es: "Congreso Europeo", ca: "Congrés Europeu", en: "European Congress" }[lang]}
               title={t.project1Title}
               description={t.project1Desc}
-              link="/projecte_absentisme_diputacio_2026/"
+              link="/events/"
               linkText={t.project1LinkText}
+              icon={Globe2}
+              lang={lang}
+              isExternal={false}
+              onClick={(e) => navigateTo("events", e)}
+            />
+            <ProjectCard
+              index={1}
+              accent="emerald"
+              badge={{ es: "Radiografía 2026", ca: "Radiografia 2026", en: "Radiography 2026" }[lang]}
+              title={t.project2Title}
+              description={t.project2Desc}
+              link="/projecte_absentisme_diputacio_2026/"
+              linkText={t.project2LinkText}
               icon={HeartHandshake}
               lang={lang}
               isExternal={false}
               onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
             />
             <ProjectCard
-              index={1}
+              index={2}
               accent="teal"
-              badge={{ es: "REEF · Código 9900034988", ca: "REEF · Codi 9900034988", en: "REEF · Code 9900034988" }[lang]}
-              title={t.project2Title}
-              description={t.project2Desc}
-              link="#formacion"
-              linkText={t.project2LinkText}
+              badge={{ es: "FUNDAE · REEF 9900034988", ca: "FUNDAE · REEF 9900034988", en: "FUNDAE · REEF 9900034988" }[lang]}
+              title={t.project3Title}
+              description={t.project3Desc}
+              link="/formacion/"
+              linkText={t.project3LinkText}
               icon={Award}
               lang={lang}
               isExternal={false}
-            />
-            <ProjectCard
-              index={2}
-              accent="blue"
-              badge={{ es: "IA Ética y Ciberseguridad", ca: "IA Ètica i Ciberseguretat", en: "Ethical AI & Cybersecurity" }[lang]}
-              title={t.project3Title}
-              description={t.project3Desc}
-              link="#formacion"
-              linkText={t.project3LinkText}
-              icon={ShieldCheck}
-              lang={lang}
-              isExternal={false}
+              onClick={(e) => navigateTo("formacion", e)}
             />
           </div>
 
@@ -1306,26 +1332,6 @@ export default function App() {
                 </p>
               </div>
             </div>
-          </div>
-
-          {/* Separated notice for Kizuna Global Events S.L. */}
-          <div className="mt-8 max-w-4xl mx-auto rounded-2xl bg-slate-900/60 border border-white/10 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              <strong className="text-white">KIZUNA GLOBAL EVENTS S.L.</strong>{" "}
-              {{
-                es: "(NIF B05598248) opera de forma independiente a la asociación los servicios mercantiles de eventos, congresos y agencia de viajes.",
-                ca: "(NIF B05598248) opera de manera independent a l'associació els serveis mercantils d'esdeveniments, congressos i agència de viatges.",
-                en: "(Tax ID B05598248) independently operates commercial event management, congress, and travel agency services separately from this non-profit association."
-              }[lang]}
-            </p>
-            <a
-              href="/events/"
-              onClick={(e) => navigateTo("events", e)}
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 px-4 py-2 text-xs font-bold text-blue-200 hover:text-white transition"
-            >
-              <span>{{ es: "Ir a /events", ca: "Anar a /events", en: "Go to /events" }[lang]}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
       </section>
@@ -1462,118 +1468,70 @@ export default function App() {
         </div>
       </Section>
 
-      {/* FUNDAE Subsidized Corporate Training Section */}
-      <FundaeTrainingSection lang={lang} contactEmail="info@kizunaglobal.org" />
-
-      {/* Partners & Institutional Support (Restructured in 2 clear subsections) */}
-      <Section id="partners" eyebrow={t.partners} title={{ es: "Colaboraciones y Red Internacional", ca: "Col·laboracions i Xarxa Internacional", en: "Collaborations & International Network" }[lang]}>
-        <div className="space-y-12">
-          {/* Subsection 1: Institutional Funding & Verified Supported Projects */}
-          <div className="space-y-4">
-            <div className="border-l-4 border-emerald-400 pl-4">
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
-                {{
-                  es: "Entidades financiadoras y proyectos con apoyo institucional",
-                  ca: "Entitats finançadores i projectes amb suport institucional",
-                  en: "Funding Institutions & Projects with Institutional Support"
-                }[lang]}
-              </h3>
-              <p className="mt-1 text-sm text-emerald-200/80">
-                {{
-                  es: "Administraciones públicas que respaldan proyectos vigentes de KIZUNA GLOBAL INICIATIVES SOCIALS.",
-                  ca: "Administracions públiques que donen suport a projectes vigents de KIZUNA GLOBAL INICIATIVES SOCIALS.",
-                  en: "Public institutions supporting active social interest projects of KIZUNA GLOBAL INICIATIVES SOCIALS."
-                }[lang]}
-              </p>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="rounded-3xl bg-white/[0.05] backdrop-blur-md border border-emerald-400/35 p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-            >
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                <div className="bg-white p-4 rounded-2xl shadow-md shrink-0">
-                  <img
-                    src={diputacioLogo}
-                    alt="Diputació de Tarragona"
-                    className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 hover:scale-105"
-                  />
-                </div>
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
-                    {{ es: "Subvención 2026 · En ejecución", ca: "Subvenció 2026 · En execució", en: "2026 Grant · In progress" }[lang]}
-                  </span>
-                  <h4 className="mt-2 font-bold text-lg text-white">Diputació de Tarragona</h4>
-                  <p className="mt-1 text-sm text-emerald-100/85 max-w-2xl leading-relaxed">
-                    Avaluació i Mitigació dels Riscos Psicosocials en el Teixit Laboral de la Demarcació de Tarragona.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <a
-                  href="/projecte_absentisme_diputacio_2026/"
-                  onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
-                >
-                  <span>{{ es: "Ver proyecto", ca: "Veure projecte", en: "View project" }[lang]}</span>
-                  <ChevronRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="/transparencia/"
-                  onClick={(e) => navigateTo("transparencia", e)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-emerald-100 transition"
-                >
-                  <span>{{ es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang]}</span>
-                </a>
-              </div>
-            </motion.div>
+      {/* Institutional Funding & Support */}
+      <Section id="partners" eyebrow={t.partners} title={{ es: "Apoyo Institucional y Proyectos Financiados", ca: "Suport Institucional i Projectes Finançats", en: "Institutional Support & Funded Projects" }[lang]}>
+        <div className="space-y-4">
+          <div className="border-l-4 border-emerald-400 pl-4">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
+              {{
+                es: "Entidades financiadoras y proyectos con apoyo institucional",
+                ca: "Entitats finançadores i projectes amb suport institucional",
+                en: "Funding Institutions & Projects with Institutional Support"
+              }[lang]}
+            </h3>
+            <p className="mt-1 text-sm text-emerald-200/80">
+              {{
+                es: "Administraciones públicas que respaldan proyectos vigentes de KIZUNA GLOBAL INICIATIVES SOCIALS.",
+                ca: "Administracions públiques que donen suport a projectes vigents de KIZUNA GLOBAL INICIATIVES SOCIALS.",
+                en: "Public institutions supporting active social interest projects of KIZUNA GLOBAL INICIATIVES SOCIALS."
+              }[lang]}
+            </p>
           </div>
 
-          {/* Subsection 2: Strategic Alignment Frameworks */}
-          <div className="space-y-4">
-            <div className="border-l-4 border-teal-400 pl-4">
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
-                {{
-                  es: "Marcos y programas de alineación estratégica",
-                  ca: "Marcs i programes d'alineació estratègica",
-                  en: "Strategic Alignment Frameworks & Programmes"
-                }[lang]}
-              </h3>
-              <p className="mt-1 text-sm text-emerald-200/80 max-w-3xl">
-                {{
-                  es: "Los proyectos e iniciativas de la asociación se diseñan en alineación con los objetivos estratégicos, prioridades y valores de estos marcos europeos e internacionales.",
-                  ca: "Els projectes i iniciatives de l'associació es dissenyen en alineació amb els objectius estratègics, prioritats i valors d'aquests marcs europeus i internacionals.",
-                  en: "The association's projects and initiatives are designed in alignment with the strategic objectives, priorities, and values of these European and international frameworks."
-                }[lang]}
-              </p>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="rounded-3xl bg-white/[0.05] backdrop-blur-md border border-emerald-400/35 p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          >
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div className="bg-white p-4 rounded-2xl shadow-md shrink-0">
+                <img
+                  src={diputacioLogo}
+                  alt="Diputació de Tarragona"
+                  className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                />
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                  {{ es: "Subvención 2026 · En ejecución", ca: "Subvenció 2026 · En execució", en: "2026 Grant · In progress" }[lang]}
+                </span>
+                <h4 className="mt-2 font-bold text-lg text-white">Diputació de Tarragona</h4>
+                <p className="mt-1 text-sm text-emerald-100/85 max-w-2xl leading-relaxed">
+                  Avaluació i Mitigació dels Riscos Psicosocials en el Teixit Laboral de la Demarcació de Tarragona.
+                </p>
+              </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {strategicFrameworks.map((p, i) => (
-                <motion.div 
-                  key={i} 
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 100, damping: 15, delay: i * 0.07 }}
-                  whileHover={{ y: -5, borderColor: "rgba(45,212,191,0.5)" }}
-                  className="rounded-2xl bg-white/5 backdrop-blur-md p-5 border border-white/15 shadow-lg flex items-start gap-4 transition-all duration-300"
-                >
-                  <div className="p-2.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400 shrink-0">
-                    {p.icon}
-                  </div>
-                  <div>
-                    <div className="font-bold text-white text-sm sm:text-base tracking-wide">{p.name}</div>
-                    <p className="mt-1 text-xs text-emerald-200/75 leading-relaxed">{p.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="/projecte_absentisme_diputacio_2026/"
+                onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
+              >
+                <span>{{ es: "Ver proyecto", ca: "Veure projecte", en: "View project" }[lang]}</span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
+              <a
+                href="/transparencia/"
+                onClick={(e) => navigateTo("transparencia", e)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-emerald-100 transition"
+              >
+                <span>{{ es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang]}</span>
+              </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </Section>
 
@@ -1660,7 +1618,7 @@ export default function App() {
             en: "A Tarragona-based team combining university research in cybersecurity and ethical AI with social project leadership and transparent governance. Board of Directors roles are strictly unpaid."
           }[lang]}
         </p>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map((m, i) => (
             <motion.div 
               key={i} 
@@ -1697,25 +1655,6 @@ export default function App() {
               </div>
             </motion.div>
           ))}
-        </div>
-
-        {/* Separated note for KIZUNA GLOBAL EVENTS S.L. direction */}
-        <div className="mt-6 rounded-2xl bg-black/25 border border-white/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-300">
-          <div>
-            <span className="font-bold text-white">Esther Creus</span>{" "}
-            — {{
-              es: "Directora de Logística y Eventos en la sociedad mercantil independiente KIZUNA GLOBAL EVENTS S.L. (NIF B05598248).",
-              ca: "Directora de Logística i Esdeveniments a la societat mercantil independent KIZUNA GLOBAL EVENTS S.L. (NIF B05598248).",
-              en: "Director of Logistics and Events at the independent mercantile company KIZUNA GLOBAL EVENTS S.L. (Tax ID B05598248)."
-            }[lang]}
-          </div>
-          <a
-            href="/events/"
-            onClick={(e) => navigateTo("events", e)}
-            className="shrink-0 text-blue-300 hover:text-white underline underline-offset-4 font-semibold"
-          >
-            Kizuna Global Events S.L.
-          </a>
         </div>
       </Section>
 
@@ -1899,7 +1838,12 @@ export default function App() {
       <footer className="bg-black/30 border-t border-white/5 backdrop-blur-md pb-10 pt-8 text-emerald-300/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4 text-white">
-            <span className="font-serif tracking-[0.2em] font-semibold">KIZUNA GLOBAL</span>
+            <a
+              href="#home"
+              className="flex items-center bg-white/95 hover:bg-white px-2.5 py-1 rounded-xl shadow-sm transition"
+            >
+              <img src={logo} alt="Kizuna Global" className="h-7 w-auto object-contain" />
+            </a>
             <div className="flex items-center gap-2 border-l border-white/20 pl-4">
               <a
                 href="https://www.instagram.com/associacio_kizuna_global/"
@@ -1923,6 +1867,13 @@ export default function App() {
           </div>
           
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+            <a
+              href="/formacion/"
+              onClick={(e) => navigateTo("formacion", e)}
+              className="hover:text-white hover:underline cursor-pointer"
+            >
+              {{ es: "Formación", ca: "Formació", en: "Training" }[lang]}
+            </a>
             <a
               href="/transparencia/"
               onClick={(e) => navigateTo("transparencia", e)}

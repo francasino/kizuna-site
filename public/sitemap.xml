@@ -31,6 +31,18 @@
   </url>
 
   <url>
+    <loc>https://kizunaglobal.org/formacion/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kizunaglobal.org/images/kizuna-logo.png</image:loc>
+      <image:title>Formación Bonificable FUNDAE (REEF 9900034988) — Kizuna Global</image:title>
+      <image:caption>Subsidized corporate training in cybersecurity, ethical AI, regulatory compliance, and workplace well-being.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://kizunaglobal.org/transparencia/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

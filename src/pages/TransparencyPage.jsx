@@ -16,6 +16,7 @@ import {
   Landmark,
   Info
 } from "lucide-react";
+import logo from "../assets/kizuna-logo.png";
 
 export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) {
   const CONTACT_EMAIL = "info@kizunaglobal.org";
@@ -409,10 +410,14 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
             <span>{cur.backBtn}</span>
           </button>
 
-          <div className="hidden md:flex items-center gap-2">
-            <span className="font-serif tracking-widest font-bold text-sm text-emerald-100">
-              KIZUNA GLOBAL · {cur.breadcrumbCurrent.toUpperCase()}
-            </span>
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="/"
+              onClick={onBack}
+              className="flex items-center bg-white/95 hover:bg-white px-2.5 py-1 rounded-xl shadow-sm transition"
+            >
+              <img src={logo} alt="Kizuna Global" className="h-7 w-auto object-contain" />
+            </a>
           </div>
 
           {/* Language Switcher */}

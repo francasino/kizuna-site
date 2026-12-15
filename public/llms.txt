@@ -20,14 +20,15 @@
 3. **Health & Integral Wellbeing:** Promotion of psychosocial health and workplace well-being across Tarragona and Catalonia; resilience, self-care, and digital-stress prevention; AI for emotional support and early detection.
 4. **FUNDAE Subsidized Training & Capacity Building:** Entity registered in REEF - SEPE/FUNDAE (code 9900034988) delivering corporate training in cybersecurity, ethical AI, GDPR/LOPDGDD/EU AI Act compliance, and workplace well-being.
 
-## Institutional Support & Strategic Alignment
+## Institutional Support
 - **Publicly Funded Active Project (2026):** *Avaluació i Mitigació dels Riscos Psicosocials en el Teixit Laboral de la Demarcació de Tarragona*, supported by **Diputació de Tarragona**.
-- **Strategic Alignment Frameworks:** Programs align with the objectives of Horizon Europe, Next Generation EU, CERV Programme, Erasmus+, and UN 2030 Agenda SDGs (3, 4, 5, 8, 9, 10, 17).
 
 ## Key Pages
-- [Homepage](https://kizunaglobal.org/): Non-profit association mission, FUNDAE training catalog, institutional funding, technical solvency team, legal notice (LSSI-CE), and privacy (GDPR/LOPDGDD).
+- [Homepage](https://kizunaglobal.org/): Non-profit association mission, recent projects and events, institutional funding, technical solvency team, legal notice (LSSI-CE), and privacy (GDPR/LOPDGDD).
+- [FUNDAE Subsidized Training](https://kizunaglobal.org/formacion/): Corporate training catalog (REEF code 9900034988) in cybersecurity, ethical AI, GDPR/LOPDGDD/EU AI Act compliance, and workplace psychosocial well-being.
 - [Transparency Portal (Catalan Law 19/2014)](https://kizunaglobal.org/transparencia/): Legal identification, REEF 9900034988 registration, unpaid Board of Directors governance declaration, statutes, public grants table, equality commitment, and confidential ethics channel.
 - [Absenteeism Prevention Radiography 2026](https://kizunaglobal.org/projecte_absentisme_diputacio_2026/): Independent territorial radiography on psychosocial health, presenteeism, and sick leave in Camp de Tarragona and Catalonia, supported by Diputació de Tarragona.
+- [Kizuna Global Events](https://kizunaglobal.org/events/): Event organization, congress logistics, and group experiences across Costa Daurada, Penedès, and Terres de l'Ebre (operated by KIZUNA GLOBAL EVENTS S.L., NIF B05598248).
 
 ## Legal Separation Notice (Independent Mercantile Company)
 - **KIZUNA GLOBAL EVENTS S.L.** (NIF: `B05598248`, Rambla Lluís Companys 14 - local B1, 43005 Tarragona, Contact: `esther.creus@kizunaglobal.org`) is an independent mercantile company with separate legal personality and accounting that operates commercial event management, congress logistics, and travel agency services at [https://kizunaglobal.org/events/](https://kizunaglobal.org/events/).

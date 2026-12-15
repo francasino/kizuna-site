@@ -322,6 +322,59 @@ function spaFallbackPlugin() {
         }),
         "utf8"
       );
+
+      // Subpage 4: /formacion/ (Formación Bonificable FUNDAE - REEF 9900034988)
+      const formacionUrl = `${SITE_URL}/formacion/`;
+      const formacionTitle =
+        "Formación Corporativa Bonificable (FUNDAE · REEF 9900034988) | Kizuna Global";
+      const formacionDesc =
+        "Entidad inscrita en el Registro Estatal de Entidades de Formación (REEF - SEPE/FUNDAE) con código 9900034988. Formación bonificable para empresas en ciberseguridad, IA ética, RGPD/EU AI Act y bienestar laboral.";
+      const formacionDir = path.join(distDir, "formacion");
+      fs.mkdirSync(formacionDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(formacionDir, "index.html"),
+        buildRouteHtml(baseHtml, {
+          title: formacionTitle,
+          description: formacionDesc,
+          canonical: formacionUrl,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": `${formacionUrl}#webpage`,
+                url: formacionUrl,
+                name: formacionTitle,
+                description: formacionDesc,
+                inLanguage: ["es", "ca", "en"],
+                isPartOf: { "@id": `${SITE_URL}/#website` },
+                about: { "@id": `${SITE_URL}/#organization` },
+                publisher: { "@id": `${SITE_URL}/#organization` },
+                dateModified: "2026-12-15"
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": `${formacionUrl}#breadcrumb`,
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Kizuna Global",
+                    item: `${SITE_URL}/`
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Formación Bonificable (FUNDAE)",
+                    item: formacionUrl
+                  }
+                ]
+              }
+            ]
+          }
+        }),
+        "utf8"
+      );
     }
   };
 }
