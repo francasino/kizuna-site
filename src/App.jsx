@@ -1619,28 +1619,20 @@ export default function App() {
           transition={{ duration: 0.6 }}
           className="rounded-3xl bg-gradient-to-br from-emerald-950/75 via-zinc-950/85 to-emerald-950/70 backdrop-blur-md border border-emerald-400/30 p-6 sm:p-10 shadow-2xl grid md:grid-cols-[240px_1fr] gap-8 items-center"
         >
-          {/* Editorial Book Cover Visual */}
-          <div className="mx-auto w-52 sm:w-60 aspect-[2/3] rounded-2xl bg-gradient-to-b from-zinc-900 via-emerald-950 to-black border border-emerald-400/40 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-6 flex flex-col justify-between relative overflow-hidden group">
-            <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-white/15 to-transparent pointer-events-none" />
-            <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-rose-500/15 blur-2xl pointer-events-none" />
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-emerald-300/80 font-bold">
-              <span>Kizuna · Cultura</span>
-              <BookOpen className="w-4 h-4 text-emerald-300" />
-            </div>
-            <div className="my-auto py-4">
-              <div className="w-10 h-0.5 bg-rose-400/70 mb-3" />
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
-                La Salud Mental de los Vampiros
-              </h3>
-              <p className="mt-2 text-xs text-emerald-200/80 font-medium">
-                Fran Casino
-              </p>
-            </div>
-            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-300/90 font-semibold">
-              <span>Amazon</span>
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            </div>
-          </div>
+          {/* Book Cover Image */}
+          <a
+            href="https://www.amazon.es/SALUD-MENTAL-LOS-VAMPIROS/dp/B0HTQSHJH1/ref=tmm_pap_swatch_0#detailBullets_feature_div"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto w-52 sm:w-60 rounded-2xl overflow-hidden border border-emerald-400/40 shadow-[0_20px_50px_rgba(0,0,0,0.75)] group block transition-transform duration-300 hover:scale-[1.03]"
+          >
+            <img
+              src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ZVDgD11aL._SL1499_.jpg"
+              alt="La Salud Mental de los Vampiros - Fran Casino"
+              loading="lazy"
+              className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </a>
 
           {/* Book Details & CTA */}
           <div className="space-y-5 text-left">
@@ -1680,6 +1672,17 @@ export default function App() {
                 en: "A work exploring emotional well-being, psychological burnout, and mental health through an approachable, critical, and metaphorical lens. Aligned with Kizuna Global's mission, it invites reflection on self-care, empathy, and resilience in the face of modern pressures."
               }[lang]}
             </p>
+
+            <div className="rounded-2xl bg-emerald-500/15 border border-emerald-400/35 px-4 py-3 flex items-start gap-3">
+              <HeartHandshake className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5" />
+              <p className="text-xs sm:text-sm font-semibold text-emerald-100 leading-relaxed">
+                {{
+                  es: "Fines solidarios: el dinero recaudado por la compra del libro se destina íntegramente a la obra social realizada por Kizuna Global.",
+                  ca: "Finalitat solidària: els diners recaptats amb la compra del llibre es destinen íntegrament a l'obra social realitzada per Kizuna Global.",
+                  en: "Charitable purpose: all proceeds from the purchase of this book go entirely to the social work carried out by Kizuna Global."
+                }[lang]}
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
