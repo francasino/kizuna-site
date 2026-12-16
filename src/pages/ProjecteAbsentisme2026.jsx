@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import diputacioLogo from "../assets/diputacio_tarragona.svg";
 import logo from "../assets/kizuna-logo.png";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 
 export default function ProjecteAbsentisme2026({ lang, setLang, onBack, onOpenTransparency }) {
   const content = {
@@ -255,14 +256,14 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack, onOpenTr
   return (
     <div className="min-h-screen text-slate-100 font-sans pb-16">
       {/* Top Floating Navigation Bar */}
-      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none mb-6">
-        <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-3 sm:px-4 select-none mb-6">
+        <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2 min-h-16 transition-all">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={onBack}
-              className="flex items-center gap-2 text-emerald-300 hover:text-white transition-colors group text-sm font-semibold"
+              className="flex items-center gap-1.5 sm:gap-2 text-emerald-300 hover:text-white transition-colors group text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 shrink-0" />
               <span>{cur.backBtn}</span>
             </button>
             <div className="hidden sm:block h-5 w-px bg-white/15" />
@@ -275,40 +276,8 @@ export default function ProjecteAbsentisme2026({ lang, setLang, onBack, onOpenTr
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Quick Language Switcher Pills */}
-            <div className="flex items-center bg-black/40 p-1 rounded-xl border border-white/10 text-xs font-medium">
-              <button
-                onClick={() => setLang("ca")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "ca"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Català
-              </button>
-              <button
-                onClick={() => setLang("es")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "es"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Castellano
-              </button>
-              <button
-                onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "en"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                English
-              </button>
-            </div>
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <LanguageSwitcher lang={lang} setLang={setLang} />
 
             <a
               href={surveyUrl}

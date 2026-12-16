@@ -17,6 +17,7 @@ import {
   Info
 } from "lucide-react";
 import logo from "../assets/kizuna-logo.png";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 
 export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) {
   const CONTACT_EMAIL = "info@kizunaglobal.org";
@@ -60,12 +61,10 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
         "Composició actual dels òrgans de govern de l'associació conforme als estatuts socials vigents.",
       govColRole: "Càrrec",
       govColName: "Persona titular",
-      govColDate: "Data de nomenament",
       govMembers: [
-        { role: "Presidència", name: "Lidia Adelantado Virgili", date: "[Completar]" },
-        { role: "Vicepresidència / Secretaria", name: "Francisco José Casino Cembellín (Fran Casino)", date: "[Completar]" },
-        { role: "Tresoreria", name: "David Domènech Vallvé", date: "[Completar]" },
-        { role: "Vocalies", name: "[Completar segons acta vigent]", date: "[Completar]" }
+        { role: "Presidència", name: "Lidia Adelantado Virgili" },
+        { role: "Vicepresidència / Secretaria", name: "Francisco José Casino Cembellín (Fran Casino)", website: "https://francasino.org" },
+        { role: "Tresoreria", name: "David Domènech Vallvé" }
       ],
       unpaidDeclarationTitle: "Declaració expressa de gratuïtat de càrrecs",
       unpaidDeclarationText:
@@ -184,12 +183,10 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
         "Composición actual de los órganos de gobierno de la asociación conforme a sus estatutos vigentes.",
       govColRole: "Cargo",
       govColName: "Titular",
-      govColDate: "Fecha de nombramiento",
       govMembers: [
-        { role: "Presidencia", name: "Lidia Adelantado Virgili", date: "[Completar]" },
-        { role: "Vicepresidencia / Secretaría", name: "Francisco José Casino Cembellín (Fran Casino)", date: "[Completar]" },
-        { role: "Tesorería", name: "David Domènech Vallvé", date: "[Completar]" },
-        { role: "Vocalías", name: "[Completar según acta vigente]", date: "[Completar]" }
+        { role: "Presidencia", name: "Lidia Adelantado Virgili" },
+        { role: "Vicepresidencia / Secretaría", name: "Francisco José Casino Cembellín (Fran Casino)", website: "https://francasino.org" },
+        { role: "Tesorería", name: "David Domènech Vallvé" }
       ],
       unpaidDeclarationTitle: "Declaración expresa de gratuidad de cargos",
       unpaidDeclarationText:
@@ -308,12 +305,10 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
         "Current composition of the association's governing body pursuant to its registered statutes.",
       govColRole: "Position",
       govColName: "Member",
-      govColDate: "Appointment Date",
       govMembers: [
-        { role: "President", name: "Lidia Adelantado Virgili", date: "[To be completed]" },
-        { role: "Vice President / Secretary", name: "Francisco José Casino Cembellín (Fran Casino)", date: "[To be completed]" },
-        { role: "Treasurer", name: "David Domènech Vallvé", date: "[To be completed]" },
-        { role: "Board Members", name: "[To be completed per current minutes]", date: "[To be completed]" }
+        { role: "President", name: "Lidia Adelantado Virgili" },
+        { role: "Vice President / Secretary", name: "Francisco José Casino Cembellín (Fran Casino)", website: "https://francasino.org" },
+        { role: "Treasurer", name: "David Domènech Vallvé" }
       ],
       unpaidDeclarationTitle: "Express Statement of Unpaid Governance",
       unpaidDeclarationText:
@@ -400,13 +395,13 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
   return (
     <div className="min-h-screen text-slate-100 font-sans pb-16">
       {/* Top Floating Navigation Bar */}
-      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none mb-6">
-        <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
+      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-3 sm:px-4 select-none mb-6">
+        <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2 min-h-16 transition-all">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-emerald-300 hover:text-white transition-colors group text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 sm:gap-2 text-emerald-300 hover:text-white transition-colors group text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 shrink-0" />
             <span>{cur.backBtn}</span>
           </button>
 
@@ -420,39 +415,7 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
             </a>
           </div>
 
-          {/* Language Switcher */}
-          <div className="flex items-center bg-black/40 p-1 rounded-xl border border-white/10 text-xs font-medium">
-            <button
-              onClick={() => setLang("ca")}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                lang === "ca"
-                  ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                  : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              Català
-            </button>
-            <button
-              onClick={() => setLang("es")}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                lang === "es"
-                  ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                  : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              Castellano
-            </button>
-            <button
-              onClick={() => setLang("en")}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                lang === "en"
-                  ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                  : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              English
-            </button>
-          </div>
+          <LanguageSwitcher lang={lang} setLang={setLang} />
         </nav>
       </header>
 
@@ -559,15 +522,28 @@ export default function TransparencyPage({ lang, setLang, onBack, onNavigate }) 
                 <tr>
                   <th className="px-4 py-3.5 font-semibold">{cur.govColRole}</th>
                   <th className="px-4 py-3.5 font-semibold">{cur.govColName}</th>
-                  <th className="px-4 py-3.5 font-semibold">{cur.govColDate}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/10 bg-black/20">
                 {cur.govMembers.map((m, idx) => (
                   <tr key={idx} className="hover:bg-white/[0.03] transition-colors">
                     <td className="px-4 py-3.5 font-semibold text-emerald-200">{m.role}</td>
-                    <td className="px-4 py-3.5 text-white font-medium">{m.name}</td>
-                    <td className="px-4 py-3.5 text-slate-400 font-mono text-xs">{m.date}</td>
+                    <td className="px-4 py-3.5 text-white font-medium">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span>{m.name}</span>
+                        {m.website && (
+                          <a
+                            href={m.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:text-white hover:bg-emerald-500/25 text-xs font-semibold transition"
+                          >
+                            <span>francasino.org</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>

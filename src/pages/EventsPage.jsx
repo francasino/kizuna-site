@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 
 import placeholder1 from "../assets/placeholders/events/placeholder-event-1.png";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 import placeholder2 from "../assets/placeholders/events/placeholder-event-2.png";
 import placeholder3 from "../assets/placeholders/events/placeholder-event-3.png";
 import placeholder4 from "../assets/placeholders/events/placeholder-event-4.png";
@@ -400,13 +401,13 @@ export default function EventsPage({ lang, setLang, onBack }) {
   return (
     <div className="min-h-screen text-slate-100 font-sans pb-20">
       {/* Sticky Top Navigation Bar with Back Button and Language Switcher */}
-      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none mb-6">
-        <nav className="backdrop-blur-md bg-slate-950/85 border border-blue-500/30 rounded-2xl shadow-2xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
+      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-3 sm:px-4 select-none mb-6">
+        <nav className="backdrop-blur-md bg-slate-950/85 border border-blue-500/30 rounded-2xl shadow-2xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2 min-h-16 transition-all">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-blue-300 hover:text-white transition-colors group text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 sm:gap-2 text-blue-300 hover:text-white transition-colors group text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 shrink-0" />
             <span>{cur.backBtn}</span>
           </button>
 
@@ -416,18 +417,18 @@ export default function EventsPage({ lang, setLang, onBack }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3.5">
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
             {/* Social Network Icons inside sticky top banner */}
-            <div className="flex items-center gap-1 sm:gap-1.5">
+            <div className="hidden xs:flex sm:flex items-center gap-1 sm:gap-1.5">
               <a
                 href="https://www.instagram.com/associacio_kizuna_global/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Kizuna Global"
                 title="Instagram · @associacio_kizuna_global"
-                className="group flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-white/5 hover:bg-pink-500/15 border border-white/10 hover:border-pink-500/40 text-pink-400 hover:text-pink-300 transition-all duration-300 hover:scale-105 shadow-sm"
+                className="group flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-pink-500/15 border border-white/10 hover:border-pink-500/40 text-pink-400 hover:text-pink-300 transition-all duration-300 hover:scale-105 shadow-sm"
               >
-                <Instagram className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(236,72,153,0.4)]" />
+                <Instagram className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(236,72,153,0.4)]" />
                 <span className="hidden xl:inline text-xs font-semibold text-white/90 group-hover:text-white">Instagram</span>
               </a>
 
@@ -437,48 +438,16 @@ export default function EventsPage({ lang, setLang, onBack }) {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Kizuna Global"
                 title="LinkedIn · Kizuna Global Iniciatives Socials"
-                className="group flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-white/5 hover:bg-blue-500/20 border border-white/10 hover:border-blue-400/50 text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-105 shadow-sm"
+                className="group flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-blue-500/20 border border-white/10 hover:border-blue-400/50 text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-105 shadow-sm"
               >
-                <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(59,130,246,0.4)]" />
+                <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(59,130,246,0.4)]" />
                 <span className="hidden xl:inline text-xs font-semibold text-white/90 group-hover:text-white">LinkedIn</span>
               </a>
             </div>
 
             <div className="hidden sm:block h-5 w-px bg-white/15" />
 
-            {/* Quick Language Switcher Pills */}
-            <div className="flex items-center bg-black/50 p-1 rounded-xl border border-white/10 text-xs font-medium">
-              <button
-                onClick={() => setLang("ca")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "ca"
-                    ? "bg-blue-500 text-white font-bold shadow-md shadow-blue-900/50"
-                    : "text-blue-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Català
-              </button>
-              <button
-                onClick={() => setLang("es")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "es"
-                    ? "bg-blue-500 text-white font-bold shadow-md shadow-blue-900/50"
-                    : "text-blue-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Castellano
-              </button>
-              <button
-                onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "en"
-                    ? "bg-blue-500 text-white font-bold shadow-md shadow-blue-900/50"
-                    : "text-blue-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                English
-              </button>
-            </div>
+            <LanguageSwitcher lang={lang} setLang={setLang} accent="blue" />
           </div>
         </nav>
       </header>

@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowLeft, Instagram, Linkedin } from "lucide-react";
 import logo from "../assets/kizuna-logo.png";
 import FundaeTrainingSection from "../components/FundaeTrainingSection";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 
 export default function FormacionPage({ lang, setLang, onBack }) {
   const labels = {
@@ -28,15 +29,15 @@ export default function FormacionPage({ lang, setLang, onBack }) {
 
   return (
     <div className="min-h-screen text-slate-100 font-sans pb-16">
-      {/* Top Sticky Banner with Logo */}
-      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none mb-6">
-        <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
-          <div className="flex items-center gap-3">
+      {/* Top Sticky Banner */}
+      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-3 sm:px-4 select-none mb-6">
+        <nav className="backdrop-blur-md bg-emerald-950/85 border border-white/15 rounded-2xl shadow-2xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2 min-h-16 transition-all">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={onBack}
-              className="flex items-center gap-2 text-emerald-300 hover:text-white transition-colors group text-sm font-semibold cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2 text-emerald-300 hover:text-white transition-colors group text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
             >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 shrink-0" />
               <span>{labels.backBtn}</span>
             </button>
             <div className="hidden sm:block h-5 w-px bg-white/15" />
@@ -49,7 +50,7 @@ export default function FormacionPage({ lang, setLang, onBack }) {
             </a>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="hidden md:flex items-center gap-1.5">
               <a
                 href="https://www.instagram.com/associacio_kizuna_global/"
@@ -71,38 +72,7 @@ export default function FormacionPage({ lang, setLang, onBack }) {
               </a>
             </div>
 
-            <div className="flex items-center bg-black/40 p-1 rounded-xl border border-white/10 text-xs font-medium">
-              <button
-                onClick={() => setLang("ca")}
-                className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                  lang === "ca"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Català
-              </button>
-              <button
-                onClick={() => setLang("es")}
-                className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                  lang === "es"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Castellano
-              </button>
-              <button
-                onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                  lang === "en"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                English
-              </button>
-            </div>
+            <LanguageSwitcher lang={lang} setLang={setLang} />
           </div>
         </nav>
       </header>

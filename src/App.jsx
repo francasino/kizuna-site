@@ -21,7 +21,9 @@ import {
   Award,
   ExternalLink,
   Scale,
-  BookOpen
+  BookOpen,
+  Menu,
+  X
 } from "lucide-react";
 
 import logo from "./assets/kizuna-logo.png";
@@ -37,6 +39,7 @@ import ProjecteAbsentisme2026 from "./pages/ProjecteAbsentisme2026";
 import EventsPage from "./pages/EventsPage";
 import TransparencyPage from "./pages/TransparencyPage";
 import FormacionPage from "./pages/FormacionPage";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 
 const DRIVE_API_KEY = import.meta.env.VITE_GDRIVE_API_KEY;
 const DRIVE_FOLDER_ID = import.meta.env.VITE_GDRIVE_FOLDER_ID;
@@ -276,6 +279,7 @@ export default function App() {
   // Estado para el banner de cookies
   const [showCookieBanner, setShowCookieBanner] = useState(false);
   const [currentRoute, setCurrentRoute] = useState(getRouteFromUrl);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -780,8 +784,8 @@ export default function App() {
       onClick: (e) => navigateTo("formacion", e)
     },
     { href: "#areas", label: t.areas },
-    { href: "#partners", label: t.partners },
     { href: "#team", label: t.team },
+    { href: "#publications", label: { es: "Literatura", ca: "Literatura", en: "Literature" }[lang] },
     {
       href: "/transparencia/",
       label: { es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang],
@@ -853,6 +857,8 @@ export default function App() {
     {
       role: { es: "Vicepresidente / Secretario · Dirección Técnica", ca: "Vicepresident / Secretari · Direcció Tècnica", en: "Vice President / Secretary · Technical Direction" }[lang],
       name: "Francisco José Casino Cembellín (Fran Casino)",
+      website: "https://francasino.org",
+      websiteLabel: "francasino.org",
       bio: {
         es: "Investigador y profesor universitario en ciberseguridad, privacidad e inteligencia artificial ética (Tarragona). Experiencia consolidada en proyectos europeos de I+D, transferencia tecnológica y formación especializada.",
         ca: "Investigador i professor universitari en ciberseguretat, privacitat i intel·ligència artificial ètica (Tarragona). Experiència consolidada en projectes europeus d'R+D, transferència tecnològica i formació especialitzada.",
@@ -1069,32 +1075,34 @@ export default function App() {
       </div>
 
       {/* Floating Glass Navbar */}
-      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-4 select-none">
-        <nav className="backdrop-blur-md bg-emerald-950/75 border border-white/10 rounded-2xl shadow-xl px-4 sm:px-6 flex items-center justify-between h-16 transition-all">
-          <a
-            href="#home"
-            className="flex items-center bg-white/95 hover:bg-white px-2.5 py-1 rounded-xl shadow-sm transition-transform hover:scale-[1.02]"
+      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-3 sm:px-4 select-none">
+        <nav className="backdrop-blur-md bg-emerald-950/80 border border-white/15 rounded-2xl shadow-xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2 min-h-16 transition-all">
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-emerald-100 hover:text-white transition cursor-pointer shrink-0"
           >
-            <img
-              src={logo}
-              alt="Kizuna Global Iniciatives Socials"
-              className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none"
-            />
-          </a>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
           <div className="hidden lg:flex items-center gap-1">
             {menu.map((m) => (
               <a
                 key={m.href}
                 href={m.href}
                 onClick={m.onClick}
-                className="px-3 py-2 rounded-xl text-emerald-100/80 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
+                className="px-3 py-2 rounded-xl text-emerald-100/85 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 {m.label}
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-2 sm:gap-3.5">
-            {/* Social Media Big Icons inside the sticky top banner */}
+
+          <div className="flex items-center gap-2 sm:gap-3.5 ml-auto shrink-0">
+            {/* Social Media Icons inside the sticky top banner */}
             <div className="flex items-center gap-1 sm:gap-1.5">
               <a
                 href="https://www.instagram.com/associacio_kizuna_global/"
@@ -1102,9 +1110,9 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="Instagram Kizuna Global"
                 title="Instagram · @associacio_kizuna_global"
-                className="group flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-white/5 hover:bg-pink-500/15 border border-white/10 hover:border-pink-500/40 text-pink-400 hover:text-pink-300 transition-all duration-300 hover:scale-105 shadow-sm"
+                className="group flex items-center gap-1.5 px-2 py-1.5 sm:px-3 rounded-xl bg-white/5 hover:bg-pink-500/15 border border-white/10 hover:border-pink-500/40 text-pink-400 hover:text-pink-300 transition-all duration-300 hover:scale-105 shadow-sm"
               >
-                <Instagram className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(236,72,153,0.4)]" />
+                <Instagram className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(236,72,153,0.4)]" />
                 <span className="hidden xl:inline text-xs font-semibold text-white/90 group-hover:text-white">Instagram</span>
               </a>
 
@@ -1114,50 +1122,37 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Kizuna Global"
                 title="LinkedIn · Kizuna Global Iniciatives Socials"
-                className="group flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-white/5 hover:bg-blue-500/15 border border-white/10 hover:border-blue-400/40 text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-105 shadow-sm"
+                className="group flex items-center gap-1.5 px-2 py-1.5 sm:px-3 rounded-xl bg-white/5 hover:bg-blue-500/15 border border-white/10 hover:border-blue-400/40 text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-105 shadow-sm"
               >
-                <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(59,130,246,0.4)]" />
+                <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110 drop-shadow-[0_1px_6px_rgba(59,130,246,0.4)]" />
                 <span className="hidden xl:inline text-xs font-semibold text-white/90 group-hover:text-white">LinkedIn</span>
               </a>
             </div>
 
             <div className="hidden sm:block h-5 w-px bg-white/15" />
 
-            {/* Language Switcher Pills */}
-            <div className="flex items-center bg-black/40 p-1 rounded-xl border border-white/10 text-xs font-medium">
-              <button
-                onClick={() => setLang("ca")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "ca"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Català
-              </button>
-              <button
-                onClick={() => setLang("es")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "es"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Castellano
-              </button>
-              <button
-                onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  lang === "en"
-                    ? "bg-emerald-500 text-white font-bold shadow-md shadow-emerald-900/50"
-                    : "text-emerald-200/80 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                English
-              </button>
-            </div>
+            <LanguageSwitcher lang={lang} setLang={setLang} />
           </div>
         </nav>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden mt-2 rounded-2xl backdrop-blur-md bg-emerald-950/95 border border-white/15 shadow-2xl p-3 flex flex-col gap-1">
+            {menu.map((m) => (
+              <a
+                key={m.href}
+                href={m.href}
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  if (m.onClick) m.onClick(e);
+                }}
+                className="px-3.5 py-2.5 rounded-xl text-emerald-100 hover:text-white hover:bg-white/10 transition-colors text-sm font-semibold cursor-pointer"
+              >
+                {m.label}
+              </a>
+            ))}
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
@@ -1468,73 +1463,6 @@ export default function App() {
         </div>
       </Section>
 
-      {/* Institutional Funding & Support */}
-      <Section id="partners" eyebrow={t.partners} title={{ es: "Apoyo Institucional y Proyectos Financiados", ca: "Suport Institucional i Projectes Finançats", en: "Institutional Support & Funded Projects" }[lang]}>
-        <div className="space-y-4">
-          <div className="border-l-4 border-emerald-400 pl-4">
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
-              {{
-                es: "Entidades financiadoras y proyectos con apoyo institucional",
-                ca: "Entitats finançadores i projectes amb suport institucional",
-                en: "Funding Institutions & Projects with Institutional Support"
-              }[lang]}
-            </h3>
-            <p className="mt-1 text-sm text-emerald-200/80">
-              {{
-                es: "Administraciones públicas que respaldan proyectos vigentes de KIZUNA GLOBAL INICIATIVES SOCIALS.",
-                ca: "Administracions públiques que donen suport a projectes vigents de KIZUNA GLOBAL INICIATIVES SOCIALS.",
-                en: "Public institutions supporting active social interest projects of KIZUNA GLOBAL INICIATIVES SOCIALS."
-              }[lang]}
-            </p>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="rounded-3xl bg-white/[0.05] backdrop-blur-md border border-emerald-400/35 p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-          >
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="bg-white p-4 rounded-2xl shadow-md shrink-0">
-                <img
-                  src={diputacioLogo}
-                  alt="Diputació de Tarragona"
-                  className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 hover:scale-105"
-                />
-              </div>
-              <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
-                  {{ es: "Subvención 2026 · En ejecución", ca: "Subvenció 2026 · En execució", en: "2026 Grant · In progress" }[lang]}
-                </span>
-                <h4 className="mt-2 font-bold text-lg text-white">Diputació de Tarragona</h4>
-                <p className="mt-1 text-sm text-emerald-100/85 max-w-2xl leading-relaxed">
-                  Avaluació i Mitigació dels Riscos Psicosocials en el Teixit Laboral de la Demarcació de Tarragona.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href="/projecte_absentisme_diputacio_2026/"
-                onClick={(e) => navigateTo("projecte_absentisme_diputacio_2026", e)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
-              >
-                <span>{{ es: "Ver proyecto", ca: "Veure projecte", en: "View project" }[lang]}</span>
-                <ChevronRight className="w-4 h-4" />
-              </a>
-              <a
-                href="/transparencia/"
-                onClick={(e) => navigateTo("transparencia", e)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-emerald-100 transition"
-              >
-                <span>{{ es: "Transparencia", ca: "Transparència", en: "Transparency" }[lang]}</span>
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </Section>
-
       {/* Collaborating institutions & partners (logos ALWAYS in full original color) */}
       <Section
         id="collaborators"
@@ -1642,6 +1570,18 @@ export default function App() {
                 <p className="mt-4 text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
                   {m.bio}
                 </p>
+                {m.website && (
+                  <a
+                    href={m.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-white transition-colors"
+                  >
+                    <Globe2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{m.websiteLabel || m.website}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                )}
               </div>
               <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
                 {m.tags.map((tag, tIdx) => (
@@ -1656,6 +1596,113 @@ export default function App() {
             </motion.div>
           ))}
         </div>
+      </Section>
+
+      {/* Literature & Derived Works */}
+      <Section
+        id="publications"
+        eyebrow={{ es: "Publicaciones y Divulgación", ca: "Publicacions i Divulgació", en: "Publications & Outreach" }[lang]}
+        title={{ es: "Literatura y Obras Derivadas", ca: "Literatura i Obres Derivades", en: "Literature & Derived Works" }[lang]}
+      >
+        <p className="text-emerald-200/85 max-w-3xl mb-8 text-sm sm:text-base leading-relaxed">
+          {{
+            es: "Obras literarias, ensayos y materiales divulgativos nacidos de la actividad social, psicoeducativa y cultural de los miembros de Kizuna Global.",
+            ca: "Obres literàries, assaigs i materials divulgatius nascuts de l'activitat social, psicoeducativa i cultural dels membres de Kizuna Global.",
+            en: "Literary works, essays, and outreach publications born from the social, psycho-educational, and cultural activity of Kizuna Global members."
+          }[lang]}
+        </p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="rounded-3xl bg-gradient-to-br from-emerald-950/75 via-zinc-950/85 to-emerald-950/70 backdrop-blur-md border border-emerald-400/30 p-6 sm:p-10 shadow-2xl grid md:grid-cols-[240px_1fr] gap-8 items-center"
+        >
+          {/* Editorial Book Cover Visual */}
+          <div className="mx-auto w-52 sm:w-60 aspect-[2/3] rounded-2xl bg-gradient-to-b from-zinc-900 via-emerald-950 to-black border border-emerald-400/40 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-6 flex flex-col justify-between relative overflow-hidden group">
+            <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-white/15 to-transparent pointer-events-none" />
+            <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-rose-500/15 blur-2xl pointer-events-none" />
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-emerald-300/80 font-bold">
+              <span>Kizuna · Cultura</span>
+              <BookOpen className="w-4 h-4 text-emerald-300" />
+            </div>
+            <div className="my-auto py-4">
+              <div className="w-10 h-0.5 bg-rose-400/70 mb-3" />
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                La Salud Mental de los Vampiros
+              </h3>
+              <p className="mt-2 text-xs text-emerald-200/80 font-medium">
+                Fran Casino
+              </p>
+            </div>
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-300/90 font-semibold">
+              <span>Amazon</span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            </div>
+          </div>
+
+          {/* Book Details & CTA */}
+          <div className="space-y-5 text-left">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                <BookOpen className="w-3.5 h-3.5" />
+                {{ es: "Obra destacada", ca: "Obra destacada", en: "Featured Book" }[lang]}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-emerald-100/90 text-xs font-medium">
+                {{ es: "Salud Mental & Divulgación", ca: "Salut Mental i Divulgació", en: "Mental Health & Outreach" }[lang]}
+              </span>
+            </div>
+
+            <div>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+                La Salud Mental de los Vampiros
+              </h3>
+              <p className="mt-1.5 text-sm text-emerald-300 font-semibold flex flex-wrap items-center gap-2">
+                <span>{{ es: "Autor:", ca: "Autor:", en: "Author:" }[lang]} Fran Casino</span>
+                <span className="text-white/30">·</span>
+                <a
+                  href="https://francasino.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-emerald-200 hover:text-white underline underline-offset-4 transition"
+                >
+                  <span>francasino.org</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-base text-emerald-100/85 leading-relaxed">
+              {{
+                es: "Una obra que aborda el bienestar emocional, el desgaste psicológico y la salud mental desde una perspectiva cercana, crítica y metafórica. En sintonía con los valores de Kizuna Global, invita a reflexionar sobre el autocuidado, la empatía y la resiliencia frente a las presiones del mundo contemporáneo.",
+                ca: "Una obra que aborda el benestar emocional, el desgast psicològic i la salut mental des d'una perspectiva propera, crítica i metafòrica. En sintonia amb els valors de Kizuna Global, convida a reflexionar sobre l'autocura, l'empatia i la resiliència davant les pressions del món contemporani.",
+                en: "A work exploring emotional well-being, psychological burnout, and mental health through an approachable, critical, and metaphorical lens. Aligned with Kizuna Global's mission, it invites reflection on self-care, empathy, and resilience in the face of modern pressures."
+              }[lang]}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://www.amazon.es/SALUD-MENTAL-LOS-VAMPIROS/dp/B0HTQSHJH1/ref=tmm_pap_swatch_0#detailBullets_feature_div"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:-translate-y-0.5"
+              >
+                <span>{{ es: "Ver y adquirir en Amazon", ca: "Veure i adquirir a Amazon", en: "View & get it on Amazon" }[lang]}</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <a
+                href="https://francasino.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-3 text-sm font-semibold text-emerald-100 hover:text-white transition"
+              >
+                <Globe2 className="w-4 h-4" />
+                <span>{{ es: "Web del autor", ca: "Web de l'autor", en: "Author's website" }[lang]}</span>
+              </a>
+            </div>
+          </div>
+        </motion.div>
       </Section>
 
       {/* Join / Contact */}
