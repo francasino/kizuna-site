@@ -94,7 +94,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
       eventsSectionBadge: "Portfolio d'Esdeveniments",
       eventsSectionTitle: "Esdeveniments",
       eventsSectionLead:
-        "Coneix les grans cites gestionades i acompanyades per KIZUNA GLOBAL EVENTS, on la precisió organitzativa i el servei integral han marcat la diferència.",
+        "Coneix les grans cites gestionades i acompanyades per KIZUNA GLOBAL EVENTS.",
 
       // Event: Hasta Que El Venga
       event1Badge: "3a Edició · Fira de Reus (Tarragona)",
@@ -183,7 +183,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
       eventsSectionBadge: "Portfolio de Eventos",
       eventsSectionTitle: "Eventos",
       eventsSectionLead:
-        "Conoce las grandes convocatorias gestionadas y acompañadas por KIZUNA GLOBAL EVENTS, donde la excelencia logística y el acompañamiento integral garantizan un impacto memorable.",
+        "Conoce las grandes convocatorias gestionadas y acompañadas por KIZUNA GLOBAL EVENTS.",
 
       // Event: Hasta Que El Venga
       event1Badge: "3ª Edición · Fira de Reus (Tarragona)",
@@ -273,7 +273,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
       eventsSectionBadge: "Events Portfolio",
       eventsSectionTitle: "Events",
       eventsSectionLead:
-        "Explore key large-scale events coordinated and managed by KIZUNA GLOBAL EVENTS, where operational rigor and turnkey logistics make every experience memorable.",
+        "Explore key large-scale events coordinated and managed by KIZUNA GLOBAL EVENTS.",
 
       // Event: Hasta Que El Venga
       event1Badge: "3rd Edition · Fira de Reus (Tarragona, Spain)",
@@ -476,12 +476,7 @@ export default function EventsPage({ lang, setLang, onBack }) {
 
           <div className="relative z-10 grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-14 items-center">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-300 text-xs uppercase tracking-widest font-bold">
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                <span>{cur.companyBadge}</span>
-              </div>
-
-              <h1 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight">
                 {cur.heroTitle}
               </h1>
               <h2 className="mt-2 text-lg sm:text-2xl font-medium text-blue-300/90 tracking-wide">
@@ -852,10 +847,6 @@ export default function EventsPage({ lang, setLang, onBack }) {
               </span>
             </div>
           </div>
-
-          <p className="text-xs sm:text-sm text-blue-100/85 leading-relaxed bg-blue-950/40 border border-blue-500/20 rounded-2xl p-4">
-            {cur.legalNote}
-          </p>
         </section>
       </main>
 

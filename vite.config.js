@@ -375,6 +375,23 @@ function spaFallbackPlugin() {
         }),
         "utf8"
       );
+      // Subpage 5: /libro_prd/ (Interactive Online Book Reader)
+      const libroUrl = `${SITE_URL}/libro_prd/`;
+      const libroTitle =
+        "La mente humana en el tablero digital · Lector Online | Kizuna Global";
+      const libroDesc =
+        "Lee online el libro 'La mente humana en el tablero digital' del Dr. Fran Casino: cómo construir el Cortafuegos Humano frente al cibercrimen, la presión regulatoria y el secuestro algorítmico.";
+      const libroDir = path.join(distDir, "libro_prd");
+      fs.mkdirSync(libroDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(libroDir, "index.html"),
+        buildRouteHtml(baseHtml, {
+          title: libroTitle,
+          description: libroDesc,
+          canonical: libroUrl
+        }),
+        "utf8"
+      );
     }
   };
 }

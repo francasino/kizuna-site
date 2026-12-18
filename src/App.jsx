@@ -39,6 +39,7 @@ import ProjecteAbsentisme2026 from "./pages/ProjecteAbsentisme2026";
 import EventsPage from "./pages/EventsPage";
 import TransparencyPage from "./pages/TransparencyPage";
 import FormacionPage from "./pages/FormacionPage";
+import LibroPrdPage from "./pages/LibroPrdPage";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 
 const DRIVE_API_KEY = import.meta.env.VITE_GDRIVE_API_KEY;
@@ -266,6 +267,12 @@ const getRouteFromUrl = () => {
   ) {
     return "formacion";
   }
+  if (
+    pathname.endsWith("libro_prd") ||
+    hash.startsWith("libro_prd")
+  ) {
+    return "libro_prd";
+  }
   return "home";
 };
 
@@ -316,6 +323,10 @@ export default function App() {
     } else if (route === "formacion") {
       window.history.pushState({}, "", "/formacion/");
       setCurrentRoute("formacion");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (route === "libro_prd") {
+      window.history.pushState({}, "", "/libro_prd/");
+      setCurrentRoute("libro_prd");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -374,6 +385,19 @@ export default function App() {
           es: "Entidad inscrita en el Registro Estatal de Entidades de Formación (REEF - SEPE/FUNDAE) con código 9900034988. Formación bonificable en ciberseguridad, IA ética, RGPD/EU AI Act y bienestar laboral.",
           ca: "Entitat inscrita al Registre Estatal d'Entitats de Formació (REEF - SEPE/FUNDAE) amb codi 9900034988. Formació bonificable en ciberseguretat, IA ètica, RGPD/EU AI Act i benestar laboral.",
           en: "Entity registered in Spain's REEF - SEPE/FUNDAE under code 9900034988. Subsidized corporate training in cybersecurity, ethical AI, GDPR/EU AI Act compliance, and workplace well-being."
+        }[lang]
+      },
+      libro_prd: {
+        canonical: "https://kizunaglobal.org/libro_prd/",
+        title: {
+          es: "La mente humana en el tablero digital · Lector Online | Kizuna Global",
+          ca: "La mente humana en el tablero digital · Lector Online | Kizuna Global",
+          en: "La mente humana en el tablero digital · Online Reader | Kizuna Global"
+        }[lang],
+        description: {
+          es: "Lee online el libro 'La mente humana en el tablero digital' del Dr. Fran Casino: cómo construir el Cortafuegos Humano frente al cibercrimen, la presión regulatoria y el secuestro algorítmico.",
+          ca: "Llegeix online el llibre 'La mente humana en el tablero digital' del Dr. Fran Casino: com construir el Tallafocs Humà davant el cibercrim, la pressió regulatòria i el segrest algorítmic.",
+          en: "Read 'La mente humana en el tablero digital' by Dr. Fran Casino online: building the Human Firewall against cybercrime, regulatory pressure, and algorithmic hijacking."
         }[lang]
       },
       projecte_absentisme_diputacio_2026: {
@@ -916,6 +940,16 @@ export default function App() {
           </div>
         )}
       </div>
+    );
+  }
+
+  if (currentRoute === "libro_prd") {
+    return (
+      <LibroPrdPage
+        lang={lang}
+        setLang={setLang}
+        onBack={(e) => navigateTo("home", e)}
+      />
     );
   }
 
@@ -1702,6 +1736,91 @@ export default function App() {
               >
                 <Globe2 className="w-4 h-4" />
                 <span>{{ es: "Web del autor", ca: "Web de l'autor", en: "Author's website" }[lang]}</span>
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Second Featured Book: Interactive Online Reader (/libro_prd) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-8 rounded-3xl bg-gradient-to-br from-emerald-950/75 via-zinc-950/85 to-emerald-950/70 backdrop-blur-md border border-emerald-400/30 p-6 sm:p-10 shadow-2xl grid md:grid-cols-[240px_1fr] gap-8 items-center"
+        >
+          <a
+            href="/libro_prd/"
+            onClick={(e) => navigateTo("libro_prd", e)}
+            className="mx-auto w-52 sm:w-60 aspect-[2/3] rounded-2xl bg-gradient-to-b from-slate-900 via-emerald-950 to-zinc-950 border border-emerald-400/40 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-6 flex flex-col justify-between relative overflow-hidden group transition-transform duration-300 hover:scale-[1.03]"
+          >
+            <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-white/15 to-transparent pointer-events-none" />
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-emerald-300/80 font-bold">
+              <span>Ciberseguridad · IA</span>
+              <BookOpen className="w-4 h-4 text-emerald-300" />
+            </div>
+            <div className="my-auto py-4">
+              <div className="w-10 h-0.5 bg-emerald-400/70 mb-3" />
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
+                La mente humana en el tablero digital
+              </h3>
+              <p className="mt-2 text-xs text-emerald-200/80 font-medium">
+                Dr. Fran Casino
+              </p>
+            </div>
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-300/90 font-semibold">
+              <span>{{ es: "Lectura online", ca: "Lectura online", en: "Online reader" }[lang]}</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </div>
+          </a>
+
+          <div className="space-y-5 text-left">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                <BookOpen className="w-3.5 h-3.5" />
+                {{ es: "Lector interactivo online", ca: "Lector interactiu online", en: "Interactive online reader" }[lang]}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-emerald-100/90 text-xs font-medium">
+                {{ es: "Ciberseguridad, Privacidad & Resiliencia", ca: "Ciberseguretat, Privacitat i Resiliència", en: "Cybersecurity, Privacy & Resilience" }[lang]}
+              </span>
+            </div>
+
+            <div>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+                La mente humana en el tablero digital
+              </h3>
+              <p className="mt-1.5 text-sm text-emerald-300 font-semibold flex flex-wrap items-center gap-2">
+                <span>{{ es: "Autor:", ca: "Autor:", en: "Author:" }[lang]} Dr. Fran Casino</span>
+                <span className="text-white/30">·</span>
+                <a
+                  href="https://francasino.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-emerald-200 hover:text-white underline underline-offset-4 transition"
+                >
+                  <span>francasino.org</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-base text-emerald-100/85 leading-relaxed">
+              {{
+                es: "Cómo construir el Cortafuegos Humano frente al cibercrimen, la presión regulatoria y el secuestro algorítmico. Un manual táctico de resiliencia organizativa, salud mental y ciberhigiene disponible para lectura interactiva directa.",
+                ca: "Com construir el Tallafocs Humà davant el cibercrim, la pressió regulatòria i el segrest algorítmic. Un manual tàctic de resiliència organitzativa, salut mental i ciberhigiene disponible per a lectura interactiva directa.",
+                en: "How to build the Human Firewall against cybercrime, regulatory pressure, and algorithmic hijacking. A tactical handbook on organizational resilience, mental health, and cyber hygiene available in our interactive online reader."
+              }[lang]}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="/libro_prd/"
+                onClick={(e) => navigateTo("libro_prd", e)}
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>{{ es: "Abrir lector online", ca: "Obrir lector online", en: "Open online reader" }[lang]}</span>
+                <ChevronRight className="w-4 h-4" />
               </a>
             </div>
           </div>
