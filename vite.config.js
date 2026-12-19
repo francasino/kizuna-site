@@ -388,7 +388,8 @@ function spaFallbackPlugin() {
         buildRouteHtml(baseHtml, {
           title: libroTitle,
           description: libroDesc,
-          canonical: libroUrl
+          canonical: libroUrl,
+          robots: "noindex, nofollow"
         }),
         "utf8"
       );
